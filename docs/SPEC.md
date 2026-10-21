@@ -167,6 +167,9 @@ cartaviva/
 - `manifest.webmanifest`(Next `app/manifest.ts`): 이름 CARTAVIVA, `display: standalone`, 테마 `#0e0b16`, 아이콘 192/512 + maskable 512, iOS용 apple-touch-icon 180
 - 서비스 워커는 두지 않는다(오프라인 캐시 불필요, 카드 렌더는 서버 필요). 설치(홈 화면 추가)만 지원
 - Vercel: 저장소 import → 기본 설정(Next.js) 그대로 배포. 환경 변수 없음. README에 모바일 배포 절차
+- **버전 표시**: 화면 맨 아래 `버전 {커밋 7자리} · {MM/DD HH:mm} 배포`(한국 시간). 미리보기 배포면 `· 미리보기`를 붙인다
+  - 값은 빌드할 때 `next.config.ts`가 Vercel 시스템 환경 변수(`VERCEL_GIT_COMMIT_SHA`, `VERCEL_ENV`)와 빌드 시각으로 만들어 넣는다. 로컬 빌드는 `local`
+  - 머지 후 안내하는 커밋 번호와 화면 번호가 같으면 새 버전이 반영된 것
 
 ### 5.5.2 릴스 MP4 (옵션, 프롬프트 5)
 - 입력: 화면의 현재 카드 또는 직접 고른 PNG 1장. 버튼 하나로 5초 MP4 1개

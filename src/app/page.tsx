@@ -161,6 +161,11 @@ export default function Home() {
       <BgPanel info={bgInfo} onChanged={setBgInfo} />
 
       <PromptsPanel info={bgInfo} />
+
+      {/* 배포 확인용: 머지 후 안내받은 커밋 번호와 같으면 새 버전 (SPEC 5.5.1) */}
+      <footer className="pt-2 pb-4 text-center text-xs opacity-50">
+        {process.env.NEXT_PUBLIC_APP_VERSION}
+      </footer>
     </main>
   );
 }
