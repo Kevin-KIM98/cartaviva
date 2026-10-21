@@ -12,6 +12,7 @@ export async function GET(req: Request) {
       tag: searchParams.get("tag") ?? "",
       bg: searchParams.get("bg") === "gradient" ? "gradient" : "auto",
       style: styleFromParams(searchParams),
+      bgVersion: searchParams.get("bgv"),
     },
     { "Cache-Control": "public, max-age=86400, immutable" },
   );
