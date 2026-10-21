@@ -99,17 +99,23 @@ function isBgUrl(url: unknown): url is string {
   return typeof url === "string" && (/^https?:\/\//.test(url) || LOCAL_BG.test(url));
 }
 
-/** 캐시 항목 검증: 알려진 프롬프트 id, http(s) URL, id당 첫 항목만 */
-export function cachedBackgrounds(): (BgCacheItem & { group: BgGroup })[] {
+export type Background = BgCacheItem & { group: BgGroup; source: "repo" | "upload" };
+
+export function groupForId(id: string): BgGroup | null {
+  return allPrompts().find((p) => p.id === id)?.group ?? null;
+}
+
+/** 저장소 캐시(bg-cache.json) 검증: 알려진 프롬프트 id, http(s)·/bg/ URL, id당 첫 항목만 */
+export function cachedBackgrounds(): Background[] {
   const known = new Map(allPrompts().map((p) => [p.id, p.group]));
   const seen = new Set<string>();
   const items = (cacheFile as { items?: BgCacheItem[] }).items ?? [];
-  const out: (BgCacheItem & { group: BgGroup })[] = [];
+  const out: Background[] = [];
   for (const it of items) {
     const group = known.get(it?.id);
     if (!group || seen.has(it.id) || !isBgUrl(it.url)) continue;
     seen.add(it.id);
-    out.push({ ...it, group });
+    out.push({ ...it, group, source: "repo" });
   }
   return out;
 }
@@ -124,9 +130,12 @@ function hash(s: string): number {
   return h >>> 0;
 }
 
-/** 태그 그룹 → 없으면 전체 캐시 → 없으면 null(그라데이션) */
-export function pickBackground(tag: string | null | undefined, key: string): string | null {
-  const all = cachedBackgrounds();
+/** 태그 그룹 → 없으면 전체 배경 → 없으면 null(그라데이션) */
+export function pickBackground(
+  all: Background[],
+  tag: string | null | undefined,
+  key: string,
+): string | null {
   if (all.length === 0) return null;
   const group = groupForTag(tag);
   const pool = all.filter((b) => b.group === group);

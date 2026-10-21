@@ -1,7 +1,8 @@
 "use client";
 
-import { useEffect, useMemo, useState } from "react";
+import { useCallback, useEffect, useMemo, useState } from "react";
 import { BatchPanel } from "@/app/batch-panel";
+import { BgPanel, type BgInfo } from "@/app/bg-panel";
 import { ReelsPanel } from "@/app/reels-panel";
 import { StylePanel } from "@/app/style-panel";
 import { cardUrl, saveBlob } from "@/lib/batch";
@@ -19,10 +20,29 @@ export default function Home() {
   const [style, setStyle] = useState<CardStyle>(DEFAULT_STYLE);
   const [styleLoaded, setStyleLoaded] = useState(false);
 
+  const [bgInfo, setBgInfo] = useState<BgInfo | null>(null);
+  const [bgLoaded, setBgLoaded] = useState(false);
+  const bgVersion = bgInfo?.version ?? "";
+
   const url = useMemo(
-    () => cardUrl({ text: text.trim(), author: author.trim(), lang }, style),
-    [text, author, lang, style],
+    () => cardUrl({ text: text.trim(), author: author.trim(), lang }, style, bgVersion),
+    [text, author, lang, style, bgVersion],
   );
+
+  // 배경 목록(버전) — 카드 URL에 붙여 배경이 바뀌면 새 카드를 받는다
+  const loadBackgrounds = useCallback(async () => {
+    try {
+      const res = await fetch("/api/bg", { cache: "no-store" });
+      if (res.ok) setBgInfo((await res.json()) as BgInfo);
+    } catch {
+      // 목록을 못 받아도 카드는 그려진다(서버가 배경을 고른다)
+    } finally {
+      setBgLoaded(true);
+    }
+  }, []);
+  useEffect(() => {
+    loadBackgrounds();
+  }, [loadBackgrounds]);
 
   // 마지막 스타일 복원·자동 저장 (마운트 후에만 localStorage 접근)
   useEffect(() => {
@@ -35,13 +55,13 @@ export default function Home() {
 
   // 타이핑할 때마다 렌더하지 않도록 디바운스
   useEffect(() => {
-    if (!text.trim() || !styleLoaded) return;
+    if (!text.trim() || !styleLoaded || !bgLoaded) return;
     const t = setTimeout(() => {
       setLoading(true);
       setPreviewUrl(url);
     }, 400);
     return () => clearTimeout(t);
-  }, [url, text, styleLoaded]);
+  }, [url, text, styleLoaded, bgLoaded]);
 
   async function download() {
     setDownloading(true);
@@ -129,7 +149,9 @@ export default function Home() {
 
       <ReelsPanel cardUrl={previewUrl} namePrefix={`cartaviva_${lang}`} />
 
-      <BatchPanel style={style} />
+      <BatchPanel style={style} bgVersion={bgVersion} />
+
+      <BgPanel info={bgInfo} onChanged={loadBackgrounds} />
     </main>
   );
 }

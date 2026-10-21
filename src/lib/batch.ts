@@ -15,11 +15,14 @@ export type CardInput = { text: string; author?: string; lang: Lang; tag?: strin
 export function cardUrl(
   { text, author, lang, tag }: CardInput,
   style: CardStyle = DEFAULT_STYLE,
+  bgVersion = "",
 ): string {
   const q = new URLSearchParams({ text, lang });
   if (author) q.set("author", author);
   if (tag) q.set("tag", tag);
   setStyleParams(q, style);
+  // 배경 목록이 바뀌면 다른 URL → CDN에 캐시된 이전 카드를 받지 않는다 (SPEC 5.4)
+  if (bgVersion) q.set("bgv", bgVersion);
   return `/api/card?${q.toString()}`;
 }
 
@@ -39,9 +42,10 @@ export function planBatch(phrases: Phrase[]): BatchItem[] {
 async function fetchCard(
   p: Phrase,
   style: CardStyle,
+  bgVersion: string,
   signal?: AbortSignal,
 ): Promise<Uint8Array> {
-  const url = cardUrl(p, style);
+  const url = cardUrl(p, style, bgVersion);
   for (let attempt = 0; ; attempt++) {
     try {
       const res = await fetch(url, { signal });
@@ -63,6 +67,7 @@ export type BatchResult = {
 export async function runBatch(
   items: BatchItem[],
   style: CardStyle,
+  bgVersion: string,
   onProgress?: (finished: number, total: number) => void,
   signal?: AbortSignal,
 ): Promise<BatchResult> {
@@ -74,7 +79,7 @@ export async function runBatch(
     while (next < items.length) {
       const i = next++;
       try {
-        pngs[i] = await fetchCard(items[i].phrase, style, signal);
+        pngs[i] = await fetchCard(items[i].phrase, style, bgVersion, signal);
       } catch {
         if (signal?.aborted) throw new DOMException("중단됨", "AbortError");
       }
