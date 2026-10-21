@@ -1,6 +1,8 @@
+import { readFile } from "node:fs/promises";
+import path from "node:path";
 import { ImageResponse } from "next/og";
 import { fontStack, loadFonts } from "@/lib/fonts";
-import { pickBackground } from "@/lib/higgsfield";
+import { LOCAL_BG, pickBackground } from "@/lib/higgsfield";
 import type { Lang } from "@/lib/i18n";
 import { DEFAULT_STYLE, FONT_FAMILY, type CardStyle } from "@/lib/style";
 import { CARD_HEIGHT, CARD_WIDTH, QuoteCard } from "@/lib/templates/quote";
@@ -28,10 +30,19 @@ function imageMime(buf: Uint8Array): string | null {
   return null;
 }
 
-async function fetchBackground(url: string): Promise<string | null> {
+async function readBytes(url: string): Promise<Uint8Array | null> {
+  // 저장소 파일(public/bg)은 디스크에서 바로 읽는다
+  if (LOCAL_BG.test(url)) {
+    return new Uint8Array(await readFile(path.join(process.cwd(), "public", url)));
+  }
   const res = await fetch(url, { signal: AbortSignal.timeout(8000) });
   if (!res.ok) return null;
-  const buf = new Uint8Array(await res.arrayBuffer());
+  return new Uint8Array(await res.arrayBuffer());
+}
+
+async function fetchBackground(url: string): Promise<string | null> {
+  const buf = await readBytes(url);
+  if (!buf) return null;
   const mime = buf.byteLength <= MAX_BG_BYTES ? imageMime(buf) : null;
   if (!mime) return null;
   return `data:${mime};base64,${Buffer.from(buf).toString("base64")}`;

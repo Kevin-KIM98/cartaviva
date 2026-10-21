@@ -130,6 +130,8 @@ cartaviva/
   `tag` 열 → 그룹 매핑(예: motivacion/motivation/동기부여 → motivation). 매핑 없으면 calm
 - **bg-cache.json 형식**: `{ "items": [{ "id": "motivation-1", "url": "https://...", "createdAt": "2026-10-21" }] }`
   - `id` = 프롬프트 id. 같은 id는 첫 항목만 사용(프롬프트당 1개). 이미지 형식은 PNG/JPEG만(next/og 제약)
+  - `url`은 외부 `https://` 주소 또는 저장소 파일 `/bg/{id}.jpg`(= `public/bg/`). 파일로 받은 이미지는
+    4:5 가운데 크롭 → 1080×1350 JPEG(품질 85)로 줄여 `public/bg/`에 넣는다(원본 PNG는 수십 MB라 커밋하지 않음)
 - **카드 적용**: `/api/card`의 `bg` = `auto`(기본) | `gradient`, `tag` = 문구의 tag 열
   - `auto`: 태그 그룹의 캐시 이미지 중 문구 해시로 1장 고정 선택 → 없으면 전체 캐시 → 없으면 그라데이션
   - 이미지 위에 검정 오버레이 45%(5.3 스타일 패널에서 조절 예정). 이미지 다운로드 실패·형식 불일치 시 그라데이션

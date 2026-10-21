@@ -92,6 +92,13 @@ export function generateParams(promptId: string, model = "gpt_image_2_5") {
 
 export type BgCacheItem = { id: string; url: string; createdAt?: string };
 
+/** 외부 http(s) 주소 또는 저장소 파일 /bg/xxx.jpg|png (public/bg) */
+export const LOCAL_BG = /^\/bg\/[\w-]+\.(jpe?g|png)$/;
+
+function isBgUrl(url: unknown): url is string {
+  return typeof url === "string" && (/^https?:\/\//.test(url) || LOCAL_BG.test(url));
+}
+
 /** 캐시 항목 검증: 알려진 프롬프트 id, http(s) URL, id당 첫 항목만 */
 export function cachedBackgrounds(): (BgCacheItem & { group: BgGroup })[] {
   const known = new Map(allPrompts().map((p) => [p.id, p.group]));
@@ -100,7 +107,7 @@ export function cachedBackgrounds(): (BgCacheItem & { group: BgGroup })[] {
   const out: (BgCacheItem & { group: BgGroup })[] = [];
   for (const it of items) {
     const group = known.get(it?.id);
-    if (!group || seen.has(it.id) || !/^https?:\/\//.test(it.url ?? "")) continue;
+    if (!group || seen.has(it.id) || !isBgUrl(it.url)) continue;
     seen.add(it.id);
     out.push({ ...it, group });
   }
