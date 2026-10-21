@@ -2,6 +2,7 @@
 
 import { useEffect, useMemo, useState } from "react";
 import { BatchPanel } from "@/app/batch-panel";
+import { ReelsPanel } from "@/app/reels-panel";
 import { StylePanel } from "@/app/style-panel";
 import { cardUrl, saveBlob } from "@/lib/batch";
 import { LANGS, type Lang } from "@/lib/i18n";
@@ -125,6 +126,8 @@ export default function Home() {
       >
         {downloading ? "준비 중…" : "PNG 다운로드 (1080×1350)"}
       </button>
+
+      <ReelsPanel cardUrl={previewUrl} namePrefix={`cartaviva_${lang}`} />
 
       <BatchPanel style={style} />
     </main>

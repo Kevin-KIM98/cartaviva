@@ -22,6 +22,7 @@ npm run dev
 - 카드 렌더는 서버(`/api/card`)가 Google Fonts에서 글자를 받아 그리므로 오프라인에서는 동작하지 않음
 - 배경 이미지를 추가하려면 `data/bg-cache.json` 수정 후 커밋(SPEC 5.4)
 - PWA 아이콘을 바꾸려면 `node scripts/make-icons.mjs`
+- 릴스 MP4 변환은 첫 사용 때 unpkg CDN에서 ffmpeg core(~31MB)를 받음(SPEC 5.5.2)
 
 ## 다음 작업
-docs/SPEC.md §6 의 "Claude Code 프롬프트 5"(릴스, 옵션).
+SPEC §6 프롬프트 1~5 완료. 남은 배경 프롬프트(music·love·calm)는 `/api/bg`의 `missing` 참고.
