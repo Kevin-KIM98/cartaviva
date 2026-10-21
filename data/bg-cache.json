@@ -4,6 +4,11 @@
     { "id": "motivation-2", "url": "/bg/motivation-2.jpg", "createdAt": "2026-10-21" },
     { "id": "motivation-3", "url": "/bg/motivation-3.jpg", "createdAt": "2026-10-21" },
     { "id": "motivation-4", "url": "/bg/motivation-4.jpg", "createdAt": "2026-10-21" },
-    { "id": "motivation-5", "url": "/bg/motivation-5.jpg", "createdAt": "2026-10-21" }
+    { "id": "motivation-5", "url": "/bg/motivation-5.jpg", "createdAt": "2026-10-21" },
+    { "id": "music-1", "url": "/bg/music-1.jpg", "createdAt": "2026-10-21" },
+    { "id": "music-2", "url": "/bg/music-2.jpg", "createdAt": "2026-10-21" },
+    { "id": "music-3", "url": "/bg/music-3.jpg", "createdAt": "2026-10-21" },
+    { "id": "music-4", "url": "/bg/music-4.jpg", "createdAt": "2026-10-21" },
+    { "id": "music-5", "url": "/bg/music-5.jpg", "createdAt": "2026-10-21" }
   ]
 }
