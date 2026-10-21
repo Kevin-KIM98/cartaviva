@@ -125,6 +125,13 @@ export default function Home() {
       >
         {downloading ? "준비 중…" : "PNG 다운로드 (1080×1350)"}
       </button>
+
+      <a
+        href="/api/batch"
+        className="flex h-12 items-center justify-center rounded-full border border-black/15 font-semibold dark:border-white/20"
+      >
+        샘플 CSV 전체 ZIP 다운로드
+      </a>
     </main>
   );
 }

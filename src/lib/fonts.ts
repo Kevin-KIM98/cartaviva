@@ -1,7 +1,7 @@
 // Google Fonts에서 카드에 쓰인 글자만 서브셋으로 받아 next/og에 넘긴다.
 // (CJK 전체 폰트는 수 MB라 번들에 넣지 않는다.)
 
-export type Lang = "es" | "en" | "ja" | "ko";
+import type { Lang } from "@/lib/i18n";
 
 type FontWeight = 400 | 700;
 
@@ -13,6 +13,19 @@ export type OgFont = {
 };
 
 const FAMILIES = ["Noto Sans", "Noto Sans JP", "Noto Sans KR"] as const;
+
+const KANA = /[\u3040-\u30ff]/;
+const HANGUL = /[\u1100-\u11ff\u3130-\u318f\uac00-\ud7af]/;
+const HAN = /[\u3400-\u9fff\uff00-\uffef]/;
+
+/** 글자에 실제로 필요한 패밀리만 (라틴 카드에 CJK 폰트를 받지 않도록) */
+function familiesFor(lang: Lang, text: string): string[] {
+  const out: string[] = ["Noto Sans"];
+  const han = HAN.test(text);
+  if (KANA.test(text) || (han && lang !== "ko")) out.push("Noto Sans JP");
+  if (HANGUL.test(text) || (han && lang === "ko")) out.push("Noto Sans KR");
+  return out;
+}
 
 const cache = new Map<string, Promise<ArrayBuffer | null>>();
 
@@ -51,6 +64,7 @@ export function fontStack(lang: Lang): string[] {
 }
 
 export async function loadFonts(
+  lang: Lang,
   texts: Partial<Record<FontWeight, string>>,
 ): Promise<OgFont[]> {
   const jobs: Promise<OgFont | null>[] = [];
@@ -59,7 +73,7 @@ export async function loadFonts(
     const weight = Number(w) as FontWeight;
     // 같은 글자는 한 번만 요청
     const uniq = Array.from(new Set(Array.from(text))).join("");
-    for (const name of FAMILIES) {
+    for (const name of familiesFor(lang, uniq)) {
       jobs.push(
         loadSubset(name, weight, uniq).then((data) =>
           data ? { name, data, weight, style: "normal" as const } : null,

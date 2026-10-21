@@ -1,4 +1,4 @@
-import type { Lang } from "@/lib/fonts";
+import type { Lang } from "@/lib/i18n";
 
 export const CARD_WIDTH = 1080;
 export const CARD_HEIGHT = 1350;
