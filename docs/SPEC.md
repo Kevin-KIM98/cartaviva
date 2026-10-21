@@ -73,11 +73,12 @@ cartaviva/
 ├─ src/app/
 │  ├─ page.tsx               # 모바일 UI: 시트 붙여넣기 → 스타일 → 생성 → ZIP
 │  ├─ api/card/route.tsx     # next/og 카드 1장 렌더
-│  ├─ api/batch/route.ts     # CSV→카드 N장→ZIP
-│  └─ api/bg/route.ts        # Higgsfield 무료 배경 생성·캐시
+│  ├─ api/phrases/route.ts   # 샘플 data/phrases.csv 제공
+│  └─ api/bg/route.ts        # 배경 캐시 목록·프롬프트 템플릿 조회(생성은 하지 않음)
 ├─ src/lib/
 │  ├─ templates/             # 카드 템플릿 (quote, list, tip, lyric)
-│  ├─ higgsfield.ts          # 무료 생성 호출·URL 캐시
+│  ├─ batch.ts               # 브라우저 배치: /api/card 병렬 5 요청 → ZIP
+│  ├─ higgsfield.ts          # 무료 전용 호출 파라미터·프롬프트 템플릿·배경 캐시 선택
 │  ├─ hash.ts                # 중복 방지 해시
 │  └─ i18n.ts                # 언어 열 선택
 └─ scripts/export-reels.ts   # 옵션: PNG→MP4
@@ -90,6 +91,8 @@ cartaviva/
 ### 5.1 입력
 - 시트 URL 붙여넣기(공개 CSV) 또는 직접 텍스트 붙여넣기(한 줄 = 한 카드)
 - 열: `id, lang, text, author, tag, series`. `lang` 미지정 시 기본 `es`
+- **언어 선택**: 한 행 = 한 언어(long 형식). 일괄 생성 화면에서 ES/EN/JA/KO 칩으로 생성할 언어를 고른다(기본: CSV에 있는 언어 전부).
+  같은 `id`를 언어별 행으로 두면 언어만 바꿔 같은 디자인으로 재생성된다(1.2)
 
 ### 5.2 템플릿 (4종, 처음엔 quote 1종만 완성 후 확장)
 - `quote`: 중앙 큰 문구 + 하단 작가/시리즈 + 로고
@@ -102,17 +105,62 @@ cartaviva/
 - 오버레이 그라데이션 강도 0~80%, 코너 라운드, 안전 여백 96px
 - 로고 위치 4곳, 투명도
 - 프리셋 저장(localStorage)
+- **확정 파라미터** (`/api/card` 쿼리, 기본값이면 생략)
+
+  | 쿼리 | 값 | 기본 | 비고 |
+  |---|---|---|---|
+  | `font` | `noto` \| `inter` \| `playfair` | `noto` | 라틴 글자만 선택 폰트. JA/KO 글자는 항상 Noto Sans JP/KR |
+  | `size` | `0`(자동) 또는 48~96 | `0` | 자동 = 글자 수 기준 48~96px |
+  | `overlay` | 0~80 (%) | 45 | **배경 이미지에만** 적용하는 검정 오버레이. 그라데이션 배경엔 적용 안 함. 성능 때문에 단색(그라데이션 오버레이는 장당 +0.25초) |
+  | `radius` | 0~120 (px) | 0 | 카드 모서리. 바깥은 투명 PNG |
+  | `margin` | 48~160 (px) | 96 | 안전 여백 |
+  | `logo` | `tl` \| `tr` \| `bl` \| `br` | `br` | 워터마크 위치. 로고 파일이 생기기 전까지 "CARTAVIVA" 글자 |
+  | `logoOpacity` | 0~100 (%) | 45 | 0이면 숨김 |
+- 프리셋: 이름 붙여 localStorage에 저장·불러오기·삭제. 마지막 스타일은 자동 저장. 저장 실패(사파리 비공개 모드 등)해도 동작
 
 ### 5.4 배경 (Higgsfield 무료)
 - 프롬프트 템플릿: `"soft abstract gradient, warm latin sunset tones, bokeh, no text, no people, minimal, 4:5"` 등 태그별 5개 고정
 - 호출 규칙: `use_free_gens=true, max_credits=0`. 무료 잔량 0이면 **크레딧으로 넘어가지 말고** 그라데이션 폴백
 - 생성 URL은 `data/bg-cache.json`에 저장해 재사용(한 배경을 여러 문구에 재활용)
 - 이미지당 1개만 생성(변형 2개 금지)
+- **생성 위치**: Higgsfield MCP는 작업 세션(Claude 등)의 도구라 배포된 앱이 런타임에 호출할 수 없다.
+  생성은 앱 밖에서 하고, 결과 URL을 `data/bg-cache.json`에 넣어 커밋·배포하면 앱이 읽어 쓴다.
+  - 무료 생성이 되는 커넥터에서만 생성한다. (2026-10-21 확인: 이 계정은 ChatGPT(OpenAI) Higgsfield 커넥터에서만 무료 생성 가능, Claude Code 커넥터는 불가 → 생성 0장)
+- **프롬프트 템플릿**: 그룹 4개(motivation, music, love, calm) × 5개 = 20개, `src/lib/higgsfield.ts`에 id(`motivation-1` 등)로 고정.
+  `tag` 열 → 그룹 매핑(예: motivacion/motivation/동기부여 → motivation). 매핑 없으면 calm
+- **bg-cache.json 형식**: `{ "items": [{ "id": "motivation-1", "url": "https://...", "createdAt": "2026-10-21" }] }`
+  - `id` = 프롬프트 id. 같은 id는 첫 항목만 사용(프롬프트당 1개). 이미지 형식은 PNG/JPEG만(next/og 제약)
+  - `url`은 외부 `https://` 주소 또는 저장소 파일 `/bg/{id}.jpg`(= `public/bg/`). 파일로 받은 이미지는
+    4:5 가운데 크롭 → 1080×1350 JPEG(품질 85)로 줄여 `public/bg/`에 넣는다(원본 PNG는 수십 MB라 커밋하지 않음)
+- **카드 적용**: `/api/card`의 `bg` = `auto`(기본) | `gradient`, `tag` = 문구의 tag 열
+  - `auto`: 태그 그룹의 캐시 이미지 중 문구 해시로 1장 고정 선택 → 없으면 전체 캐시 → 없으면 그라데이션
+  - 이미지 위에 검정 오버레이 45%(5.3 스타일 패널에서 조절 예정). 이미지 다운로드 실패·형식 불일치 시 그라데이션
 
 ### 5.5 배치·출력
 - 100장 기준 60초 이내(서버 렌더 병렬 5)
+  - 배치는 **브라우저가 진행**한다(방식 A): CSV 파싱 → `/api/card`를 동시 5개씩 요청 → 브라우저에서 ZIP으로 묶어 다운로드.
+    카드 1장 = 서버 요청 1번이라 함수 제한 시간(60초)에 걸리지 않는다. 서버에서 ZIP을 만드는 API는 두지 않는다.
+  - 실패한 카드는 1번 재시도, 그래도 실패하면 ZIP에서 빼고 화면에 id를 보여준다
 - 파일명 `{series}_{lang}_{id}.png`, 캐러셀은 `_01~_10`
+  - `series`는 슬러그로 변환: 소문자, 공백→`-`, 글자·숫자·`-` 외 제거(유니코드 글자는 유지). 예: `Frases que suenan` → `frases-que-suenan`. 비어 있으면 `cartaviva`
 - ZIP 다운로드 + 캡션 TXT 자동 생성(문구 + 해시태그 10개 + CTA)
+  - 카드마다 같은 이름의 `.txt` 1개. 순서: 문구 / `— 작가` / CTA / AI 라벨(5.6) / 해시태그 10개(`tag` 열 + 언어별 고정 태그, 중복 제거)
+  - 입력: CSV 붙여넣기 / CSV 파일 선택 / 샘플 불러오기(`/api/phrases` = `data/phrases.csv`)
+  - `text`가 빈 행은 건너뜀. 같은 파일명이 겹치면 `_2`, `_3` 접미사
+
+### 5.5.1 PWA·배포
+- `manifest.webmanifest`(Next `app/manifest.ts`): 이름 CARTAVIVA, `display: standalone`, 테마 `#0e0b16`, 아이콘 192/512 + maskable 512, iOS용 apple-touch-icon 180
+- 서비스 워커는 두지 않는다(오프라인 캐시 불필요, 카드 렌더는 서버 필요). 설치(홈 화면 추가)만 지원
+- Vercel: 저장소 import → 기본 설정(Next.js) 그대로 배포. 환경 변수 없음. README에 모바일 배포 절차
+
+### 5.5.2 릴스 MP4 (옵션, 프롬프트 5)
+- 입력: 화면의 현재 카드 또는 직접 고른 PNG 1장. 버튼 하나로 5초 MP4 1개
+- 출력: H.264 MP4, **1080×1920(9:16)**, 30fps, 5초, 무음. 파일명 = 원본 이름 또는 `cartaviva_{lang}_{시각}.mp4`
+  - 카드(4:5)는 가운데에 두고 위아래 빈 곳은 같은 카드를 흐리게·어둡게 깐 배경으로 채운다(브라우저가 canvas blur를 지원하지 않으면 단색 `#0e0b16`)
+  - 카드 줌인 1.00 → 1.05배(5초 동안 선형, 가운데 기준)
+- 방식: 프레임 150장은 브라우저 canvas로 그리고(부드러운 소수점 줌), 인코딩만 `ffmpeg.wasm`(싱글스레드 core, `libx264 -preset ultrafast -crf 20`)
+  - core(~31MB)는 첫 사용 때 unpkg CDN에서 받는다(저장소·번들에 넣지 않음). SharedArrayBuffer·COOP/COEP 헤더 불필요
+  - 서버 비용 0. 휴대폰에서는 수십 초 걸릴 수 있어 진행률 표시
 
 ### 5.6 안전장치
 - 중복 해시 차단, 타인 문구 금지 체크박스(원문 작성 확인), AI 라벨 문구 캡션 자동 삽입("Imagen generada con IA")
@@ -134,6 +182,7 @@ quote 템플릿 1개만 먼저 완성하고, 모바일 폭 기준 page.tsx에
 data/phrases.csv를 파싱해 /api/batch가 모든 행을 카드로 렌더해 ZIP으로 돌려주도록 구현.
 캡션 TXT 동봉, 파일명 규칙은 SPEC 5.5. 병렬 5개 제한.
 ```
+> 2026-10-21 변경: 서버 ZIP은 100장 기준 60초에 근접해 브라우저 배치(5.5 방식 A)로 대체.
 
 **프롬프트 3 — Higgsfield 배경**
 ```
@@ -141,6 +190,7 @@ src/lib/higgsfield.ts를 만들어 Higgsfield MCP generate_image를 use_free_gen
 max_credits=0으로만 호출하고 결과 URL을 data/bg-cache.json에 캐시해.
 무료 잔량이 없으면 그라데이션 폴백. 이미지는 프롬프트당 1개만 생성해.
 ```
+> 2026-10-21 변경: 앱은 캐시 읽기·폴백만 담당, 생성은 앱 밖에서(5.4 생성 위치).
 
 **프롬프트 4 — 스타일·다국어·PWA**
 ```

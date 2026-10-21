@@ -1,0 +1,91 @@
+import { readFile } from "node:fs/promises";
+import path from "node:path";
+import { ImageResponse } from "next/og";
+import { fontStack, loadFonts } from "@/lib/fonts";
+import { LOCAL_BG, pickBackground } from "@/lib/higgsfield";
+import type { Lang } from "@/lib/i18n";
+import { DEFAULT_STYLE, FONT_FAMILY, type CardStyle } from "@/lib/style";
+import { CARD_HEIGHT, CARD_WIDTH, QuoteCard } from "@/lib/templates/quote";
+
+const WATERMARK = "CARTAVIVA";
+const MAX_BG_BYTES = 8 * 1024 * 1024;
+
+export type BgMode = "auto" | "gradient";
+
+export type QuoteInput = {
+  text: string;
+  author?: string;
+  lang: Lang;
+  tag?: string;
+  bg?: BgMode;
+  style?: CardStyle;
+};
+
+const bgCache = new Map<string, Promise<string | null>>();
+
+/** next/og는 PNG/JPEG만 그린다. 매직 바이트로 확인 */
+function imageMime(buf: Uint8Array): string | null {
+  if (buf[0] === 0x89 && buf[1] === 0x50 && buf[2] === 0x4e && buf[3] === 0x47) return "image/png";
+  if (buf[0] === 0xff && buf[1] === 0xd8 && buf[2] === 0xff) return "image/jpeg";
+  return null;
+}
+
+async function readBytes(url: string): Promise<Uint8Array | null> {
+  // 저장소 파일(public/bg)은 디스크에서 바로 읽는다
+  if (LOCAL_BG.test(url)) {
+    return new Uint8Array(await readFile(path.join(process.cwd(), "public", url)));
+  }
+  const res = await fetch(url, { signal: AbortSignal.timeout(8000) });
+  if (!res.ok) return null;
+  return new Uint8Array(await res.arrayBuffer());
+}
+
+async function fetchBackground(url: string): Promise<string | null> {
+  const buf = await readBytes(url);
+  if (!buf) return null;
+  const mime = buf.byteLength <= MAX_BG_BYTES ? imageMime(buf) : null;
+  if (!mime) return null;
+  return `data:${mime};base64,${Buffer.from(buf).toString("base64")}`;
+}
+
+/** 배경 이미지를 data URL로 받아 프로세스 안에서 재사용. 실패하면 null(그라데이션) */
+function loadBackground(url: string): Promise<string | null> {
+  let p = bgCache.get(url);
+  if (!p) {
+    p = fetchBackground(url).catch(() => null);
+    // 실패는 캐시하지 않아 다음 요청에서 다시 시도
+    p.then((v) => v ?? bgCache.delete(url));
+    bgCache.set(url, p);
+    if (bgCache.size > 30) bgCache.delete(bgCache.keys().next().value!);
+  }
+  return p;
+}
+
+export async function renderQuote(
+  { text, author, lang, tag, bg = "auto", style = DEFAULT_STYLE }: QuoteInput,
+  headers?: Record<string, string>,
+): Promise<ImageResponse> {
+  const body = text.trim().slice(0, 300) || " ";
+  const by = (author ?? "").trim().slice(0, 60);
+  const bgUrl = bg === "auto" ? pickBackground(tag, body) : null;
+  const latin = FONT_FAMILY[style.font];
+
+  const [fonts, background] = await Promise.all([
+    loadFonts(lang, { 700: body + WATERMARK, 400: by ? `— ${by}` : "" }, latin),
+    bgUrl ? loadBackground(bgUrl) : null,
+  ]);
+
+  return new ImageResponse(
+    (
+      <QuoteCard
+        text={body}
+        author={by || undefined}
+        lang={lang}
+        fontFamily={fontStack(lang, latin).map((f) => `"${f}"`).join(", ")}
+        background={background}
+        style={style}
+      />
+    ),
+    { width: CARD_WIDTH, height: CARD_HEIGHT, fonts, headers },
+  );
+}

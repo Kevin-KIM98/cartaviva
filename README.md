@@ -13,5 +13,16 @@ npm install
 npm run dev
 ```
 
+## Vercel 배포 (모바일에서)
+1. vercel.com 로그인(GitHub 계정) → **Add New… → Project**
+2. `Kevin-KIM98/cartaviva` **Import** → Framework는 Next.js 자동 인식, 설정·환경 변수 변경 없이 **Deploy**
+3. 배포 URL을 휴대폰 브라우저로 열고 **홈 화면에 추가**(iOS: 공유 → 홈 화면에 추가 / Android: 메뉴 → 앱 설치)
+4. 이후 `main`에 머지하면 자동 재배포. 다른 브랜치는 미리보기 URL이 따로 생김
+
+- 카드 렌더는 서버(`/api/card`)가 Google Fonts에서 글자를 받아 그리므로 오프라인에서는 동작하지 않음
+- 배경 이미지를 추가하려면 `data/bg-cache.json` 수정 후 커밋(SPEC 5.4)
+- PWA 아이콘을 바꾸려면 `node scripts/make-icons.mjs`
+- 릴스 MP4 변환은 첫 사용 때 unpkg CDN에서 ffmpeg core(~31MB)를 받음(SPEC 5.5.2)
+
 ## 다음 작업
-docs/SPEC.md §6 의 "Claude Code 프롬프트 1"부터 순서대로 진행.
+SPEC §6 프롬프트 1~5 완료. 남은 배경 프롬프트(music·love·calm)는 `/api/bg`의 `missing` 참고.
