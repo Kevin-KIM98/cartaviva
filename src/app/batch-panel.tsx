@@ -7,7 +7,7 @@ import { LANGS, type Lang } from "@/lib/i18n";
 import type { CardStyle } from "@/lib/style";
 
 /** CSV → 카드 N장 → ZIP (SPEC 5.5 방식 A, 브라우저에서 진행) */
-export function BatchPanel({ style }: { style: CardStyle }) {
+export function BatchPanel({ style, bgVersion }: { style: CardStyle; bgVersion: string }) {
   const [csv, setCsv] = useState("");
   // 꺼 둔 언어만 기억 → CSV를 바꿔도 새로 생긴 언어는 기본 포함
   const [off, setOff] = useState<Set<Lang>>(new Set());
@@ -64,6 +64,7 @@ export function BatchPanel({ style }: { style: CardStyle }) {
       const result = await runBatch(
         items,
         style,
+        bgVersion,
         (done, total) => setProgress({ done, total }),
         ctrl.signal,
       );

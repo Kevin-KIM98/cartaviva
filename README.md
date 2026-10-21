@@ -20,7 +20,11 @@ npm run dev
 4. 이후 `main`에 머지하면 자동 재배포. 다른 브랜치는 미리보기 URL이 따로 생김
 
 - 카드 렌더는 서버(`/api/card`)가 Google Fonts에서 글자를 받아 그리므로 오프라인에서는 동작하지 않음
-- 배경 이미지를 추가하려면 `data/bg-cache.json` 수정 후 커밋(SPEC 5.4)
+- 배경 이미지는 앱의 **배경 관리**에서 직접 올릴 수 있음(SPEC 5.4). 처음 한 번 설정:
+  1. Vercel 프로젝트 → **Storage → Create Database → Blob** → 이 프로젝트에 연결(`BLOB_READ_WRITE_TOKEN` 자동 추가)
+  2. **Settings → Environment Variables**에 `ADMIN_PASSWORD` 추가(업로드할 때 입력할 비밀번호)
+  3. **Deployments → 최신 배포 ⋯ → Redeploy**
+- 저장소 파일로 넣을 수도 있음: `public/bg/`에 JPEG + `data/bg-cache.json` 항목 추가 후 커밋
 - PWA 아이콘을 바꾸려면 `node scripts/make-icons.mjs`
 - 릴스 MP4 변환은 첫 사용 때 unpkg CDN에서 ffmpeg core(~31MB)를 받음(SPEC 5.5.2)
 

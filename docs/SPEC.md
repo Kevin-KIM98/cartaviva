@@ -74,7 +74,7 @@ cartaviva/
 │  ├─ page.tsx               # 모바일 UI: 시트 붙여넣기 → 스타일 → 생성 → ZIP
 │  ├─ api/card/route.tsx     # next/og 카드 1장 렌더
 │  ├─ api/phrases/route.ts   # 샘플 data/phrases.csv 제공
-│  └─ api/bg/route.ts        # 배경 캐시 목록·프롬프트 템플릿 조회(생성은 하지 않음)
+│  └─ api/bg/route.ts        # 배경 목록 조회·업로드·삭제(생성은 하지 않음)
 ├─ src/lib/
 │  ├─ templates/             # 카드 템플릿 (quote, list, tip, lyric)
 │  ├─ batch.ts               # 브라우저 배치: /api/card 병렬 5 요청 → ZIP
@@ -132,6 +132,14 @@ cartaviva/
   - `id` = 프롬프트 id. 같은 id는 첫 항목만 사용(프롬프트당 1개). 이미지 형식은 PNG/JPEG만(next/og 제약)
   - `url`은 외부 `https://` 주소 또는 저장소 파일 `/bg/{id}.jpg`(= `public/bg/`). 파일로 받은 이미지는
     4:5 가운데 크롭 → 1080×1350 JPEG(품질 85)로 줄여 `public/bg/`에 넣는다(원본 PNG는 수십 MB라 커밋하지 않음)
+- **앱에서 직접 업로드** (2026-10-21 추가): 화면의 "배경 관리"에서 프롬프트 id(슬롯)를 골라 이미지를 올린다
+  - 브라우저가 4:5 가운데 크롭 → 1080×1350 JPEG(품질 85)로 줄인 뒤 `POST /api/bg?id={id}`(헤더 `x-admin-password`)로 보낸다
+  - 저장: Vercel Blob `bg/{id}-{랜덤}.jpg`(public). 같은 id를 다시 올리면 새 파일로 바꾸고 이전 파일은 지운다(id당 항상 1개)
+  - 삭제: `DELETE /api/bg?id={id}`. 업로드한 것만 지울 수 있고 저장소 파일(`public/bg`)은 지울 수 없다
+  - 같은 id에 저장소 파일과 업로드가 둘 다 있으면 **업로드가 우선**
+  - 환경 변수: `BLOB_READ_WRITE_TOKEN`(Vercel에서 Blob 저장소를 프로젝트에 연결하면 자동), `ADMIN_PASSWORD`(직접 설정). 둘 중 하나라도 없으면 업로드·삭제는 꺼지고 목록만 보인다
+  - 서버는 업로드 목록을 60초 동안 메모리에 캐시한다. `/api/bg` GET의 `version`(배경 목록 해시)을 카드 URL에 `bgv`로 붙여, 배경이 바뀌면 카드 CDN 캐시도 새로 받게 한다
+  - JPEG만, 2MB 이하. 관리자 비밀번호는 해당 브라우저 localStorage에만 저장
 - **카드 적용**: `/api/card`의 `bg` = `auto`(기본) | `gradient`, `tag` = 문구의 tag 열
   - `auto`: 태그 그룹의 캐시 이미지 중 문구 해시로 1장 고정 선택 → 없으면 전체 캐시 → 없으면 그라데이션
   - 이미지 위에 검정 오버레이 45%(5.3 스타일 패널에서 조절 예정). 이미지 다운로드 실패·형식 불일치 시 그라데이션

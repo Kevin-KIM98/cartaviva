@@ -2,6 +2,7 @@ import { readFile } from "node:fs/promises";
 import path from "node:path";
 import { ImageResponse } from "next/og";
 import { fontStack, loadFonts } from "@/lib/fonts";
+import { allBackgrounds } from "@/lib/bg-store";
 import { LOCAL_BG, pickBackground } from "@/lib/higgsfield";
 import type { Lang } from "@/lib/i18n";
 import { DEFAULT_STYLE, FONT_FAMILY, type CardStyle } from "@/lib/style";
@@ -67,7 +68,7 @@ export async function renderQuote(
 ): Promise<ImageResponse> {
   const body = text.trim().slice(0, 300) || " ";
   const by = (author ?? "").trim().slice(0, 60);
-  const bgUrl = bg === "auto" ? pickBackground(tag, body) : null;
+  const bgUrl = bg === "auto" ? pickBackground(await allBackgrounds(), tag, body) : null;
   const latin = FONT_FAMILY[style.font];
 
   const [fonts, background] = await Promise.all([
