@@ -8,6 +8,8 @@ export async function GET(req: Request) {
       text: searchParams.get("text") ?? "",
       author: searchParams.get("author") ?? "",
       lang: normalizeLang(searchParams.get("lang")),
+      tag: searchParams.get("tag") ?? "",
+      bg: searchParams.get("bg") === "gradient" ? "gradient" : "auto",
     },
     { "Cache-Control": "public, max-age=86400, immutable" },
   );

@@ -74,11 +74,11 @@ cartaviva/
 │  ├─ page.tsx               # 모바일 UI: 시트 붙여넣기 → 스타일 → 생성 → ZIP
 │  ├─ api/card/route.tsx     # next/og 카드 1장 렌더
 │  ├─ api/phrases/route.ts   # 샘플 data/phrases.csv 제공
-│  └─ api/bg/route.ts        # Higgsfield 무료 배경 생성·캐시
+│  └─ api/bg/route.ts        # 배경 캐시 목록·프롬프트 템플릿 조회(생성은 하지 않음)
 ├─ src/lib/
 │  ├─ templates/             # 카드 템플릿 (quote, list, tip, lyric)
 │  ├─ batch.ts               # 브라우저 배치: /api/card 병렬 5 요청 → ZIP
-│  ├─ higgsfield.ts          # 무료 생성 호출·URL 캐시
+│  ├─ higgsfield.ts          # 무료 전용 호출 파라미터·프롬프트 템플릿·배경 캐시 선택
 │  ├─ hash.ts                # 중복 방지 해시
 │  └─ i18n.ts                # 언어 열 선택
 └─ scripts/export-reels.ts   # 옵션: PNG→MP4
@@ -109,6 +109,16 @@ cartaviva/
 - 호출 규칙: `use_free_gens=true, max_credits=0`. 무료 잔량 0이면 **크레딧으로 넘어가지 말고** 그라데이션 폴백
 - 생성 URL은 `data/bg-cache.json`에 저장해 재사용(한 배경을 여러 문구에 재활용)
 - 이미지당 1개만 생성(변형 2개 금지)
+- **생성 위치**: Higgsfield MCP는 작업 세션(Claude 등)의 도구라 배포된 앱이 런타임에 호출할 수 없다.
+  생성은 앱 밖에서 하고, 결과 URL을 `data/bg-cache.json`에 넣어 커밋·배포하면 앱이 읽어 쓴다.
+  - 무료 생성이 되는 커넥터에서만 생성한다. (2026-10-21 확인: 이 계정은 ChatGPT(OpenAI) Higgsfield 커넥터에서만 무료 생성 가능, Claude Code 커넥터는 불가 → 생성 0장)
+- **프롬프트 템플릿**: 그룹 4개(motivation, music, love, calm) × 5개 = 20개, `src/lib/higgsfield.ts`에 id(`motivation-1` 등)로 고정.
+  `tag` 열 → 그룹 매핑(예: motivacion/motivation/동기부여 → motivation). 매핑 없으면 calm
+- **bg-cache.json 형식**: `{ "items": [{ "id": "motivation-1", "url": "https://...", "createdAt": "2026-10-21" }] }`
+  - `id` = 프롬프트 id. 같은 id는 첫 항목만 사용(프롬프트당 1개). 이미지 형식은 PNG/JPEG만(next/og 제약)
+- **카드 적용**: `/api/card`의 `bg` = `auto`(기본) | `gradient`, `tag` = 문구의 tag 열
+  - `auto`: 태그 그룹의 캐시 이미지 중 문구 해시로 1장 고정 선택 → 없으면 전체 캐시 → 없으면 그라데이션
+  - 이미지 위에 검정 오버레이 45%(5.3 스타일 패널에서 조절 예정). 이미지 다운로드 실패·형식 불일치 시 그라데이션
 
 ### 5.5 배치·출력
 - 100장 기준 60초 이내(서버 렌더 병렬 5)
@@ -150,6 +160,7 @@ src/lib/higgsfield.ts를 만들어 Higgsfield MCP generate_image를 use_free_gen
 max_credits=0으로만 호출하고 결과 URL을 data/bg-cache.json에 캐시해.
 무료 잔량이 없으면 그라데이션 폴백. 이미지는 프롬프트당 1개만 생성해.
 ```
+> 2026-10-21 변경: 앱은 캐시 읽기·폴백만 담당, 생성은 앱 밖에서(5.4 생성 위치).
 
 **프롬프트 4 — 스타일·다국어·PWA**
 ```

@@ -9,9 +9,10 @@ import type { Lang } from "@/lib/i18n";
 const CONCURRENCY = 5;
 export const MAX_ROWS = 200;
 
-export function cardUrl(text: string, author: string, lang: Lang): string {
+export function cardUrl(text: string, author: string, lang: Lang, tag = ""): string {
   const q = new URLSearchParams({ text, lang });
   if (author) q.set("author", author);
+  if (tag) q.set("tag", tag);
   return `/api/card?${q.toString()}`;
 }
 
@@ -29,7 +30,7 @@ export function planBatch(phrases: Phrase[]): BatchItem[] {
 }
 
 async function fetchCard(p: Phrase, signal?: AbortSignal): Promise<Uint8Array> {
-  const url = cardUrl(p.text, p.author, p.lang);
+  const url = cardUrl(p.text, p.author, p.lang, p.tag);
   for (let attempt = 0; ; attempt++) {
     try {
       const res = await fetch(url, { signal });

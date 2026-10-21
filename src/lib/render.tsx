@@ -1,23 +1,65 @@
 import { ImageResponse } from "next/og";
 import { fontStack, loadFonts } from "@/lib/fonts";
+import { pickBackground } from "@/lib/higgsfield";
 import type { Lang } from "@/lib/i18n";
 import { CARD_HEIGHT, CARD_WIDTH, QuoteCard } from "@/lib/templates/quote";
 
 const WATERMARK = "CARTAVIVA";
+const MAX_BG_BYTES = 8 * 1024 * 1024;
 
-export type QuoteInput = { text: string; author?: string; lang: Lang };
+export type BgMode = "auto" | "gradient";
+
+export type QuoteInput = {
+  text: string;
+  author?: string;
+  lang: Lang;
+  tag?: string;
+  bg?: BgMode;
+};
+
+const bgCache = new Map<string, Promise<string | null>>();
+
+/** next/og는 PNG/JPEG만 그린다. 매직 바이트로 확인 */
+function imageMime(buf: Uint8Array): string | null {
+  if (buf[0] === 0x89 && buf[1] === 0x50 && buf[2] === 0x4e && buf[3] === 0x47) return "image/png";
+  if (buf[0] === 0xff && buf[1] === 0xd8 && buf[2] === 0xff) return "image/jpeg";
+  return null;
+}
+
+async function fetchBackground(url: string): Promise<string | null> {
+  const res = await fetch(url, { signal: AbortSignal.timeout(8000) });
+  if (!res.ok) return null;
+  const buf = new Uint8Array(await res.arrayBuffer());
+  const mime = buf.byteLength <= MAX_BG_BYTES ? imageMime(buf) : null;
+  if (!mime) return null;
+  return `data:${mime};base64,${Buffer.from(buf).toString("base64")}`;
+}
+
+/** 배경 이미지를 data URL로 받아 프로세스 안에서 재사용. 실패하면 null(그라데이션) */
+function loadBackground(url: string): Promise<string | null> {
+  let p = bgCache.get(url);
+  if (!p) {
+    p = fetchBackground(url).catch(() => null);
+    // 실패는 캐시하지 않아 다음 요청에서 다시 시도
+    p.then((v) => v ?? bgCache.delete(url));
+    bgCache.set(url, p);
+    if (bgCache.size > 30) bgCache.delete(bgCache.keys().next().value!);
+  }
+  return p;
+}
 
 export async function renderQuote(
-  { text, author, lang }: QuoteInput,
+  { text, author, lang, tag, bg = "auto" }: QuoteInput,
   headers?: Record<string, string>,
 ): Promise<ImageResponse> {
   const body = text.trim().slice(0, 300) || " ";
   const by = (author ?? "").trim().slice(0, 60);
+  const bgUrl = bg === "auto" ? pickBackground(tag, body) : null;
 
-  const fonts = await loadFonts(lang, {
-    700: body + WATERMARK,
-    400: by ? `— ${by}` : "",
-  });
+  const [fonts, background] = await Promise.all([
+    loadFonts(lang, { 700: body + WATERMARK, 400: by ? `— ${by}` : "" }),
+    bgUrl ? loadBackground(bgUrl) : null,
+  ]);
 
   return new ImageResponse(
     (
@@ -26,6 +68,7 @@ export async function renderQuote(
         author={by || undefined}
         lang={lang}
         fontFamily={fontStack(lang).map((f) => `"${f}"`).join(", ")}
+        background={background}
       />
     ),
     { width: CARD_WIDTH, height: CARD_HEIGHT, fonts, headers },
