@@ -9,6 +9,10 @@
     { "id": "music-2", "url": "/bg/music-2.jpg", "createdAt": "2026-10-21" },
     { "id": "music-3", "url": "/bg/music-3.jpg", "createdAt": "2026-10-21" },
     { "id": "music-4", "url": "/bg/music-4.jpg", "createdAt": "2026-10-21" },
-    { "id": "music-5", "url": "/bg/music-5.jpg", "createdAt": "2026-10-21" }
+    { "id": "music-5", "url": "/bg/music-5.jpg", "createdAt": "2026-10-21" },
+    { "id": "love-1", "url": "/bg/love-1.jpg", "createdAt": "2026-10-21" },
+    { "id": "love-2", "url": "/bg/love-2.jpg", "createdAt": "2026-10-21" },
+    { "id": "love-4", "url": "/bg/love-4.jpg", "createdAt": "2026-10-21" },
+    { "id": "love-5", "url": "/bg/love-5.jpg", "createdAt": "2026-10-21" }
   ]
 }
