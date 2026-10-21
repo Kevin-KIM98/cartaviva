@@ -1,0 +1,110 @@
+import type { Lang } from "@/lib/fonts";
+
+export const CARD_WIDTH = 1080;
+export const CARD_HEIGHT = 1350;
+const SAFE = 96;
+
+const CJK = /[぀-ヿ㐀-鿿가-힯＀-￯]/;
+
+/** 글자 수 기준 48~96px. CJK 글자는 폭이 넓어 2자로 센다. */
+export function quoteFontSize(text: string): number {
+  let len = 0;
+  for (const ch of text) len += CJK.test(ch) ? 2 : 1;
+  const min = 48, max = 96, short = 24, long = 220;
+  if (len <= short) return max;
+  if (len >= long) return min;
+  return Math.round(max - ((len - short) / (long - short)) * (max - min));
+}
+
+export type QuoteProps = {
+  text: string;
+  author?: string;
+  lang: Lang;
+  fontFamily: string;
+};
+
+export function QuoteCard({ text, author, lang, fontFamily }: QuoteProps) {
+  const size = quoteFontSize(text);
+  return (
+    <div
+      style={{
+        width: CARD_WIDTH,
+        height: CARD_HEIGHT,
+        display: "flex",
+        flexDirection: "column",
+        position: "relative",
+        padding: SAFE,
+        color: "#f5f1ea",
+        fontFamily,
+        backgroundColor: "#0e0b16",
+        backgroundImage:
+          "linear-gradient(160deg, #241a3a 0%, #17122a 45%, #0b0a12 100%)",
+      }}
+    >
+      {/* 은은한 빛 번짐 */}
+      <div
+        style={{
+          position: "absolute",
+          top: -200,
+          left: -160,
+          width: 900,
+          height: 900,
+          display: "flex",
+          backgroundImage:
+            "radial-gradient(circle at center, rgba(214,120,90,0.28) 0%, rgba(214,120,90,0) 65%)",
+        }}
+      />
+      <div
+        style={{
+          flex: 1,
+          display: "flex",
+          alignItems: "center",
+          justifyContent: "center",
+        }}
+      >
+        <div
+          style={{
+            display: "flex",
+            textAlign: "center",
+            justifyContent: "center",
+            fontSize: size,
+            fontWeight: 700,
+            lineHeight: 1.3,
+            letterSpacing: "-0.01em",
+            wordBreak: lang === "ko" ? "keep-all" : "normal",
+          }}
+        >
+          {text}
+        </div>
+      </div>
+      {author ? (
+        <div
+          style={{
+            display: "flex",
+            justifyContent: "center",
+            fontSize: 36,
+            fontWeight: 400,
+            color: "rgba(245,241,234,0.75)",
+            marginBottom: 56,
+          }}
+        >
+          {`— ${author}`}
+        </div>
+      ) : null}
+      <div
+        style={{
+          position: "absolute",
+          right: SAFE,
+          bottom: SAFE / 2,
+          display: "flex",
+          fontSize: 24,
+          fontWeight: 700,
+          letterSpacing: "0.3em",
+          color: "rgba(245,241,234,0.45)",
+        }}
+      >
+        CARTAVIVA
+      </div>
+    </div>
+  );
+}
