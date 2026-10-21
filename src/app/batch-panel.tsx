@@ -3,16 +3,39 @@
 import { useMemo, useRef, useState } from "react";
 import { MAX_ROWS, planBatch, runBatch, saveBlob, type BatchItem } from "@/lib/batch";
 import { parsePhrases } from "@/lib/csv";
+import { LANGS, type Lang } from "@/lib/i18n";
+import type { CardStyle } from "@/lib/style";
 
 /** CSV → 카드 N장 → ZIP (SPEC 5.5 방식 A, 브라우저에서 진행) */
-export function BatchPanel() {
+export function BatchPanel({ style }: { style: CardStyle }) {
   const [csv, setCsv] = useState("");
+  // 꺼 둔 언어만 기억 → CSV를 바꿔도 새로 생긴 언어는 기본 포함
+  const [off, setOff] = useState<Set<Lang>>(new Set());
   const [progress, setProgress] = useState<{ done: number; total: number } | null>(null);
   const [failed, setFailed] = useState<BatchItem[]>([]);
   const [message, setMessage] = useState("");
   const abortRef = useRef<AbortController | null>(null);
 
-  const items = useMemo(() => planBatch(parsePhrases(csv)), [csv]);
+  const phrases = useMemo(() => parsePhrases(csv), [csv]);
+  const counts = useMemo(() => {
+    const c = new Map<Lang, number>();
+    for (const p of phrases) c.set(p.lang, (c.get(p.lang) ?? 0) + 1);
+    return c;
+  }, [phrases]);
+  // SPEC 5.1 언어 선택: 고른 언어의 행만 생성
+  const items = useMemo(
+    () => planBatch(phrases.filter((p) => !off.has(p.lang))),
+    [phrases, off],
+  );
+
+  function toggleLang(l: Lang) {
+    setOff((prev) => {
+      const next = new Set(prev);
+      if (next.has(l)) next.delete(l);
+      else next.add(l);
+      return next;
+    });
+  }
   const running = progress !== null;
 
   async function loadSample() {
@@ -40,6 +63,7 @@ export function BatchPanel() {
     try {
       const result = await runBatch(
         items,
+        style,
         (done, total) => setProgress({ done, total }),
         ctrl.signal,
       );
@@ -63,7 +87,9 @@ export function BatchPanel() {
   return (
     <section className="mt-4 flex flex-col gap-3 border-t border-black/10 pt-6 dark:border-white/15">
       <h2 className="text-lg font-bold">CSV 일괄 생성</h2>
-      <p className="text-xs opacity-60">열: id, lang, text, author, tag, series</p>
+      <p className="text-xs opacity-60">
+        열: id, lang, text, author, tag, series · 위 스타일이 그대로 적용돼요
+      </p>
 
       <div className="flex gap-2">
         <button
@@ -94,6 +120,33 @@ export function BatchPanel() {
         placeholder={"id,lang,text,author,tag,series\n001,es,\"Hola\",CARTAVIVA,motivacion,Frases que suenan"}
         className="rounded-lg border border-black/15 bg-transparent p-3 font-mono text-xs dark:border-white/20"
       />
+
+      {counts.size ? (
+        <div className="flex flex-col gap-1 text-sm">
+          생성할 언어
+          <div className="flex flex-wrap gap-2">
+            {LANGS.filter((l) => counts.has(l)).map((l) => {
+              const on = !off.has(l);
+              return (
+                <button
+                  key={l}
+                  type="button"
+                  disabled={running}
+                  aria-pressed={on}
+                  onClick={() => toggleLang(l)}
+                  className={`h-9 rounded-full border px-3 text-sm ${
+                    on
+                      ? "border-foreground bg-foreground text-background"
+                      : "border-black/15 opacity-60 dark:border-white/20"
+                  }`}
+                >
+                  {l.toUpperCase()} {counts.get(l)}
+                </button>
+              );
+            })}
+          </div>
+        </div>
+      ) : null}
 
       <p className="text-sm">
         카드 {items.length}장

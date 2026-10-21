@@ -1,8 +1,8 @@
 import type { Lang } from "@/lib/i18n";
+import { DEFAULT_STYLE, type CardStyle } from "@/lib/style";
 
 export const CARD_WIDTH = 1080;
 export const CARD_HEIGHT = 1350;
-const SAFE = 96;
 
 const CJK = /[぀-ヿ㐀-鿿가-힯＀-￯]/;
 
@@ -23,13 +23,19 @@ export type QuoteProps = {
   fontFamily: string;
   /** 배경 이미지(data URL). 없으면 기본 그라데이션 */
   background?: string | null;
+  style?: CardStyle;
 };
 
-/** 배경 이미지 위 검정 오버레이 (SPEC 5.4) */
-const OVERLAY = 0.45;
-
-export function QuoteCard({ text, author, lang, fontFamily, background }: QuoteProps) {
-  const size = quoteFontSize(text);
+export function QuoteCard({
+  text,
+  author,
+  lang,
+  fontFamily,
+  background,
+  style = DEFAULT_STYLE,
+}: QuoteProps) {
+  const size = style.size || quoteFontSize(text);
+  const m = style.margin;
   const layer = {
     position: "absolute",
     top: 0,
@@ -37,6 +43,10 @@ export function QuoteCard({ text, author, lang, fontFamily, background }: QuoteP
     width: CARD_WIDTH,
     height: CARD_HEIGHT,
   } as const;
+  const logoPos = {
+    ...(style.logo[0] === "t" ? { top: m / 2 } : { bottom: m / 2 }),
+    ...(style.logo[1] === "l" ? { left: m } : { right: m }),
+  };
   return (
     // 바깥 상자에는 padding을 두지 않는다. satori가 absolute 자식을 padding 안쪽 기준으로 놓아서
     // 배경 레이어가 밀린다. 여백은 안쪽 콘텐츠 상자에 준다.
@@ -49,13 +59,14 @@ export function QuoteCard({ text, author, lang, fontFamily, background }: QuoteP
         color: "#f5f1ea",
         fontFamily,
         backgroundColor: "#0e0b16",
-        // satori는 backgroundImage: undefined 에서 죽어서 키 자체를 뺀다
+        // satori는 undefined 스타일 값에서 죽어서 키 자체를 뺀다
         ...(background
           ? {}
           : {
               backgroundImage:
                 "linear-gradient(160deg, #241a3a 0%, #17122a 45%, #0b0a12 100%)",
             }),
+        ...(style.radius ? { borderRadius: style.radius, overflow: "hidden" } : {}),
       }}
     >
       {background ? (
@@ -67,7 +78,15 @@ export function QuoteCard({ text, author, lang, fontFamily, background }: QuoteP
             height={CARD_HEIGHT}
             style={{ ...layer, objectFit: "cover" }}
           />
-          <div style={{ ...layer, display: "flex", backgroundColor: `rgba(0,0,0,${OVERLAY})` }} />
+          {style.overlay ? (
+            <div
+              style={{
+                ...layer,
+                display: "flex",
+                backgroundColor: `rgba(0,0,0,${style.overlay / 100})`,
+              }}
+            />
+          ) : null}
         </>
       ) : (
         /* 은은한 빛 번짐 */
@@ -84,7 +103,7 @@ export function QuoteCard({ text, author, lang, fontFamily, background }: QuoteP
           }}
         />
       )}
-      <div style={{ ...layer, display: "flex", flexDirection: "column", padding: SAFE }}>
+      <div style={{ ...layer, display: "flex", flexDirection: "column", padding: m }}>
         <div
           style={{
             flex: 1,
@@ -123,20 +142,21 @@ export function QuoteCard({ text, author, lang, fontFamily, background }: QuoteP
           </div>
         ) : null}
       </div>
-      <div
-        style={{
-          position: "absolute",
-          right: SAFE,
-          bottom: SAFE / 2,
-          display: "flex",
-          fontSize: 24,
-          fontWeight: 700,
-          letterSpacing: "0.3em",
-          color: "rgba(245,241,234,0.45)",
-        }}
-      >
-        CARTAVIVA
-      </div>
+      {style.logoOpacity ? (
+        <div
+          style={{
+            position: "absolute",
+            ...logoPos,
+            display: "flex",
+            fontSize: 24,
+            fontWeight: 700,
+            letterSpacing: "0.3em",
+            color: `rgba(245,241,234,${style.logoOpacity / 100})`,
+          }}
+        >
+          CARTAVIVA
+        </div>
+      ) : null}
     </div>
   );
 }

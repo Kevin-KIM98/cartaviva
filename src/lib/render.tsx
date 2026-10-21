@@ -2,6 +2,7 @@ import { ImageResponse } from "next/og";
 import { fontStack, loadFonts } from "@/lib/fonts";
 import { pickBackground } from "@/lib/higgsfield";
 import type { Lang } from "@/lib/i18n";
+import { DEFAULT_STYLE, FONT_FAMILY, type CardStyle } from "@/lib/style";
 import { CARD_HEIGHT, CARD_WIDTH, QuoteCard } from "@/lib/templates/quote";
 
 const WATERMARK = "CARTAVIVA";
@@ -15,6 +16,7 @@ export type QuoteInput = {
   lang: Lang;
   tag?: string;
   bg?: BgMode;
+  style?: CardStyle;
 };
 
 const bgCache = new Map<string, Promise<string | null>>();
@@ -49,15 +51,16 @@ function loadBackground(url: string): Promise<string | null> {
 }
 
 export async function renderQuote(
-  { text, author, lang, tag, bg = "auto" }: QuoteInput,
+  { text, author, lang, tag, bg = "auto", style = DEFAULT_STYLE }: QuoteInput,
   headers?: Record<string, string>,
 ): Promise<ImageResponse> {
   const body = text.trim().slice(0, 300) || " ";
   const by = (author ?? "").trim().slice(0, 60);
   const bgUrl = bg === "auto" ? pickBackground(tag, body) : null;
+  const latin = FONT_FAMILY[style.font];
 
   const [fonts, background] = await Promise.all([
-    loadFonts(lang, { 700: body + WATERMARK, 400: by ? `— ${by}` : "" }),
+    loadFonts(lang, { 700: body + WATERMARK, 400: by ? `— ${by}` : "" }, latin),
     bgUrl ? loadBackground(bgUrl) : null,
   ]);
 
@@ -67,8 +70,9 @@ export async function renderQuote(
         text={body}
         author={by || undefined}
         lang={lang}
-        fontFamily={fontStack(lang).map((f) => `"${f}"`).join(", ")}
+        fontFamily={fontStack(lang, latin).map((f) => `"${f}"`).join(", ")}
         background={background}
+        style={style}
       />
     ),
     { width: CARD_WIDTH, height: CARD_HEIGHT, fonts, headers },

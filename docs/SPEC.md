@@ -91,6 +91,8 @@ cartaviva/
 ### 5.1 입력
 - 시트 URL 붙여넣기(공개 CSV) 또는 직접 텍스트 붙여넣기(한 줄 = 한 카드)
 - 열: `id, lang, text, author, tag, series`. `lang` 미지정 시 기본 `es`
+- **언어 선택**: 한 행 = 한 언어(long 형식). 일괄 생성 화면에서 ES/EN/JA/KO 칩으로 생성할 언어를 고른다(기본: CSV에 있는 언어 전부).
+  같은 `id`를 언어별 행으로 두면 언어만 바꿔 같은 디자인으로 재생성된다(1.2)
 
 ### 5.2 템플릿 (4종, 처음엔 quote 1종만 완성 후 확장)
 - `quote`: 중앙 큰 문구 + 하단 작가/시리즈 + 로고
@@ -103,6 +105,18 @@ cartaviva/
 - 오버레이 그라데이션 강도 0~80%, 코너 라운드, 안전 여백 96px
 - 로고 위치 4곳, 투명도
 - 프리셋 저장(localStorage)
+- **확정 파라미터** (`/api/card` 쿼리, 기본값이면 생략)
+
+  | 쿼리 | 값 | 기본 | 비고 |
+  |---|---|---|---|
+  | `font` | `noto` \| `inter` \| `playfair` | `noto` | 라틴 글자만 선택 폰트. JA/KO 글자는 항상 Noto Sans JP/KR |
+  | `size` | `0`(자동) 또는 48~96 | `0` | 자동 = 글자 수 기준 48~96px |
+  | `overlay` | 0~80 (%) | 45 | **배경 이미지에만** 적용하는 검정 오버레이. 그라데이션 배경엔 적용 안 함. 성능 때문에 단색(그라데이션 오버레이는 장당 +0.25초) |
+  | `radius` | 0~120 (px) | 0 | 카드 모서리. 바깥은 투명 PNG |
+  | `margin` | 48~160 (px) | 96 | 안전 여백 |
+  | `logo` | `tl` \| `tr` \| `bl` \| `br` | `br` | 워터마크 위치. 로고 파일이 생기기 전까지 "CARTAVIVA" 글자 |
+  | `logoOpacity` | 0~100 (%) | 45 | 0이면 숨김 |
+- 프리셋: 이름 붙여 localStorage에 저장·불러오기·삭제. 마지막 스타일은 자동 저장. 저장 실패(사파리 비공개 모드 등)해도 동작
 
 ### 5.4 배경 (Higgsfield 무료)
 - 프롬프트 템플릿: `"soft abstract gradient, warm latin sunset tones, bokeh, no text, no people, minimal, 4:5"` 등 태그별 5개 고정
@@ -131,6 +145,11 @@ cartaviva/
   - 카드마다 같은 이름의 `.txt` 1개. 순서: 문구 / `— 작가` / CTA / AI 라벨(5.6) / 해시태그 10개(`tag` 열 + 언어별 고정 태그, 중복 제거)
   - 입력: CSV 붙여넣기 / CSV 파일 선택 / 샘플 불러오기(`/api/phrases` = `data/phrases.csv`)
   - `text`가 빈 행은 건너뜀. 같은 파일명이 겹치면 `_2`, `_3` 접미사
+
+### 5.5.1 PWA·배포
+- `manifest.webmanifest`(Next `app/manifest.ts`): 이름 CARTAVIVA, `display: standalone`, 테마 `#0e0b16`, 아이콘 192/512 + maskable 512, iOS용 apple-touch-icon 180
+- 서비스 워커는 두지 않는다(오프라인 캐시 불필요, 카드 렌더는 서버 필요). 설치(홈 화면 추가)만 지원
+- Vercel: 저장소 import → 기본 설정(Next.js) 그대로 배포. 환경 변수 없음. README에 모바일 배포 절차
 
 ### 5.6 안전장치
 - 중복 해시 차단, 타인 문구 금지 체크박스(원문 작성 확인), AI 라벨 문구 캡션 자동 삽입("Imagen generada con IA")

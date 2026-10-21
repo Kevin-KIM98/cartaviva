@@ -2,15 +2,11 @@
 
 import { useEffect, useMemo, useState } from "react";
 import { BatchPanel } from "@/app/batch-panel";
+import { StylePanel } from "@/app/style-panel";
 import { cardUrl, saveBlob } from "@/lib/batch";
-import type { Lang } from "@/lib/i18n";
-
-const LANGS = [
-  { value: "es", label: "ES" },
-  { value: "en", label: "EN" },
-  { value: "ja", label: "JA" },
-  { value: "ko", label: "KO" },
-] as const satisfies readonly { value: Lang; label: string }[];
+import { LANGS, type Lang } from "@/lib/i18n";
+import { loadLastStyle, saveLastStyle } from "@/lib/presets";
+import { DEFAULT_STYLE, type CardStyle } from "@/lib/style";
 
 export default function Home() {
   const [text, setText] = useState("La música dice lo que el corazón calla.");
@@ -19,18 +15,32 @@ export default function Home() {
   const [previewUrl, setPreviewUrl] = useState("");
   const [loading, setLoading] = useState(true);
   const [downloading, setDownloading] = useState(false);
+  const [style, setStyle] = useState<CardStyle>(DEFAULT_STYLE);
+  const [styleLoaded, setStyleLoaded] = useState(false);
 
-  const url = useMemo(() => cardUrl(text.trim(), author.trim(), lang), [text, author, lang]);
+  const url = useMemo(
+    () => cardUrl({ text: text.trim(), author: author.trim(), lang }, style),
+    [text, author, lang, style],
+  );
+
+  // 마지막 스타일 복원·자동 저장 (마운트 후에만 localStorage 접근)
+  useEffect(() => {
+    setStyle(loadLastStyle());
+    setStyleLoaded(true);
+  }, []);
+  useEffect(() => {
+    if (styleLoaded) saveLastStyle(style);
+  }, [style, styleLoaded]);
 
   // 타이핑할 때마다 렌더하지 않도록 디바운스
   useEffect(() => {
-    if (!text.trim()) return;
+    if (!text.trim() || !styleLoaded) return;
     const t = setTimeout(() => {
       setLoading(true);
       setPreviewUrl(url);
     }, 400);
     return () => clearTimeout(t);
-  }, [url, text]);
+  }, [url, text, styleLoaded]);
 
   async function download() {
     setDownloading(true);
@@ -80,13 +90,15 @@ export default function Home() {
             className="rounded-lg border border-black/15 bg-transparent p-3 text-base dark:border-white/20"
           >
             {LANGS.map((l) => (
-              <option key={l.value} value={l.value}>
-                {l.label}
+              <option key={l} value={l}>
+                {l.toUpperCase()}
               </option>
             ))}
           </select>
         </label>
       </div>
+
+      <StylePanel style={style} onChange={setStyle} />
 
       <div className="relative aspect-[4/5] w-full overflow-hidden rounded-xl bg-neutral-900">
         {previewUrl ? (
@@ -114,7 +126,7 @@ export default function Home() {
         {downloading ? "준비 중…" : "PNG 다운로드 (1080×1350)"}
       </button>
 
-      <BatchPanel />
+      <BatchPanel style={style} />
     </main>
   );
 }

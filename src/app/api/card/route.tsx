@@ -1,5 +1,6 @@
 import { normalizeLang } from "@/lib/i18n";
 import { renderQuote } from "@/lib/render";
+import { styleFromParams } from "@/lib/style";
 
 export async function GET(req: Request) {
   const { searchParams } = new URL(req.url);
@@ -10,6 +11,7 @@ export async function GET(req: Request) {
       lang: normalizeLang(searchParams.get("lang")),
       tag: searchParams.get("tag") ?? "",
       bg: searchParams.get("bg") === "gradient" ? "gradient" : "auto",
+      style: styleFromParams(searchParams),
     },
     { "Cache-Control": "public, max-age=86400, immutable" },
   );

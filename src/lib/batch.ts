@@ -5,14 +5,21 @@ import { zipSync, strToU8, type Zippable } from "fflate";
 import { buildCaption, fileBase } from "@/lib/caption";
 import type { Phrase } from "@/lib/csv";
 import type { Lang } from "@/lib/i18n";
+import { DEFAULT_STYLE, setStyleParams, type CardStyle } from "@/lib/style";
 
 const CONCURRENCY = 5;
 export const MAX_ROWS = 200;
 
-export function cardUrl(text: string, author: string, lang: Lang, tag = ""): string {
+export type CardInput = { text: string; author?: string; lang: Lang; tag?: string };
+
+export function cardUrl(
+  { text, author, lang, tag }: CardInput,
+  style: CardStyle = DEFAULT_STYLE,
+): string {
   const q = new URLSearchParams({ text, lang });
   if (author) q.set("author", author);
   if (tag) q.set("tag", tag);
+  setStyleParams(q, style);
   return `/api/card?${q.toString()}`;
 }
 
@@ -29,8 +36,12 @@ export function planBatch(phrases: Phrase[]): BatchItem[] {
   });
 }
 
-async function fetchCard(p: Phrase, signal?: AbortSignal): Promise<Uint8Array> {
-  const url = cardUrl(p.text, p.author, p.lang, p.tag);
+async function fetchCard(
+  p: Phrase,
+  style: CardStyle,
+  signal?: AbortSignal,
+): Promise<Uint8Array> {
+  const url = cardUrl(p, style);
   for (let attempt = 0; ; attempt++) {
     try {
       const res = await fetch(url, { signal });
@@ -51,6 +62,7 @@ export type BatchResult = {
 
 export async function runBatch(
   items: BatchItem[],
+  style: CardStyle,
   onProgress?: (finished: number, total: number) => void,
   signal?: AbortSignal,
 ): Promise<BatchResult> {
@@ -62,7 +74,7 @@ export async function runBatch(
     while (next < items.length) {
       const i = next++;
       try {
-        pngs[i] = await fetchCard(items[i].phrase, signal);
+        pngs[i] = await fetchCard(items[i].phrase, style, signal);
       } catch {
         if (signal?.aborted) throw new DOMException("중단됨", "AbortError");
       }
