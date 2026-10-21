@@ -85,7 +85,11 @@ export default function Home() {
 
   return (
     <main className="mx-auto flex min-h-screen w-full max-w-md flex-col gap-4 px-4 py-6">
-      <h1 className="text-xl font-bold tracking-[0.2em]">CARTAVIVA</h1>
+      <header className="flex flex-col gap-1">
+        <h1 className="text-xl font-bold tracking-[0.2em]">CARTAVIVA</h1>
+        {/* 배포 확인용: 머지 후 안내받은 커밋 번호와 같으면 새 버전 (SPEC 5.5.1) */}
+        <p className="text-xs opacity-50">{process.env.NEXT_PUBLIC_APP_VERSION}</p>
+      </header>
 
       <label className="flex flex-col gap-1 text-sm">
         문구
@@ -162,10 +166,6 @@ export default function Home() {
 
       <PromptsPanel info={bgInfo} />
 
-      {/* 배포 확인용: 머지 후 안내받은 커밋 번호와 같으면 새 버전 (SPEC 5.5.1) */}
-      <footer className="pt-2 pb-4 text-center text-xs opacity-50">
-        {process.env.NEXT_PUBLIC_APP_VERSION}
-      </footer>
     </main>
   );
 }

@@ -1,6 +1,6 @@
 import type { NextConfig } from "next";
 
-// 화면 맨 아래 버전 표시 (SPEC 5.5.1). 빌드할 때 한 번 정해진다.
+// 화면 맨 위 버전 표시 (SPEC 5.5.1). 빌드할 때 한 번 정해진다.
 const sha = process.env.VERCEL_GIT_COMMIT_SHA?.slice(0, 7) || "local";
 const builtAt = new Intl.DateTimeFormat("ko-KR", {
   timeZone: "Asia/Seoul",
