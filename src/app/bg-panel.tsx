@@ -10,15 +10,25 @@ export type BgItem = {
   source: "repo" | "upload";
 };
 
+export type BgPrompt = {
+  id: string;
+  group: string;
+  prompt: string;
+  /** 채워졌으면 저장소/업로드, 비었으면 null */
+  source: "repo" | "upload" | null;
+};
+
 export type BgInfo = {
+  rule: { use_free_gens: boolean; max_credits: number; count: number; aspect_ratio: string };
   version: string;
   uploadEnabled: boolean;
   cached: BgItem[];
-  missing: { id: string; group: string; prompt: string }[];
+  missing: BgPrompt[];
+  prompts: BgPrompt[];
 };
 
 const PW_KEY = "cartaviva.adminPassword";
-const GROUP_LABEL: Record<string, string> = {
+export const GROUP_LABEL: Record<string, string> = {
   motivation: "motivation · 동기부여",
   music: "music · 음악",
   love: "love · 사랑",
@@ -53,21 +63,29 @@ function slotsOf(info: BgInfo): Slot[] {
 }
 
 /** SPEC 5.4 앱에서 직접 업로드: 슬롯(프롬프트 id)별 배경 올리기·삭제 */
-export function BgPanel({ info, onChanged }: { info: BgInfo | null; onChanged: () => void }) {
+export function BgPanel({
+  info,
+  onChanged,
+}: {
+  info: BgInfo | null;
+  /** 업로드·삭제 응답에 담긴 최신 배경 정보 */
+  onChanged: (next: BgInfo) => void;
+}) {
   const [pw, setPw] = useState("");
   const [busy, setBusy] = useState<string | null>(null);
   const [note, setNote] = useState("");
 
   useEffect(() => setPw(readPw()), []);
 
-  async function call(id: string, method: "POST" | "DELETE", body?: Blob) {
+  async function call(id: string, method: "POST" | "DELETE", body?: Blob): Promise<BgInfo> {
     const res = await fetch(`/api/bg?id=${encodeURIComponent(id)}`, {
       method,
       headers: { "x-admin-password": pw, ...(body ? { "content-type": "image/jpeg" } : {}) },
       body,
     });
-    const json = (await res.json().catch(() => ({}))) as { error?: string };
+    const json = (await res.json().catch(() => ({}))) as BgInfo & { error?: string };
     if (!res.ok) throw new Error(json.error ?? `HTTP ${res.status}`);
+    return json;
   }
 
   async function upload(id: string, file: File | undefined) {
@@ -77,10 +95,10 @@ export function BgPanel({ info, onChanged }: { info: BgInfo | null; onChanged: (
     try {
       const jpeg = await toCardJpeg(file);
       setNote(`${id}: 올리는 중… (${Math.round(jpeg.size / 1024)}KB)`);
-      await call(id, "POST", jpeg);
+      const next = await call(id, "POST", jpeg);
       writePw(pw);
       setNote(`${id}: 올렸어요.`);
-      onChanged();
+      onChanged(next);
     } catch (err) {
       setNote(`${id}: ${err instanceof Error ? err.message : String(err)}`);
     } finally {
@@ -92,10 +110,10 @@ export function BgPanel({ info, onChanged }: { info: BgInfo | null; onChanged: (
     if (!confirm(`${id} 업로드 이미지를 지울까요?`)) return;
     setBusy(id);
     try {
-      await call(id, "DELETE");
+      const next = await call(id, "DELETE");
       writePw(pw);
       setNote(`${id}: 지웠어요.`);
-      onChanged();
+      onChanged(next);
     } catch (err) {
       setNote(`${id}: ${err instanceof Error ? err.message : String(err)}`);
     } finally {

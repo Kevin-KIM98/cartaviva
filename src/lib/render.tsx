@@ -20,6 +20,8 @@ export type QuoteInput = {
   tag?: string;
   bg?: BgMode;
   style?: CardStyle;
+  /** 화면이 알고 있는 배경 목록 version (SPEC 5.4) */
+  bgVersion?: string | null;
 };
 
 const bgCache = new Map<string, Promise<string | null>>();
@@ -63,12 +65,12 @@ function loadBackground(url: string): Promise<string | null> {
 }
 
 export async function renderQuote(
-  { text, author, lang, tag, bg = "auto", style = DEFAULT_STYLE }: QuoteInput,
+  { text, author, lang, tag, bg = "auto", style = DEFAULT_STYLE, bgVersion }: QuoteInput,
   headers?: Record<string, string>,
 ): Promise<ImageResponse> {
   const body = text.trim().slice(0, 300) || " ";
   const by = (author ?? "").trim().slice(0, 60);
-  const bgUrl = bg === "auto" ? pickBackground(await allBackgrounds(), tag, body) : null;
+  const bgUrl = bg === "auto" ? pickBackground(await allBackgrounds(bgVersion), tag, body) : null;
   const latin = FONT_FAMILY[style.font];
 
   const [fonts, background] = await Promise.all([

@@ -6,7 +6,10 @@ import { del, list, put } from "@vercel/blob";
 import { cachedBackgrounds, groupForId, type Background } from "@/lib/higgsfield";
 
 const PREFIX = "bg/";
-const LIST_TTL_MS = 60_000;
+// Blob list는 Advanced Operation(무료 2,000회/월)이라 길게 캐시하고,
+// 카드 URL의 bgv가 다를 때만 일찍 다시 읽는다 (SPEC 5.4)
+const LIST_TTL_MS = 10 * 60_000;
+const FORCED_REFRESH_GAP_MS = 60_000;
 export const MAX_UPLOAD_BYTES = 2 * 1024 * 1024;
 
 /** 업로드·삭제는 Blob 토큰과 관리자 비밀번호가 둘 다 있을 때만 */
@@ -47,21 +50,26 @@ async function fetchUploaded(): Promise<Uploaded[]> {
   return [...latest.values()];
 }
 
-function uploadedList(): Promise<Uploaded[]> {
-  if (!cached || Date.now() - cached.at > LIST_TTL_MS) {
-    const items = fetchUploaded().catch(() => {
+let lastForcedAt = 0;
+
+function setCache(items: Promise<Uploaded[]>) {
+  cached = {
+    at: Date.now(),
+    items: items.catch(() => {
       // Blob 장애 시 저장소 배경만으로 계속 동작하고, 다음 요청에서 다시 시도
       cached = null;
       return [] as Uploaded[];
-    });
-    cached = { at: Date.now(), items };
-  }
+    }),
+  };
   return cached.items;
 }
 
-/** 저장소 파일 + 업로드. 같은 id는 업로드 우선 */
-export async function allBackgrounds(): Promise<Background[]> {
-  const uploaded = await uploadedList();
+function uploadedList(): Promise<Uploaded[]> {
+  if (!cached || Date.now() - cached.at > LIST_TTL_MS) return setCache(fetchUploaded());
+  return cached.items;
+}
+
+function merge(uploaded: Uploaded[]): Background[] {
   const byId = new Map<string, Background>(cachedBackgrounds().map((b) => [b.id, b]));
   for (const u of uploaded) {
     byId.set(u.id, {
@@ -73,6 +81,24 @@ export async function allBackgrounds(): Promise<Background[]> {
     });
   }
   return [...byId.values()].sort((a, b) => a.id.localeCompare(b.id, "en", { numeric: true }));
+}
+
+/**
+ * 저장소 파일 + 업로드. 같은 id는 업로드 우선.
+ * wantVersion(카드 URL의 bgv)이 이 서버의 목록과 다르면, 다른 서버에서 업로드된 것이므로
+ * TTL 전이라도 다시 읽는다(서버당 1분에 1번까지).
+ */
+export async function allBackgrounds(wantVersion?: string | null): Promise<Background[]> {
+  let items = merge(await uploadedList());
+  if (
+    wantVersion &&
+    wantVersion !== backgroundsVersion(items) &&
+    Date.now() - lastForcedAt > FORCED_REFRESH_GAP_MS
+  ) {
+    lastForcedAt = Date.now();
+    items = merge(await setCache(fetchUploaded()));
+  }
+  return items;
 }
 
 /** 배경 목록이 바뀌면 바뀌는 값. 카드 URL의 bgv로 CDN 캐시를 나눈다 */
@@ -98,13 +124,14 @@ export async function uploadBackground(id: string, jpeg: Uint8Array): Promise<st
   // id당 1개: 새 파일이 올라간 뒤에 나머지를 지운다
   const stale = (await urlsForId(id)).filter((url) => url !== blob.url);
   if (stale.length) await del(stale);
-  cached = null;
+  // 이 서버는 바로 최신 목록으로 (응답에 최신 배경 정보를 담기 위해)
+  await setCache(fetchUploaded());
   return blob.url;
 }
 
 export async function deleteBackground(id: string): Promise<number> {
   const urls = await urlsForId(id);
   if (urls.length) await del(urls);
-  cached = null;
+  await setCache(fetchUploaded());
   return urls.length;
 }

@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { BatchPanel } from "@/app/batch-panel";
 import { BgPanel, type BgInfo } from "@/app/bg-panel";
+import { PromptsPanel } from "@/app/prompts-panel";
 import { ReelsPanel } from "@/app/reels-panel";
 import { StylePanel } from "@/app/style-panel";
 import { cardUrl, saveBlob } from "@/lib/batch";
@@ -42,6 +43,12 @@ export default function Home() {
   }, []);
   useEffect(() => {
     loadBackgrounds();
+    // 앱으로 돌아올 때마다 최신 배경·프롬프트 상태로 (SPEC 5.4)
+    const onVisible = () => {
+      if (document.visibilityState === "visible") loadBackgrounds();
+    };
+    document.addEventListener("visibilitychange", onVisible);
+    return () => document.removeEventListener("visibilitychange", onVisible);
   }, [loadBackgrounds]);
 
   // 마지막 스타일 복원·자동 저장 (마운트 후에만 localStorage 접근)
@@ -151,7 +158,9 @@ export default function Home() {
 
       <BatchPanel style={style} bgVersion={bgVersion} />
 
-      <BgPanel info={bgInfo} onChanged={loadBackgrounds} />
+      <BgPanel info={bgInfo} onChanged={setBgInfo} />
+
+      <PromptsPanel info={bgInfo} />
     </main>
   );
 }
