@@ -1,21 +1,16 @@
 "use client";
 
 import { useEffect, useMemo, useState } from "react";
+import { BatchPanel } from "@/app/batch-panel";
+import { cardUrl, saveBlob } from "@/lib/batch";
+import type { Lang } from "@/lib/i18n";
 
 const LANGS = [
   { value: "es", label: "ES" },
   { value: "en", label: "EN" },
   { value: "ja", label: "JA" },
   { value: "ko", label: "KO" },
-] as const;
-
-type Lang = (typeof LANGS)[number]["value"];
-
-function cardUrl(text: string, author: string, lang: Lang) {
-  const q = new URLSearchParams({ text, lang });
-  if (author) q.set("author", author);
-  return `/api/card?${q.toString()}`;
-}
+] as const satisfies readonly { value: Lang; label: string }[];
 
 export default function Home() {
   const [text, setText] = useState("La música dice lo que el corazón calla.");
@@ -42,14 +37,7 @@ export default function Home() {
     try {
       const res = await fetch(url);
       if (!res.ok) throw new Error(String(res.status));
-      const blob = await res.blob();
-      const a = document.createElement("a");
-      a.href = URL.createObjectURL(blob);
-      a.download = `cartaviva_${lang}_${Date.now()}.png`;
-      document.body.appendChild(a);
-      a.click();
-      a.remove();
-      setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+      saveBlob(await res.blob(), `cartaviva_${lang}_${Date.now()}.png`);
     } catch {
       alert("다운로드에 실패했어요. 다시 시도해 주세요.");
     } finally {
@@ -126,12 +114,7 @@ export default function Home() {
         {downloading ? "준비 중…" : "PNG 다운로드 (1080×1350)"}
       </button>
 
-      <a
-        href="/api/batch"
-        className="flex h-12 items-center justify-center rounded-full border border-black/15 font-semibold dark:border-white/20"
-      >
-        샘플 CSV 전체 ZIP 다운로드
-      </a>
+      <BatchPanel />
     </main>
   );
 }

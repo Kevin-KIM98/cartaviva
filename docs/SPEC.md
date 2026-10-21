@@ -73,10 +73,11 @@ cartaviva/
 ├─ src/app/
 │  ├─ page.tsx               # 모바일 UI: 시트 붙여넣기 → 스타일 → 생성 → ZIP
 │  ├─ api/card/route.tsx     # next/og 카드 1장 렌더
-│  ├─ api/batch/route.ts     # CSV→카드 N장→ZIP
+│  ├─ api/phrases/route.ts   # 샘플 data/phrases.csv 제공
 │  └─ api/bg/route.ts        # Higgsfield 무료 배경 생성·캐시
 ├─ src/lib/
 │  ├─ templates/             # 카드 템플릿 (quote, list, tip, lyric)
+│  ├─ batch.ts               # 브라우저 배치: /api/card 병렬 5 요청 → ZIP
 │  ├─ higgsfield.ts          # 무료 생성 호출·URL 캐시
 │  ├─ hash.ts                # 중복 방지 해시
 │  └─ i18n.ts                # 언어 열 선택
@@ -111,11 +112,14 @@ cartaviva/
 
 ### 5.5 배치·출력
 - 100장 기준 60초 이내(서버 렌더 병렬 5)
+  - 배치는 **브라우저가 진행**한다(방식 A): CSV 파싱 → `/api/card`를 동시 5개씩 요청 → 브라우저에서 ZIP으로 묶어 다운로드.
+    카드 1장 = 서버 요청 1번이라 함수 제한 시간(60초)에 걸리지 않는다. 서버에서 ZIP을 만드는 API는 두지 않는다.
+  - 실패한 카드는 1번 재시도, 그래도 실패하면 ZIP에서 빼고 화면에 id를 보여준다
 - 파일명 `{series}_{lang}_{id}.png`, 캐러셀은 `_01~_10`
   - `series`는 슬러그로 변환: 소문자, 공백→`-`, 글자·숫자·`-` 외 제거(유니코드 글자는 유지). 예: `Frases que suenan` → `frases-que-suenan`. 비어 있으면 `cartaviva`
 - ZIP 다운로드 + 캡션 TXT 자동 생성(문구 + 해시태그 10개 + CTA)
   - 카드마다 같은 이름의 `.txt` 1개. 순서: 문구 / `— 작가` / CTA / AI 라벨(5.6) / 해시태그 10개(`tag` 열 + 언어별 고정 태그, 중복 제거)
-  - `/api/batch` GET = `data/phrases.csv` 전체, POST = 요청 본문 CSV(같은 열 규칙)
+  - 입력: CSV 붙여넣기 / CSV 파일 선택 / 샘플 불러오기(`/api/phrases` = `data/phrases.csv`)
   - `text`가 빈 행은 건너뜀. 같은 파일명이 겹치면 `_2`, `_3` 접미사
 
 ### 5.6 안전장치
@@ -138,6 +142,7 @@ quote 템플릿 1개만 먼저 완성하고, 모바일 폭 기준 page.tsx에
 data/phrases.csv를 파싱해 /api/batch가 모든 행을 카드로 렌더해 ZIP으로 돌려주도록 구현.
 캡션 TXT 동봉, 파일명 규칙은 SPEC 5.5. 병렬 5개 제한.
 ```
+> 2026-10-21 변경: 서버 ZIP은 100장 기준 60초에 근접해 브라우저 배치(5.5 방식 A)로 대체.
 
 **프롬프트 3 — Higgsfield 배경**
 ```
