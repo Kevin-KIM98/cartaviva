@@ -1,0 +1,199 @@
+# CARTAVIVA — 텍스트 카드 자동 생성 앱 작업지시서
+
+> 작성일 2026-10-21 · 발주 영주 · 개발 Claude Code (모바일)
+> 목적: Higgsfield 무료 생성 이미지 + 자체 문구로 인스타그램용 텍스트 카드(이미지·캐러셀·릴스)를 대량 생산해 인스타 보너스·구독·디지털 상품 수익화 파이프라인을 만든다.
+
+---
+
+## 0. 이름 확정
+
+| 항목 | 확정안 | 비고 |
+|---|---|---|
+| 앱/프로젝트명 | **CARTAVIVA** (까르타비바) | 스페인어 carta(카드·편지) + viva(살아있는). 도메인·핸들 확보 쉬움 |
+| GitHub 저장소 | `Kevin-KIM98/cartaviva` | private 로 시작 |
+| 인스타그램 계정 | **@cartaviva.es** (1순위) | 스페인어권 타깃. 예비: `@cartaviva_frases`, `@cartaviva.latam` |
+| 콘텐츠 시리즈명 | *Frases que suenan* ("울리는 문구") | SOUNDCINÉ 음악과 연결 |
+| 대안 후보 | FRASEO / VERSOLAB / LUMICARTA | 핸들 점유 시 순서대로 시도 |
+
+---
+
+## 1. 결과물 정의 (완료 기준)
+
+1. 구글시트(또는 CSV) 문구 100개 → 버튼 하나로 카드 PNG 100장 생성 (1080×1350, 1080×1080, 1080×1920)
+2. 언어 열(ES/EN/JA/KO)만 바꿔 동일 디자인으로 재생성
+3. 배경 = Higgsfield **무료 생성 이미지** (크레딧 0) 또는 로컬 그라데이션 중 선택
+4. 스타일 조절: 글자 크기·폰트·그라데이션 오버레이·로고 워터마크·여백
+5. 캐러셀 묶음(5~10장) 자동 넘버링, 릴스용 5초 MP4 변환(옵션)
+6. 모바일 브라우저에서 동작(PWA), Vercel 배포, 생성물 ZIP 다운로드
+7. 중복 업로드 방지: 생성 이력 해시 저장(같은 이미지 재업로드 차단)
+
+---
+
+## 2. 기술 스택 (모바일 개발 최적)
+
+- **프론트/서버**: Next.js 15 (App Router) + TypeScript + Tailwind → Vercel 무료 배포
+- **카드 렌더링**: `next/og`(ImageResponse, Next 내장·satori 기반) — HTML/CSS로 카드 디자인, 서버에서 PNG 출력. 네이티브 의존성 없어 모바일·Codespaces에서 빌드 쉬움
+- **배경 이미지**: Higgsfield MCP `generate_image`(use_free_gens=true, max_credits=0) → URL 저장. 폴백: CSS 그라데이션
+- **데이터**: Google Sheets CSV 공개 링크 fetch 또는 `/data/phrases.csv`
+- **릴스 변환(옵션)**: `ffmpeg.wasm` 브라우저 내 변환 (서버 비용 0)
+- **상태/이력**: SQLite(better-sqlite3) 대신 Vercel KV 무료 또는 JSON 파일 → 처음엔 JSON
+- **개발 환경**: Claude Code (모바일 앱/웹) + GitHub Codespaces 또는 Claude Code 클라우드 세션
+
+---
+
+## 3. 저장소 생성 — 모바일에서 하는 법 (3분)
+
+**A. GitHub 모바일 앱**
+1. GitHub 앱 → 프로필 → Repositories → `+`
+2. Name `cartaviva`, Private, "Add README" 체크, .gitignore `Node`, License MIT → Create
+3. 저장소 → `⋯` → Codespaces → Create codespace (브라우저에서 바로 터미널)
+
+**B. Claude Code (모바일)에서**
+1. Claude Code 앱/웹 → 새 세션 → 저장소 연결 `Kevin-KIM98/cartaviva`
+2. 첫 프롬프트: 아래 §6 "Claude Code 프롬프트 1" 붙여넣기
+
+**C. 터미널이 있다면**
+```bash
+gh repo create Kevin-KIM98/cartaviva --private --clone --add-readme
+cd cartaviva && npx create-next-app@latest . --ts --tailwind --app --eslint --src-dir --import-alias "@/*"
+```
+
+**저장소 초기 파일**: 이 지시서를 `docs/SPEC.md`로, 아래 §7 `CLAUDE.md`를 루트에 넣는다.
+
+---
+
+## 4. 폴더 구조
+
+```
+cartaviva/
+├─ CLAUDE.md                 # Claude Code 작업 규칙
+├─ docs/SPEC.md              # 이 지시서
+├─ data/phrases.csv          # id,lang,text,author,tag,series
+├─ public/brand/logo.png     # 워터마크
+├─ src/app/
+│  ├─ page.tsx               # 모바일 UI: 시트 붙여넣기 → 스타일 → 생성 → ZIP
+│  ├─ api/card/route.tsx     # next/og 카드 1장 렌더
+│  ├─ api/batch/route.ts     # CSV→카드 N장→ZIP
+│  └─ api/bg/route.ts        # Higgsfield 무료 배경 생성·캐시
+├─ src/lib/
+│  ├─ templates/             # 카드 템플릿 (quote, list, tip, lyric)
+│  ├─ higgsfield.ts          # 무료 생성 호출·URL 캐시
+│  ├─ hash.ts                # 중복 방지 해시
+│  └─ i18n.ts                # 언어 열 선택
+└─ scripts/export-reels.ts   # 옵션: PNG→MP4
+```
+
+---
+
+## 5. 기능 상세
+
+### 5.1 입력
+- 시트 URL 붙여넣기(공개 CSV) 또는 직접 텍스트 붙여넣기(한 줄 = 한 카드)
+- 열: `id, lang, text, author, tag, series`. `lang` 미지정 시 기본 `es`
+
+### 5.2 템플릿 (4종, 처음엔 quote 1종만 완성 후 확장)
+- `quote`: 중앙 큰 문구 + 하단 작가/시리즈 + 로고
+- `list`: 제목 + 3~5줄 불릿 (캐러셀 1장당 1항목 분할 옵션)
+- `tip`: 상단 라벨(TIP/DATO) + 본문
+- `lyric`: SOUNDCINÉ 곡 한 줄 + 재생 유도 문구 (저작권: 자체 AI 곡만)
+
+### 5.3 스타일 패널
+- 폰트(Google Fonts: Inter, Playfair Display, Noto Sans KR/JP), 크기 자동 맞춤(글자 수 기준 48~96px)
+- 오버레이 그라데이션 강도 0~80%, 코너 라운드, 안전 여백 96px
+- 로고 위치 4곳, 투명도
+- 프리셋 저장(localStorage)
+
+### 5.4 배경 (Higgsfield 무료)
+- 프롬프트 템플릿: `"soft abstract gradient, warm latin sunset tones, bokeh, no text, no people, minimal, 4:5"` 등 태그별 5개 고정
+- 호출 규칙: `use_free_gens=true, max_credits=0`. 무료 잔량 0이면 **크레딧으로 넘어가지 말고** 그라데이션 폴백
+- 생성 URL은 `data/bg-cache.json`에 저장해 재사용(한 배경을 여러 문구에 재활용)
+- 이미지당 1개만 생성(변형 2개 금지)
+
+### 5.5 배치·출력
+- 100장 기준 60초 이내(서버 렌더 병렬 5)
+- 파일명 `{series}_{lang}_{id}.png`, 캐러셀은 `_01~_10`
+- ZIP 다운로드 + 캡션 TXT 자동 생성(문구 + 해시태그 10개 + CTA)
+
+### 5.6 안전장치
+- 중복 해시 차단, 타인 문구 금지 체크박스(원문 작성 확인), AI 라벨 문구 캡션 자동 삽입("Imagen generada con IA")
+
+---
+
+## 6. Claude Code 프롬프트 (순서대로 붙여넣기)
+
+**프롬프트 1 — 스캐폴딩**
+```
+docs/SPEC.md를 읽고 CARTAVIVA를 Next.js 15 + TS + Tailwind로 스캐폴딩해.
+next/og로 /api/card?text=...&lang=es 호출 시 1080x1350 PNG를 반환하는
+quote 템플릿 1개만 먼저 완성하고, 모바일 폭 기준 page.tsx에
+텍스트 붙여넣기→미리보기→다운로드까지 동작하게 만들어. 완료 후 npm run build 통과 확인.
+```
+
+**프롬프트 2 — 배치**
+```
+data/phrases.csv를 파싱해 /api/batch가 모든 행을 카드로 렌더해 ZIP으로 돌려주도록 구현.
+캡션 TXT 동봉, 파일명 규칙은 SPEC 5.5. 병렬 5개 제한.
+```
+
+**프롬프트 3 — Higgsfield 배경**
+```
+src/lib/higgsfield.ts를 만들어 Higgsfield MCP generate_image를 use_free_gens=true,
+max_credits=0으로만 호출하고 결과 URL을 data/bg-cache.json에 캐시해.
+무료 잔량이 없으면 그라데이션 폴백. 이미지는 프롬프트당 1개만 생성해.
+```
+
+**프롬프트 4 — 스타일·다국어·PWA**
+```
+스타일 패널(SPEC 5.3)과 lang 열 선택을 추가하고 PWA manifest 넣어 Vercel에 배포 준비.
+```
+
+**프롬프트 5 — 릴스(옵션)**
+```
+ffmpeg.wasm으로 선택한 PNG를 5초 MP4(줌인 1.05배)로 변환하는 버튼 추가.
+```
+
+---
+
+## 7. CLAUDE.md (루트에 저장)
+
+```md
+# CARTAVIVA 작업 규칙
+- 스펙: docs/SPEC.md 가 단일 진실. 모호하면 스펙을 먼저 고친 뒤 코드.
+- Higgsfield 호출은 무료 생성만(use_free_gens=true, max_credits=0). 크레딧 사용 금지.
+- 이미지/영상 생성은 항목당 1개. 변형 2개 생성 금지. 재생성은 영주 지시 후에만.
+- 네이티브 바이너리 의존성 금지(모바일/Codespaces 빌드 호환).
+- 모든 작업 끝에 npm run build 통과 + 변경 요약 3줄.
+- 커밋 메시지: feat/fix/chore: 한국어 한 줄.
+```
+
+---
+
+## 8. 인스타그램 계정 생성 절차 (@cartaviva.es)
+
+1. 인스타 앱 → 새 계정 → 이메일은 채널 전용 주소 사용(개인 계정과 분리)
+2. 사용자명 `cartaviva.es` → 점유 시 `cartaviva_frases` → `cartaviva.latam`
+3. 프로필 → **프로페셔널 계정 전환 → 크리에이터** (보너스·인사이트 필수)
+4. 카테고리 "디지털 크리에이터", 소개(ES):
+   `Frases que suenan 🎧 · Cards & música latina hecha con IA · Nuevo cada día ↓`
+5. 링크 1개: 디지털 상품/링크트리 (SOUNDCINÉ 유튜브 포함)
+6. 프로필 사진: CARTAVIVA 로고(원형, 단색 배경)
+7. 첫 주: 카드 9장 선업로드(그리드 완성) → 이후 1일 2~3개 + 스토리
+8. Meta Business Suite 연결 → 예약 게시 사용(모바일에서 주 1회 몰아 예약)
+9. 보너스 초대 조건 추적: 팔로워 1,000 / 릴스 5개↑ / 30일 조회 5만↑ → 알림 오면 크리에이터 도구 활성화·계좌·세금 정보 입력
+
+---
+
+## 9. 일정
+
+| 주차 | 산출물 |
+|---|---|
+| 1주 | 저장소·스캐폴딩·quote 템플릿·단일 카드 다운로드 |
+| 2주 | 배치 ZIP·캡션·Higgsfield 무료 배경·중복 해시 |
+| 3주 | 스타일 패널·다국어·PWA·Vercel 배포·인스타 계정 오픈 |
+| 4주 | 릴스 변환·캐러셀·예약 게시 루틴 안착 |
+
+## 10. 리스크
+
+- Higgsfield 무료 생성 한도 변동 → 그라데이션 폴백 필수
+- 인스타 보너스는 초대제·수시 변경 → 구독·디지털 상품 레이어 동시 준비
+- 타인 문구 재탕 시 계정 제재 → 자체 문구만, 시트에 작성자 열 필수
