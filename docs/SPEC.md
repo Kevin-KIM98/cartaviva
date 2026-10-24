@@ -232,6 +232,13 @@ cartaviva/
   - 점검: `tools/ig_queue/check.json` 푸시 → `_log.md`에 계정·쿼터. 로컬은 `python3 tools/ig_publish.py check [--dry-run]`
   - `tools/ig_config.json`: `approval` = `pr`(Claude가 PR, 영주가 머지 = 승인) | `auto`(main 직행). 예약 작업(기획)이 읽는다. 게시 워크플로는 main만 본다
   - 콜라보·스토리·릴스 게시는 지원하지 않는다(사진·캐러셀만)
+- **성과 수집** (AUTOMATION.md 작업 4): `.github/workflows/ig-metrics.yml` 매일 06:17 KST → `python3 tools/ig_metrics.py collect`
+  - 최근 30일 게시물의 views·reach·saved·shares·likes·comments + `save_rate`·`share_rate`(조회 대비), 날짜별 조회 `history`
+  - 파일 `data/metrics/YYYY-MM.json`: `{month, updated, posts: {media_id: {...}}, account: {views_mtd, reach_mtd}, posts_views_mtd, bonus}`.
+    대장과 `media_id`로 연결(id·tag·kind·style·sponsored). sponsored는 합계·리포트에서 제외
+  - `data/bonus.json`: 영주가 매월 1일 대시보드에서 본 `monthly_views_target`·`status`(not_eligible|invited|eligible|paused)·`checked`·`streak_months`
+  - 주간 리포트 `docs/reports/YYYY-Www.md` = `docs/reports/TEMPLATE.md` 양식, 표는 `ig_metrics.py summary --month YYYY-MM`
+  - 토큰에 `instagram_manage_insights` 권한 필요
 - **캡션 해시태그 수**: `buildCaption(p, { maxTags })` — ZIP은 10(기본), API 게시는 5
 
 ---
