@@ -2,8 +2,12 @@
 // Higgsfield MCP는 작업 세션의 도구라 앱이 런타임에 호출할 수 없다.
 // 생성은 앱 밖에서 FREE_ONLY 파라미터로만 하고, 결과 URL을 data/bg-cache.json에 넣는다.
 // 앱은 그 캐시를 읽어 배경을 고르고, 없으면 그라데이션으로 폴백한다.
+// 6번 칸부터는 GitHub Actions가 Gemini API로 주 1회 자동 생성해 Blob에 올린다(SPEC 5.4.1).
 
 import cacheFile from "../../data/bg-cache.json";
+import { BG_GROUPS, BG_PROMPTS, autoPromptFor, groupOfId, type BgGroup } from "./bg-prompts.ts";
+
+export { BG_GROUPS, BG_PROMPTS, autoPromptFor, groupOfId, type BgGroup } from "./bg-prompts.ts";
 
 /** 무료 생성 전용. 크레딧으로 넘어가지 않고, 변형 없이 1장만. */
 export const FREE_ONLY = {
@@ -13,43 +17,6 @@ export const FREE_ONLY = {
 } as const;
 
 export const BG_ASPECT_RATIO = "4:5";
-
-const COMMON = "no text, no letters, no people, minimal, 4:5";
-
-export const BG_GROUPS = ["motivation", "music", "love", "calm"] as const;
-export type BgGroup = (typeof BG_GROUPS)[number];
-
-/** 그룹별 고정 프롬프트 5개. id = `${group}-${n}` */
-export const BG_PROMPTS: Record<BgGroup, string[]> = {
-  motivation: [
-    "soft abstract gradient, warm latin sunset tones, bokeh",
-    "first light of dawn over distant hills, soft haze, warm orange and violet",
-    "empty open road vanishing into golden hour light, shallow depth of field, dreamy",
-    "abstract upward light rays through deep indigo, subtle grain",
-    "calm ocean horizon at sunrise, pastel coral sky, long exposure",
-  ],
-  music: [
-    "abstract sound waves of soft neon light, deep purple background, bokeh",
-    "close-up of vinyl record grooves in warm moody light, blurred",
-    "blurred stage lights at night concert, magenta and amber bokeh",
-    "soft focus acoustic guitar strings in warm candle light, dark background",
-    "abstract flowing silk in dark plum and gold, like music in motion",
-  ],
-  love: [
-    "soft rose petals floating in warm haze, blush and burgundy tones, bokeh",
-    "two candle flames blurred in a dark room, warm intimate glow",
-    "abstract pink and crimson watercolor bloom on dark paper texture",
-    "evening city lights blurred through a rainy window, warm red tones",
-    "dried flowers in soft window light, muted terracotta palette",
-  ],
-  calm: [
-    "misty forest at blue hour, soft fog, muted teal tones",
-    "still lake reflecting a lavender twilight sky, minimal",
-    "abstract soft gradient of deep navy into dusty rose, film grain",
-    "moonlight on gentle sea waves, silver and indigo, long exposure",
-    "sheer curtain moving in soft night breeze, dark blue tones",
-  ],
-};
 
 const TAG_ALIASES: Record<BgGroup, string[]> = {
   motivation: ["motivacion", "motivation", "exito", "success", "やる気", "前向き", "동기부여", "성공"],
@@ -75,10 +42,10 @@ export type BgPrompt = { id: string; group: BgGroup; prompt: string };
 
 export function allPrompts(): BgPrompt[] {
   return BG_GROUPS.flatMap((group) =>
-    BG_PROMPTS[group].map((p, i) => ({
+    BG_PROMPTS[group].map((_, i) => ({
       id: `${group}-${i + 1}`,
       group,
-      prompt: `${p}, ${COMMON}`,
+      prompt: autoPromptFor(group, i + 1),
     })),
   );
 }
@@ -101,8 +68,9 @@ function isBgUrl(url: unknown): url is string {
 
 export type Background = BgCacheItem & { group: BgGroup; source: "repo" | "upload" };
 
+/** 고정 칸(1~5)과 자동 생성 칸(6~) 모두. 업로드·Blob 목록 검증에 쓴다 */
 export function groupForId(id: string): BgGroup | null {
-  return allPrompts().find((p) => p.id === id)?.group ?? null;
+  return groupOfId(id);
 }
 
 /** 저장소 캐시(bg-cache.json) 검증: 알려진 프롬프트 id, http(s)·/bg/ URL, id당 첫 항목만 */

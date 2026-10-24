@@ -1,0 +1,8 @@
+{
+ "model": "imagen-4.0-fast-generate-001",
+ "check_model": "gemini-2.5-flash",
+ "per_group_target": 12,
+ "per_run_max": 8,
+ "max_attempts": 2,
+ "jpeg_quality": 85
+}

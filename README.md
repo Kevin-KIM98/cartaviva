@@ -61,5 +61,11 @@ git checkout data/posts.json   # 임시 항목 되돌리기
 - `out/`은 커밋하지 않는다(.gitignore)
 - 스타일 프리셋 이름은 `src/lib/style.ts`의 `STYLE_PRESETS`
 
+## 배경 자동 생성 (SPEC 5.4.1)
+- GitHub Secrets에 `GEMINI_API_KEY`(Google AI Studio → Get API key) 추가. `BLOB_READ_WRITE_TOKEN`, Variable `CARTAVIVA_URL`은 게시와 같이 씀
+- Actions → **BG generate** → Run workflow(dry_run 체크)로 계획 확인 → 체크 해제하고 실행하면 최대 8장 생성·검사·업로드
+- 로컬: `export NODE_OPTIONS="--experimental-strip-types --no-warnings"; node scripts/bg/plan.mjs > /tmp/plan.json; python3 tools/bg_generate.py run /tmp/plan.json --dry-run`
+- 키로 쓸 수 있는 모델 확인: `GEMINI_API_KEY=... python3 tools/bg_generate.py models` → 다르면 `tools/bg_config.json`의 `model`·`check_model` 수정
+
 ## 다음 작업
 SPEC §6 프롬프트 1~5 완료. 남은 배경 프롬프트(music·love·calm)는 `/api/bg`의 `missing` 참고.

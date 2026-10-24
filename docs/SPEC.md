@@ -152,6 +152,23 @@ cartaviva/
   - `auto`: 태그 그룹의 캐시 이미지 중 문구 해시로 1장 고정 선택 → 없으면 전체 캐시 → 없으면 그라데이션
   - 이미지 위에 검정 오버레이 45%(5.3 스타일 패널에서 조절 예정). 이미지 다운로드 실패·형식 불일치 시 그라데이션
 
+### 5.4.1 배경 자동 생성 — Gemini API (2026-10-24 추가)
+- 목적: 배경 풀을 그룹(태그)당 12장 이상으로 늘려 반복 노출을 줄인다(AUTOMATION.md 작업 5). Google Flow는 공식 API가 없어 쓰지 않는다
+- 실행: `.github/workflows/bg-generate.yml` 매주 일요일 03:23 KST + 수동 실행(dry_run). 사람 확인 없이 돈다
+- 칸: id `{group}-{n}`. 1~5 = 고정 프롬프트(수동 생성·업로드, 5.4), 6~45 = 자동 칸.
+  프롬프트 = 고정 프롬프트 `(n-1)%5` + 변주 `AUTO_VARIANTS[floor((n-6)/5)]` + 공통 문구(`src/lib/bg-prompts.ts`). 앱 업로드도 자동 칸 id를 받는다
+- 계획 `scripts/bg/plan.mjs`: `/api/bg`의 현재 배경 수로 그룹별 부족분(목표 `per_group_target` 12) 계산 → 부족한 그룹부터 빈 칸을 골라 한 번에 `per_run_max`(8)장까지. 시도 `max_attempts`(2)회를 넘긴 칸은 건너뜀
+- 생성 `tools/bg_generate.py run`: 칸당 1장. 모델 `tools/bg_config.json`의 `model`
+  - `imagen-*`: `:predict`, `aspectRatio 3:4`, `personGeneration dont_allow` → 4:5 가운데 크롭
+  - 그 밖(Gemini 이미지 모델): `:generateContent`, `responseModalities [IMAGE]`, `imageConfig.aspectRatio 4:5`
+  - 1080×1350 JPEG(품질 85) → `out/bg/<id>.jpg`
+- 검사: `check_model`(Gemini 텍스트·비전 모델)에 이미지를 보내 `{text, people, watermark, logo}` JSON. 하나라도 true(또는 해석 실패)면 탈락. 탈락·오류 칸은 그 실행에서 다시 만들지 않음
+- 업로드 `scripts/bg/upload.mjs`: 5.4 앱 업로드와 같은 규칙(Blob `bg/{id}-{랜덤}.jpg`, id당 1개). 앱은 목록 캐시(10분) 뒤 자동 반영
+- 기록 `data/bg-auto.json`: `{slots: {id: {attempts, last, model, prompt, status: ok|uploaded|rejected|error, reason?, url?}}}`. 워크플로가 main에 커밋
+- 비용: 주 최대 8장(+ 검사 8회). 단가는 Google 가격표 기준(구현 시점 비공식 집계로 Imagen 4 Fast 약 $0.02/장) — 키를 만든 뒤 AI Studio에서 확인
+- 비밀: `GEMINI_API_KEY`(GitHub Secrets). 쓸 수 있는 모델 확인 `python3 tools/bg_generate.py models`
+- AI 레이블: 자동 배경도 AI 이미지 → 게시 시 `is_ai_generated=true`(5.7)
+
 ### 5.5 배치·출력
 - 100장 기준 60초 이내(서버 렌더 병렬 5)
   - 배치는 **브라우저가 진행**한다(방식 A): CSV 파싱 → `/api/card`를 동시 5개씩 요청 → 브라우저에서 ZIP으로 묶어 다운로드.
@@ -321,6 +338,7 @@ ffmpeg.wasm으로 선택한 PNG를 5초 MP4(줌인 1.05배)로 변환하는 버�
 ## 10. 리스크
 
 - Higgsfield 무료 생성 한도 변동 → 그라데이션 폴백 필수
+- Gemini API 모델 이름·가격 변경(이미지 모델은 자주 교체됨) → `tools/bg_config.json`의 `model`만 바꾸면 되게 둠. 생성 실패는 기존 배경으로 계속 동작
 - 인스타 보너스는 초대제·수시 변경 → 구독·디지털 상품 레이어 동시 준비
 - 타인 문구 재탕 시 계정 제재 → 자체 문구만, 시트에 작성자 열 필수
 - Vercel Hobby는 비상업 개인 용도 전용. 관련된 누군가의 금전적 이익을 위한 배포는 상업적 사용 → 수익화 계정 카드를 이 앱으로 만들면 Pro 플랜이 필요할 수 있음. 보너스 수익이 생기기 전에 Pro 전환 또는 Vercel 지원팀 문의로 정리
