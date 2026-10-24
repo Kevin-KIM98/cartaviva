@@ -3,10 +3,56 @@
 
 import { createHash } from "node:crypto";
 
+function tokenHash(blobToken: string): string {
+  return createHash("sha256").update(blobToken).digest("hex").slice(0, 16);
+}
+
 /** Blob 경로. 토큰을 아는 쪽(Actions·앱 서버)만 계산할 수 있다 */
 export function statusPathname(blobToken: string): string {
-  return `status/state-${createHash("sha256").update(blobToken).digest("hex").slice(0, 16)}.json`;
+  return `status/state-${tokenHash(blobToken)}.json`;
 }
+
+/** 벤치마크 계정 목록(앱이 씀)·결과(Actions가 씀) 경로 (SPEC 5.12) */
+export function benchPathname(blobToken: string, kind: "accounts" | "report"): string {
+  return `bench/${kind}-${tokenHash(blobToken)}.json`;
+}
+
+export const BENCH_MAX_ACCOUNTS = 15;
+export const BENCH_USERNAME = /^[a-z0-9._]{1,30}$/;
+
+export type BenchTopPost = { permalink: string; format: string; excerpt: string; likes: number | null; comments: number };
+
+export type BenchAccount = {
+  username: string;
+  error?: string;
+  name?: string;
+  followers?: number;
+  sampled?: number;
+  postsPerWeek?: number;
+  avgLikes?: number | null;
+  avgComments?: number;
+  engagement?: number | null;
+  formats?: Record<string, number>;
+  avgCaptionLen?: number;
+  avgHashtags?: number;
+  topHashtags?: string[];
+  hoursMx?: Record<string, number>;
+  top?: BenchTopPost[];
+};
+
+export type BenchReport = {
+  updatedAt: string;
+  week: string;
+  accounts: BenchAccount[];
+  summary: {
+    accounts: number;
+    formatShare: Record<string, number>;
+    engagementByFormat: Record<string, number | null>;
+    bestHoursMx: { hour: number; engagement: number; posts: number }[];
+    medianHashtags: number | null;
+    medianCaptionLen: number | null;
+  } | null;
+};
 
 export type RunInfo = {
   name: string;

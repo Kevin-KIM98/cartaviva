@@ -79,31 +79,3 @@ export function parsePhrases(input: string): Phrase[] {
     }))
     .filter((p) => p.text !== "");
 }
-
-/** 보조 언어 기본값: 영어 → 한국어 (SPEC 5.9) */
-export const SUB_LANGS: Lang[] = ["en", "ko"];
-
-/**
- * 같은 id의 main 언어 행에 보조 언어 행(최대 2개)을 붙여 한 장으로 합친다 (SPEC 5.9, 기본 ES+EN+KO).
- * 붙은 보조 행은 빠지고, 짝 없는 행은 그대로 남는다.
- */
-export function pairBilingual(phrases: Phrase[], main: Lang = "es", subLangs: Lang[] = SUB_LANGS): Phrase[] {
-  const mainIds = new Set(phrases.filter((p) => p.lang === main).map((p) => p.id));
-  const byLang = new Map(subLangs.map((l) => [l, new Map(phrases.filter((p) => p.lang === l).map((p) => [p.id, p]))]));
-  return phrases
-    .filter((p) => !(subLangs.includes(p.lang) && p.lang !== main && mainIds.has(p.id)))
-    .map((p) => {
-      if (p.lang !== main) return p;
-      const found = subLangs.flatMap((l) => {
-        const row = byLang.get(l)?.get(p.id);
-        return row ? [{ text: row.text, lang: l }] : [];
-      });
-      return {
-        ...p,
-        sub: found[0]?.text,
-        subLang: found[0]?.lang,
-        sub2: found[1]?.text,
-        sub2Lang: found[1]?.lang,
-      };
-    });
-}

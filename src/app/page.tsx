@@ -1,7 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useMemo, useState } from "react";
-import { BatchPanel } from "@/app/batch-panel";
+import { BenchmarkPanel } from "@/app/benchmark-panel";
 import { BgPanel, type BgInfo } from "@/app/bg-panel";
 import { PromptsPanel } from "@/app/prompts-panel";
 import { ReelsPanel } from "@/app/reels-panel";
@@ -202,7 +202,7 @@ export default function Home() {
           <div className="hidden lg:block">
             <StatusPanel openOnDesktop />
           </div>
-          <BatchPanel style={style} bgVersion={bgVersion} />
+          <BenchmarkPanel />
           <BgPanel info={bgInfo} onChanged={setBgInfo} />
           <PromptsPanel info={bgInfo} />
         </section>
