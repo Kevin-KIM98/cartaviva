@@ -154,11 +154,14 @@ cartaviva/
 
 ### 5.4.1 배경 자동 생성 — Gemini API (2026-10-24 추가)
 - 목적: 배경 풀을 그룹(태그)당 12장 이상으로 늘려 반복 노출을 줄인다(AUTOMATION.md 작업 5). Google Flow는 공식 API가 없어 쓰지 않는다
-- 실행: `.github/workflows/bg-generate.yml` 매주 일요일 03:23 KST + 수동 실행(dry_run). 사람 확인 없이 돈다
+- 실행: `.github/workflows/bg-generate.yml` 수동 실행(dry_run). 주간 예약(일요일 03:23 KST)은 **중지**
+  - 2026-10-24 확인: 결제 없는 키는 이미지 모델(gemini-2.5-flash-image·3.1-flash-image·3.1-flash-lite-image) 모두 첫 요청부터 429(무료 사용량 없음).
+    영주 결정으로 **무료 운영 = Google Flow에서 영주가 직접 만들어 앱 "새 칸"에 업로드**. 결제를 연결하면 워크플로 schedule 주석을 풀어 다시 켠다
+  - 시험: `mode=try` → 모델을 순서대로 시도해 처음 성공한 모델로 1장만(업로드 없음, 결과는 아티팩트 `bg-test`)
 - 칸: id `{group}-{n}`. 1~5 = 고정 프롬프트(수동 생성·업로드, 5.4), 6~45 = 자동 칸.
   프롬프트 = 고정 프롬프트 `(n-1)%5` + 변주 `AUTO_VARIANTS[floor((n-6)/5)]` + 공통 문구(`src/lib/bg-prompts.ts`). 앱 업로드도 자동 칸 id를 받는다
 - 계획 `scripts/bg/plan.mjs`: `/api/bg`의 현재 배경 수로 그룹별 부족분(목표 `per_group_target` 12) 계산 → 부족한 그룹부터 빈 칸을 골라 한 번에 `per_run_max`(8)장까지. 시도 `max_attempts`(2)회를 넘긴 칸은 건너뜀
-- 생성 `tools/bg_generate.py run`: 칸당 1장. 모델 `tools/bg_config.json`의 `model`
+- 생성 `tools/bg_generate.py run`: 칸당 1장. 모델 `tools/bg_config.json`의 `model`(기본 `gemini-2.5-flash-image` — 이 키에서 Imagen은 목록에 없음)
   - `imagen-*`: `:predict`, `aspectRatio 3:4`, `personGeneration dont_allow` → 4:5 가운데 크롭
   - 그 밖(Gemini 이미지 모델): `:generateContent`, `responseModalities [IMAGE]`, `imageConfig.aspectRatio 4:5`
   - 1080×1350 JPEG(품질 85) → `out/bg/<id>.jpg`

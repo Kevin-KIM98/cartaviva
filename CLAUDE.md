@@ -17,7 +17,8 @@
 - Claude 예약 작업(기획·분석)은 배경 이미지를 생성하지 않는다.
 
 ## 배경 자동 생성 (SPEC 5.4.1)
-- Gemini API(`GEMINI_API_KEY`, GitHub Secrets)로 GitHub Actions `bg-generate.yml`만 생성한다. 주 1회, 한 번에 `per_run_max`(8)장 이하.
+- Gemini API(`GEMINI_API_KEY`, GitHub Secrets)로 GitHub Actions `bg-generate.yml`만 생성한다. 한 번에 `per_run_max`(8)장 이하.
+- 지금은 주간 예약 중지(무료 사용량 없음). 배경 보충은 영주가 Google Flow에서 직접 만들어 앱 "새 칸"에 올린다. 예약 재개는 영주가 결제를 연결한 뒤 지시할 때만.
 - 칸당 1장(sampleCount 1). 글자·사람·워터마크·로고 검사를 통과한 것만 Blob에 올린다.
 - 생성 칸은 그룹별 6번부터(1~5번 고정 칸은 수동). 그룹당 `per_group_target`(12)장을 넘겨 만들지 않는다.
 - Google Flow 등 웹 화면 자동 조작(브라우저 자동화)으로 이미지를 만들지 않는다.
