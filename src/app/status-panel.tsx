@@ -122,9 +122,16 @@ export function StatusPanel({ openOnDesktop = false }: { openOnDesktop?: boolean
 
   const s = data?.available ? data.status : null;
   const stale = s ? Date.now() - kstMs(s.updatedAt) > STALE_MS : false;
-  // 최근 실패: 마지막 성공 이후의 같은 워크플로 실패만 (이미 해결된 옛 실패는 세지 않음)
+  // 경고할 실패: main 실행이고, 24시간 안이고, 그 뒤 같은 워크플로가 성공하지 않은 것만
+  // (브랜치 시험 실행·이미 해결된 옛 실패는 세지 않음)
   const recentFailures = s
-    ? s.runs.filter((r, i) => r.conclusion === "failure" && !s.runs.slice(0, i).some((x) => x.name === r.name && x.conclusion === "success"))
+    ? s.runs.filter(
+        (r, i) =>
+          r.conclusion === "failure" &&
+          (r.branch ?? "main") === "main" &&
+          Date.now() - kstMs(r.at) < 24 * 3600_000 &&
+          !s.runs.slice(0, i).some((x) => x.name === r.name && x.conclusion === "success"),
+      )
     : [];
   const errors = s?.queue.filter((q) => q.error).length ?? 0;
   const warn = Boolean(s && (stale || recentFailures.length || errors));
@@ -304,6 +311,7 @@ export function StatusPanel({ openOnDesktop = false }: { openOnDesktop?: boolean
                             <span className="block font-medium">{r.name}</span>
                             <span className="muted text-xs">
                               {r.at} · {r.event === "schedule" ? "예약" : r.event === "workflow_dispatch" ? "수동" : r.event}
+                              {r.branch && r.branch !== "main" ? " · 시험(브랜치)" : ""}
                             </span>
                           </span>
                           <Badge tone={tone}>{label}</Badge>
