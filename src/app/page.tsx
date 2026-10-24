@@ -9,8 +9,8 @@ import { StatusPanel } from "@/app/status-panel";
 import { StylePanel } from "@/app/style-panel";
 import { cardUrl, saveBlob } from "@/lib/batch";
 import { LANGS, type Lang } from "@/lib/i18n";
-import { loadLastStyle, saveLastStyle } from "@/lib/presets";
-import { DEFAULT_STYLE, type CardStyle } from "@/lib/style";
+import { loadLastStyle, loadStyleMode, saveLastStyle, saveStyleMode } from "@/lib/presets";
+import { autoPresetKey, DEFAULT_STYLE, resolveStyle, type CardStyle, type StyleMode } from "@/lib/style";
 
 export default function Home() {
   const [text, setText] = useState("La música dice lo que el corazón calla.");
@@ -22,12 +22,20 @@ export default function Home() {
   const [previewUrl, setPreviewUrl] = useState("");
   const [loading, setLoading] = useState(true);
   const [downloading, setDownloading] = useState(false);
-  const [style, setStyle] = useState<CardStyle>(DEFAULT_STYLE);
+  // 직접 조정한 스타일(세부 조정). 실제 카드 스타일은 모드에 따라 resolveStyle (SPEC 5.17)
+  const [customStyle, setCustomStyle] = useState<CardStyle>(DEFAULT_STYLE);
+  const [styleMode, setStyleMode] = useState<StyleMode>("auto");
   const [styleLoaded, setStyleLoaded] = useState(false);
 
   const [bgInfo, setBgInfo] = useState<BgInfo | null>(null);
   const [bgLoaded, setBgLoaded] = useState(false);
   const bgVersion = bgInfo?.version ?? "";
+
+  const autoKey = autoPresetKey(text, "", sub);
+  const style = useMemo(
+    () => resolveStyle(styleMode, customStyle, text, "", sub),
+    [styleMode, customStyle, text, sub],
+  );
 
   const url = useMemo(
     () =>
@@ -58,12 +66,15 @@ export default function Home() {
 
   // 마지막 스타일 복원·자동 저장 (마운트 후에만 localStorage 접근)
   useEffect(() => {
-    setStyle(loadLastStyle());
+    setCustomStyle(loadLastStyle());
+    setStyleMode(loadStyleMode());
     setStyleLoaded(true);
   }, []);
   useEffect(() => {
-    if (styleLoaded) saveLastStyle(style);
-  }, [style, styleLoaded]);
+    if (!styleLoaded) return;
+    saveLastStyle(customStyle);
+    saveStyleMode(styleMode);
+  }, [customStyle, styleMode, styleLoaded]);
 
   // 타이핑할 때마다 렌더하지 않도록 디바운스
   useEffect(() => {
@@ -167,7 +178,17 @@ export default function Home() {
           </label>
         </div>
 
-        <StylePanel style={style} onChange={setStyle} />
+        <StylePanel
+          style={style}
+          mode={styleMode}
+          autoKey={autoKey}
+          onMode={setStyleMode}
+          onChange={(s) => {
+            // 세부 조정을 건드리면 지금 보이는 스타일에서 이어서 "직접" 모드로
+            setCustomStyle(s);
+            setStyleMode("custom");
+          }}
+        />
 
         <div className="relative aspect-[4/5] w-full overflow-hidden rounded-xl bg-neutral-900">
           {previewUrl ? (

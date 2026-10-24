@@ -1,9 +1,10 @@
 // 스타일 프리셋 (SPEC 5.3). localStorage가 막혀 있어도(사파리 비공개 모드 등) 앱은 동작해야 한다.
 
-import { DEFAULT_STYLE, normalizeStyle, type CardStyle } from "@/lib/style";
+import { DEFAULT_STYLE, normalizeStyle, STYLE_PRESETS, type CardStyle, type StyleMode } from "@/lib/style";
 
 const LAST_KEY = "cartaviva.style";
 const PRESETS_KEY = "cartaviva.presets";
+const MODE_KEY = "cartaviva.styleMode";
 
 function read(key: string): unknown {
   try {
@@ -46,4 +47,14 @@ export function loadPresets(): Presets {
 
 export function savePresets(presets: Presets): boolean {
   return write(PRESETS_KEY, presets);
+}
+
+/** 스타일 모드(자동 추천·프리셋·직접). 기본 자동 (SPEC 5.17) */
+export function loadStyleMode(): StyleMode {
+  const v = read(MODE_KEY);
+  return v === "custom" || v === "auto" || (typeof v === "string" && v in STYLE_PRESETS) ? (v as StyleMode) : "auto";
+}
+
+export function saveStyleMode(mode: StyleMode) {
+  write(MODE_KEY, mode);
 }

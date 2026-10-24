@@ -110,3 +110,41 @@ export function stylePreset(name: string | null | undefined): CardStyle {
   const p = (STYLE_PRESETS as Record<string, Partial<CardStyle>>)[name ?? ""];
   return normalizeStyle(p ?? {});
 }
+
+/** 프리셋 이름(화면 표시) */
+export const STYLE_PRESET_LABELS: Record<StylePresetKey, { name: string; desc: string }> = {
+  "preset-sunset": { name: "감성 세리프", desc: "에디토리얼 세리프 · 사랑·위로 문구" },
+  "preset-bold": { name: "모던 산세리프", desc: "굵은 산세리프 · 동기부여 짧은 문구" },
+  "preset-night": { name: "나이트", desc: "진한 배경 · 음악·밤 감성" },
+  "preset-soft": { name: "여백 넉넉", desc: "넓은 여백 · 긴 문구 가독성" },
+  "preset-classic": { name: "클래식", desc: "기본값" },
+};
+
+export type StyleMode = "auto" | StylePresetKey | "custom";
+
+// 태그·문구로 주제 짐작 (higgsfield.ts 의 그룹 매핑과 같은 갈래, scripts 공용이라 여기 따로 둔다)
+const TOPIC = {
+  love: /amor|love|coraz[oó]n|heart|beso|사랑|연애|愛|恋/i,
+  calm: /calma|calm|paz|peace|respira|descans|위로|힐링|癒/i,
+  music: /m[uú]sica|music|canci[oó]n|song|melod|lyric|음악|노래|音楽|歌/i,
+};
+
+/**
+ * 자동 추천 스타일 (SPEC 5.17). 2025~26 텍스트 카드 흐름:
+ * 긴 문구는 여백 넓은 산세리프(가독성), 사랑·위로는 에디토리얼 세리프, 음악·밤은 진한 배경 세리프,
+ * 그 밖(동기부여 등)은 굵은 산세리프.
+ */
+export function autoPresetKey(text: string, tag = "", sub = ""): StylePresetKey {
+  const len = [...text].length + [...sub].length / 2;
+  if (len > 110) return "preset-soft";
+  const hay = `${tag} ${text}`;
+  if (TOPIC.love.test(hay) || TOPIC.calm.test(hay)) return "preset-sunset";
+  if (TOPIC.music.test(hay)) return "preset-night";
+  return "preset-bold";
+}
+
+/** 모드에 따른 실제 스타일. custom 이면 직접 고친 스타일 */
+export function resolveStyle(mode: StyleMode, custom: CardStyle, text: string, tag = "", sub = ""): CardStyle {
+  if (mode === "custom") return custom;
+  return stylePreset(mode === "auto" ? autoPresetKey(text, tag, sub) : mode);
+}
