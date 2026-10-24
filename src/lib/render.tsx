@@ -3,7 +3,7 @@ import path from "node:path";
 import { ImageResponse } from "next/og";
 import { fontStack, loadFonts } from "@/lib/fonts";
 import { allBackgrounds } from "@/lib/bg-store";
-import { LOCAL_BG, pickBackground } from "@/lib/higgsfield";
+import { LOCAL_BG, pickBackgroundItem } from "@/lib/higgsfield";
 import type { Lang } from "@/lib/i18n";
 import { DEFAULT_STYLE, FONT_FAMILY, type CardStyle } from "@/lib/style";
 import { CARD_HEIGHT, CARD_WIDTH, QuoteCard } from "@/lib/templates/quote";
@@ -11,7 +11,8 @@ import { CARD_HEIGHT, CARD_WIDTH, QuoteCard } from "@/lib/templates/quote";
 const WATERMARK = "CARTAVIVA";
 const MAX_BG_BYTES = 8 * 1024 * 1024;
 
-export type BgMode = "auto" | "gradient";
+/** auto = 태그로 자동 선택, gradient = 그라데이션, 그 밖 = 배경 id 지정(없는 id면 auto) */
+export type BgMode = "auto" | "gradient" | (string & {});
 
 export type QuoteInput = {
   text: string;
@@ -22,7 +23,14 @@ export type QuoteInput = {
   style?: CardStyle;
   /** 화면이 알고 있는 배경 목록 version (SPEC 5.4) */
   bgVersion?: string | null;
+  /** 자동 선택 기준 문자열(기본 = 문구). 캐러셀은 게시물 id로 전 장 같은 배경 */
+  bgKey?: string;
+  /** 자동 선택에서 피할 배경 id */
+  bgAvoid?: string[];
 };
+
+/** 실제로 쓴 배경 id 또는 gradient. 서버 렌더(scripts/ig/render.mjs)가 AI 레이블 판단에 쓴다 */
+export const BG_HEADER = "x-cartaviva-bg";
 
 const bgCache = new Map<string, Promise<string | null>>();
 
@@ -65,17 +73,33 @@ function loadBackground(url: string): Promise<string | null> {
 }
 
 export async function renderQuote(
-  { text, author, lang, tag, bg = "auto", style = DEFAULT_STYLE, bgVersion }: QuoteInput,
+  {
+    text,
+    author,
+    lang,
+    tag,
+    bg = "auto",
+    style = DEFAULT_STYLE,
+    bgVersion,
+    bgKey,
+    bgAvoid,
+  }: QuoteInput,
   headers?: Record<string, string>,
 ): Promise<ImageResponse> {
   const body = text.trim().slice(0, 300) || " ";
   const by = (author ?? "").trim().slice(0, 60);
-  const bgUrl = bg === "auto" ? pickBackground(await allBackgrounds(bgVersion), tag, body) : null;
+  let picked = null;
+  if (bg !== "gradient") {
+    const all = await allBackgrounds(bgVersion);
+    picked =
+      (bg !== "auto" && all.find((b) => b.id === bg)) ||
+      pickBackgroundItem(all, tag, bgKey || body, bgAvoid);
+  }
   const latin = FONT_FAMILY[style.font];
 
   const [fonts, background] = await Promise.all([
     loadFonts(lang, { 700: body + WATERMARK, 400: by ? `— ${by}` : "" }, latin),
-    bgUrl ? loadBackground(bgUrl) : null,
+    picked ? loadBackground(picked.url) : null,
   ]);
 
   return new ImageResponse(
@@ -89,6 +113,11 @@ export async function renderQuote(
         style={style}
       />
     ),
-    { width: CARD_WIDTH, height: CARD_HEIGHT, fonts, headers },
+    {
+      width: CARD_WIDTH,
+      height: CARD_HEIGHT,
+      fonts,
+      headers: { ...headers, [BG_HEADER]: background && picked ? picked.id : "gradient" },
+    },
   );
 }

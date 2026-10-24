@@ -1,0 +1,96 @@
+name: IG publish
+# docs/AUTOMATION.md 작업 3. instagram-graph-publish 스킬 부록 C 기반.
+# 매시 정각(KST 정각과 같음)에 대기열(tools/ig_queue/<id>.json) 중 post_after 가 지난 항목만 게시한다.
+# 흐름: render.mjs(/api/card) → to_jpeg.py → blob.mjs stage → ig_publish.py post → blob.mjs unstage
+on:
+  schedule:
+    - cron: "0 * * * *"
+  push:
+    branches: [main]
+    paths: ["tools/ig_queue/*.json"]
+  workflow_dispatch:
+    inputs:
+      id: {description: "대장 id (비우면 대기열 전체)", required: false}
+      dry_run: {description: "게시하지 않고 내용만 확인", type: boolean, default: false}
+concurrency: {group: ig-post, cancel-in-progress: false}
+permissions: {contents: write}
+jobs:
+  post:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
+      IG_USER_ID: ${{ secrets.IG_USER_ID }}
+      BLOB_READ_WRITE_TOKEN: ${{ secrets.BLOB_READ_WRITE_TOKEN }}
+      CARTAVIVA_URL: ${{ vars.CARTAVIVA_URL }}
+      INPUT_ID: ${{ github.event.inputs.id }}
+      DRY: ${{ github.event.inputs.dry_run == 'true' && '--dry-run' || '' }}
+      NODE_OPTIONS: --experimental-strip-types --no-warnings
+      TZ: Asia/Seoul
+    steps:
+      - uses: actions/checkout@v4
+      - name: due
+        id: due
+        run: |
+          if [ -n "$INPUT_ID" ]; then echo "$INPUT_ID" > /tmp/ids
+          else python3 tools/ig_publish.py due > /tmp/ids; fi
+          [ -f tools/ig_queue/check.json ] && echo check >> /tmp/ids
+          cat /tmp/ids
+          echo "n=$(grep -c . /tmp/ids || true)" >> "$GITHUB_OUTPUT"
+      - uses: actions/setup-node@v4
+        if: steps.due.outputs.n != '0'
+        with: {node-version: "22", cache: npm}
+      - uses: actions/setup-python@v5
+        if: steps.due.outputs.n != '0'
+        with: {python-version: "3.11"}
+      - name: setup
+        if: steps.due.outputs.n != '0'
+        run: |
+          npm ci --no-audit --no-fund
+          pip install -q pillow
+          git config user.name "ig-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+      - name: publish queue
+        if: steps.due.outputs.n != '0'
+        run: |
+          push() { for i in 1 2 3; do git pull -q --rebase origin main && git push -q origin HEAD:main && return 0; sleep 5; done; return 1; }
+          Q=tools/ig_queue
+          log() { echo "- $(date '+%Y-%m-%d %H:%M') · $*" >> $Q/_log.md; }
+          failed=0
+          while read -r ID; do
+            [ -z "$ID" ] && continue
+            if [ "$ID" = "check" ]; then
+              { echo "- $(date '+%Y-%m-%d %H:%M') · check"; python3 tools/ig_publish.py check $DRY 2>&1 | sed 's/^/  /'; } >> $Q/_log.md || failed=1
+              rm -f $Q/check.json; continue
+            fi
+            : > /tmp/out
+            # 이미 게시된 항목이면 대기열만 정리
+            if python3 -c "import json,sys;sys.exit(0 if any(x.get('id')=='$ID' and x.get('status')=='발행완료' for x in json.load(open('data/posts.json'))) else 1)"; then
+              rm -f "$Q/$ID.json"; continue
+            fi
+            node scripts/ig/caption.mjs "$ID" >> /tmp/out 2>&1 || true
+            if node scripts/ig/render.mjs "$ID" >> /tmp/out 2>&1 \
+              && python3 tools/to_jpeg.py "out/$ID" >> /tmp/out 2>&1 \
+              && node scripts/ig/blob.mjs stage "$ID" $DRY >> /tmp/out 2>&1; then
+              python3 tools/ig_publish.py post "$ID" --yes $DRY >> /tmp/out 2>&1; rc=$?
+              node scripts/ig/blob.mjs unstage "$ID" $DRY >> /tmp/out 2>&1 || true
+              cat /tmp/out
+              if [ $rc -eq 0 ]; then
+                rm -f "$Q/$ID.error.txt"
+                [ -z "$DRY" ] && log "$ID · $(grep -o 'https://www.instagram.com[^ ]*' /tmp/out | tail -1)"
+                continue
+              elif [ $rc -eq 3 ]; then
+                log "$ID · 24시간 한도로 다음 날로 미룸"; continue
+              fi
+            else
+              cat /tmp/out
+            fi
+            [ -f "$Q/$ID.error.txt" ] || tail -15 /tmp/out > "$Q/$ID.error.txt"
+            log "$ID · 실패 ($Q/$ID.error.txt)"; failed=1
+          done < /tmp/ids
+          if [ -z "$DRY" ]; then
+            git add -A data tools/ig_queue
+            git commit -q -m "chore: 인스타 게시 실행 $(date '+%m/%d %H:%M')" || true
+            push
+          fi
+          exit $failed

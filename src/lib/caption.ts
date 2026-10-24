@@ -1,5 +1,5 @@
-import type { Phrase } from "@/lib/csv";
-import type { Lang } from "@/lib/i18n";
+import type { Phrase } from "./csv.ts";
+import type { Lang } from "./i18n.ts";
 
 const CTA: Record<Lang, string> = {
   es: "Guárdala y compártela con quien la necesite hoy 💛 Síguenos en @cartaviva.es",
@@ -27,28 +27,35 @@ function toHashtag(s: string): string {
   return s.toLowerCase().replace(/[^\p{L}\p{N}_]/gu, "");
 }
 
-/** tag 열 + 언어별 고정 태그, 중복 제거 후 10개 */
-export function hashtags(p: Phrase): string[] {
+export type CaptionOptions = {
+  /** 해시태그 개수. ZIP 캡션은 10, API 게시용은 5 (AUTOMATION.md 작업 2) */
+  maxTags?: number;
+};
+
+export const ZIP_MAX_TAGS = 10;
+export const API_MAX_TAGS = 5;
+
+/** tag 열 + 언어별 고정 태그, 중복 제거 후 maxTags개(기본 10) */
+export function hashtags(
+  p: Pick<Phrase, "tag" | "lang">,
+  { maxTags = ZIP_MAX_TAGS }: CaptionOptions = {},
+): string[] {
   const all = [...p.tag.split(/[\s,;|]+/), ...BASE_TAGS[p.lang]]
     .map(toHashtag)
     .filter(Boolean);
-  return Array.from(new Set(all)).slice(0, 10).map((t) => `#${t}`);
+  return Array.from(new Set(all)).slice(0, maxTags).map((t) => `#${t}`);
 }
 
-export function buildCaption(p: Phrase): string {
-  return [
-    p.text,
-    p.author ? `— ${p.author}` : "",
-    "",
-    CTA[p.lang],
-    "",
-    AI_LABEL[p.lang],
-    "",
-    hashtags(p).join(" "),
-  ]
+/** 해시태그를 뺀 본문(문구 / 작가 / CTA / AI 라벨). 발행 대장의 caption 칸 */
+export function captionBody(p: Phrase): string {
+  return [p.text, p.author ? `— ${p.author}` : "", "", CTA[p.lang], "", AI_LABEL[p.lang]]
     .filter((line, i, a) => !(line === "" && a[i - 1] === ""))
     .join("\n")
-    .trim() + "\n";
+    .trim();
+}
+
+export function buildCaption(p: Phrase, opts: CaptionOptions = {}): string {
+  return `${captionBody(p)}\n\n${hashtags(p, opts).join(" ")}`.trim() + "\n";
 }
 
 /** SPEC 5.5 series 슬러그 */

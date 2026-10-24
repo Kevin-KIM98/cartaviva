@@ -26,6 +26,7 @@
 5. 캐러셀 묶음(5~10장) 자동 넘버링, 릴스용 5초 MP4 변환(옵션)
 6. 모바일 브라우저에서 동작(PWA), Vercel 배포, 생성물 ZIP 다운로드
 7. 중복 업로드 방지: 생성 이력 해시 저장(같은 이미지 재업로드 차단)
+8. **PR 머지 → 인스타 자동 게시** (2026-10-24 추가): 발행 대장(`data/posts.json`) 항목이 main에 머지되면 GitHub Actions가 `post_after`(KST) 이후 정각에 카드 렌더 → Blob 임시 업로드 → Graph API 게시 → 정리. 상세는 [docs/AUTOMATION.md](AUTOMATION.md)
 
 ---
 
@@ -90,7 +91,7 @@ cartaviva/
 
 ### 5.1 입력
 - 시트 URL 붙여넣기(공개 CSV) 또는 직접 텍스트 붙여넣기(한 줄 = 한 카드)
-- 열: `id, lang, text, author, tag, series`. `lang` 미지정 시 기본 `es`
+- 열: `id, lang, text, author, tag, series`(+ 자동 게시용 `hash, status, created`, 5.7). `lang` 미지정 시 기본 `es`. 앱은 모르는 열을 무시한다
 - **언어 선택**: 한 행 = 한 언어(long 형식). 일괄 생성 화면에서 ES/EN/JA/KO 칩으로 생성할 언어를 고른다(기본: CSV에 있는 언어 전부).
   같은 `id`를 언어별 행으로 두면 언어만 바꿔 같은 디자인으로 재생성된다(1.2)
 
@@ -183,6 +184,63 @@ cartaviva/
 ### 5.6 안전장치
 - 중복 해시 차단, 타인 문구 금지 체크박스(원문 작성 확인), AI 라벨 문구 캡션 자동 삽입("Imagen generada con IA")
 
+### 5.7 자동 게시 데이터 (2026-10-24, [AUTOMATION.md](AUTOMATION.md))
+- **문구 해시**: `src/lib/phrase-hash.ts` — 소문자 → 라틴 악센트 제거(é→e, ñ→n) → 글자·숫자 외(구두점·공백) 제거 → SHA-1(hex)
+- **data/phrases.csv 추가 열**
+  | 열 | 값 | 비고 |
+  |---|---|---|
+  | `hash` | 정규화 SHA-1 | 비워 두면 `check-phrases.mjs --write`가 채움. 문구를 고치면 비우고 다시 |
+  | `status` | `new` \| `used` | 게시되면 `used` |
+  | `created` | `YYYY-MM-DD`(KST) | 최근 60일 비교 기준 |
+- **중복 검사** `node --experimental-strip-types scripts/ig/check-phrases.mjs [--write] [--text "후보"]`
+  - 실패: 해시가 같은 문구, 120자 초과, id 중복, hash 칸 불일치
+  - 경고: 핵심 단어(정규화한 4글자 이상, 기능어 제외) 3개 이상이 최근 60일 문구와 겹침 → 다시 쓴다
+- **발행 대장 `data/posts.json`** (배열, 들여쓰기 1칸)
+  | 필드 | 값 | 비고 |
+  |---|---|---|
+  | `id` | `cv-YYYYMMDD-a` | 대기열 파일명과 같음 |
+  | `kind` | `single` \| `carousel` | single = 카드 1장, carousel = 2~10장 |
+  | `lang` | `es` 등 | |
+  | `tag` | phrases.csv tag | 배경 그룹 결정. 캐러셀은 한 태그로 통일 |
+  | `phrase_ids` | `["101", ...]` | 카드 순서. 캐러셀 첫 장은 훅, 마지막 장은 저장·공유 유도 |
+  | `style` | `preset-*` | `src/lib/style.ts`의 `STYLE_PRESETS`. 캐러셀 전 장 같은 프리셋 |
+  | `bg` | `""` \| 배경 id \| `gradient` | 비우면 렌더 때 태그 그룹에서 직전 3개 게시물과 겹치지 않게 고름 |
+  | `caption` | 본문 | 해시태그 제외. `captionBody()`(문구·CTA·AI 라벨) |
+  | `hashtags` | `#a #b ...` | 최대 5개(`hashtags(p, { maxTags: 5 })`) |
+  | `ai_generated` | bool | AI 배경이면 true, 그라데이션이면 false. 렌더 결과로 덮어씀 |
+  | `post_after` | `YYYY-MM-DD HH:mm` (KST) | 이 시각이 지난 뒤 첫 정각 실행에서 게시 |
+  | `status` | `준비중` \| `발행완료` | 발행완료면 다시 게시하지 않음 |
+  | `url` | 게시물 링크 | 게시 후 기록 |
+  | `sponsored` | bool(선택) | true면 수익 집계 제외 |
+  | `bg_used` | 배경 id \| `gradient` | 렌더 결과. 다음 게시물이 피할 배경 |
+  | `media_id`, `published_at`, `memo` | | 게시 스크립트가 기록 |
+  - `collab` 필드는 두지 않는다(콜라보 게시 금지)
+- **서버 렌더** (AUTOMATION.md 작업 1): `scripts/ig/render.mjs <id>` → `${CARTAVIVA_URL}/api/card` → `out/<id>/NN.png` + `meta.json`,
+  `tools/to_jpeg.py` → 품질 92 JPEG, `scripts/ig/blob.mjs stage|unstage <id>` → Vercel Blob `ig/<id>/NN.jpg`(public, 덮어쓰기). 토큰 없으면 dry-run
+  - 쿼리 규칙은 `src/lib/card-query.ts` 하나(앱 배치와 공용)
+  - `/api/card` 추가 쿼리: `bg` = `auto`(기본) | `gradient` | 배경 id(없는 id면 auto), `bgKey` = 자동 선택 기준(기본 문구, 캐러셀은 게시물 id → 전 장 같은 배경),
+    `bgAvoid` = 피할 배경 id 쉼표 목록(직전 3개 게시물의 `bg_used`). 모두 피하면 남는 게 없을 때만 무시
+  - 응답 헤더 `x-cartaviva-bg` = 실제로 쓴 배경 id 또는 `gradient` → `meta.json`의 `ai_generated`(그라데이션만이면 false)
+  - 카드 1장 실패 시 1회 재시도, 그래도 실패하면 `tools/ig_queue/<id>.error.txt`에 사유 남기고 그 게시물 건너뜀
+- **게시** (AUTOMATION.md 작업 3): `.github/workflows/ig-post.yml` 매시 정각 + 대기열 푸시 + 수동 실행(dry_run 선택)
+  - 대기열 `tools/ig_queue/<id>.json`(내용 `{}` 또는 승인 메모) + 대장 `post_after` 지남 + `<id>.error.txt` 없음 → 게시 대상(`ig_publish.py due`)
+  - 순서: `caption.mjs`(빈 칸만 채움) → `render.mjs` → `to_jpeg.py` → `blob.mjs stage` → `ig_publish.py post --yes` → `blob.mjs unstage`(실패해도 실행)
+  - `is_ai_generated` = `meta.json`의 `ai_generated`. 캐러셀은 부모 컨테이너에만. API가 필드를 거절하면 빼고 다시 만들고 대장 memo에 "AI 레이블 수동 필요"
+  - 24시간 한도 `daily_limit`(2): 대장 `published_at` 24시간 안 건수와 API `content_publishing_limit` 중 큰 값이 한도면 `post_after`를 다음 날 같은 시각으로 미루고 exit 3
+  - 게시 후 대장 `status=발행완료, url, media_id, published_at, bg_used, ai_generated`, 문구 `status=used`, 대기열 파일 삭제, `_log.md`에 링크
+  - 실패하면 `<id>.error.txt`(그 id는 파일을 지울 때까지 건너뜀), `_log.md`에 실패 기록
+  - 점검: `tools/ig_queue/check.json` 푸시 → `_log.md`에 계정·쿼터. 로컬은 `python3 tools/ig_publish.py check [--dry-run]`
+  - `tools/ig_config.json`: `approval` = `pr`(Claude가 PR, 영주가 머지 = 승인) | `auto`(main 직행). 예약 작업(기획)이 읽는다. 게시 워크플로는 main만 본다
+  - 콜라보·스토리·릴스 게시는 지원하지 않는다(사진·캐러셀만)
+- **성과 수집** (AUTOMATION.md 작업 4): `.github/workflows/ig-metrics.yml` 매일 06:17 KST → `python3 tools/ig_metrics.py collect`
+  - 최근 30일 게시물의 views·reach·saved·shares·likes·comments + `save_rate`·`share_rate`(조회 대비), 날짜별 조회 `history`
+  - 파일 `data/metrics/YYYY-MM.json`: `{month, updated, posts: {media_id: {...}}, account: {views_mtd, reach_mtd}, posts_views_mtd, bonus}`.
+    대장과 `media_id`로 연결(id·tag·kind·style·sponsored). sponsored는 합계·리포트에서 제외
+  - `data/bonus.json`: 영주가 매월 1일 대시보드에서 본 `monthly_views_target`·`status`(not_eligible|invited|eligible|paused)·`checked`·`streak_months`
+  - 주간 리포트 `docs/reports/YYYY-Www.md` = `docs/reports/TEMPLATE.md` 양식, 표는 `ig_metrics.py summary --month YYYY-MM`
+  - 토큰에 `instagram_manage_insights` 권한 필요
+- **캡션 해시태그 수**: `buildCaption(p, { maxTags })` — ZIP은 10(기본), API 게시는 5
+
 ---
 
 ## 6. Claude Code 프롬프트 (순서대로 붙여넣기)
@@ -265,3 +323,5 @@ ffmpeg.wasm으로 선택한 PNG를 5초 MP4(줌인 1.05배)로 변환하는 버�
 - Higgsfield 무료 생성 한도 변동 → 그라데이션 폴백 필수
 - 인스타 보너스는 초대제·수시 변경 → 구독·디지털 상품 레이어 동시 준비
 - 타인 문구 재탕 시 계정 제재 → 자체 문구만, 시트에 작성자 열 필수
+- Vercel Hobby는 비상업 개인 용도 전용. 관련된 누군가의 금전적 이익을 위한 배포는 상업적 사용 → 수익화 계정 카드를 이 앱으로 만들면 Pro 플랜이 필요할 수 있음. 보너스 수익이 생기기 전에 Pro 전환 또는 Vercel 지원팀 문의로 정리
+- 자동 게시 빈도·비독창 콘텐츠는 추천 제외·보너스 제외 위험 → 24시간 2건 이하, 문구 해시 중복 차단, 콜라보 게시 금지(AUTOMATION.md 작업 5)

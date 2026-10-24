@@ -1,0 +1,14 @@
+{
+ "ledger": "data/posts.json",
+ "phrases": "data/phrases.csv",
+ "queue_dir": "tools/ig_queue",
+ "out_dir": "out",
+ "approval": "pr",
+ "daily_limit": 2,
+ "max_tags": 5,
+ "fixed_tags": [],
+ "caption_suffix": "",
+ "done_status": "발행완료",
+ "api_version": "v26.0",
+ "timezone": "Asia/Seoul"
+}

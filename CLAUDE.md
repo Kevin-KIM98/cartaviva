@@ -4,6 +4,13 @@
 - Higgsfield 호출은 무료 생성만(use_free_gens=true, max_credits=0). 크레딧 사용 금지.
 - 이미지/영상 생성은 항목당 1개. 변형 2개 생성 금지. 재생성은 영주 지시 후에만.
 - 카드 렌더링은 Next.js 내장 `next/og`(ImageResponse) 사용.
-- 네이티브 바이너리 의존성 금지(모바일/Codespaces 빌드 호환).
+- 네이티브 바이너리 의존성 금지(모바일/Codespaces 빌드 호환). 앱 빌드에만 적용 — `scripts/ig/`·`tools/`·GitHub Actions(Pillow 등)는 예외.
 - 모든 작업 끝에 `npm run build` 통과 + 변경 요약 3줄.
 - 커밋 메시지: feat/fix/chore: 한국어 한 줄.
+
+## 인스타 자동 게시 (docs/AUTOMATION.md)
+- 게시는 24시간 2건 이하. 게시 스크립트 한도를 풀지 않는다.
+- 문구는 자체 작성만(실존 작가 명언·노래 가사·다른 계정 문구 금지). `scripts/ig/check-phrases.mjs` 통과 필수.
+- 콜라보 게시 금지(대장에 collab 필드를 만들지 않는다). 협찬은 `sponsored: true`.
+- 토큰·비밀값은 GitHub Secrets(또는 .gitignore된 tools/.ig_env)에만. 채팅·커밋 금지.
+- 예약 작업은 배경 이미지를 생성하지 않는다.
