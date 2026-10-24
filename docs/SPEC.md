@@ -367,6 +367,13 @@ cartaviva/
 - **작가 줄**: 카드·캡션에서 작가가 브랜드명(CARTAVIVA)이면 표시하지 않는다(워터마크·CTA의 `@cartaviva_frases`로 대신). 다른 작가명은 그대로
 - 문구 은행 보충: 2026-10-25 자체 작성 24묶음(006~029, 동기부여·사랑·위로·음악) 추가. 이후는 매일 기획 예약 작업이 채운다
 
+### 5.19 문구 은행 운영: 주간 보충·은행 우선·직접 올림 (2026-10-25)
+- **주간 보충**(Claude 예약 작업, 매주 일요일 07:27 KST): 자체 작성 25세트(ES·EN·KO)를 `data/phrases.csv`에 추가(`check-phrases` 실패 0·경고 처리). 승인 방식(`approval`)에 따라 PR 또는 main. 주제는 동기부여·사랑·위로·음악·유머(가벼운 웃음)를 고루, 최신 주간 리포트·벤치마크 패턴을 참고(문구 인용 금지)
+- **매일 기획은 은행 우선**: 미사용(status new, 대장에 없음) 문구를 먼저 골라 쓰고, 부족할 때만 새로 쓴다
+- **직접 올림 표시**: 카드 만들기 "✅ 직접 올림"(관리자 비밀번호) → Blob `status/manual-used-{토큰 해시}.json`에 id 기록
+  - 앱 추천에서 바로 빠짐(`/api/suggestions` GET이 used로 합침)
+  - IG publish 예약 실행(main)마다 `scripts/ig/sync-manual.mjs`가 `data/phrases.csv` status=used로 바꿔 커밋 → 매일 기획이 다시 고르지 않음
+
 ---
 
 ## 6. Claude Code 프롬프트 (순서대로 붙여넣기)
