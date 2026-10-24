@@ -41,6 +41,7 @@ async function runs() {
       status: r.status,
       conclusion: r.conclusion,
       event: r.event,
+      branch: r.head_branch,
       at: kst(new Date(r.run_started_at ?? r.created_at)),
       url: r.html_url,
     }));

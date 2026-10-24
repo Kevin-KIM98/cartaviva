@@ -59,6 +59,8 @@ export type RunInfo = {
   status: string;
   conclusion: string | null;
   event: string;
+  /** 실행한 브랜치. main 이 아닌 시험 실행은 경고에서 뺀다 */
+  branch?: string;
   at: string;
   url: string;
 };
