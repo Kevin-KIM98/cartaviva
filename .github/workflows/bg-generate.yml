@@ -17,7 +17,7 @@ on:
       models: {description: "try 에서 순서대로 시도할 모델(공백 구분)", required: false, default: "gemini-3.1-flash-lite-image gemini-2.5-flash-image gemini-3.1-flash-image"}
       dry_run: {description: "생성하지 않고 계획만 확인", type: boolean, default: false}
 concurrency: {group: bg-generate, cancel-in-progress: false}
-permissions: {contents: write}
+permissions: {contents: write, actions: read}
 jobs:
   generate:
     runs-on: ubuntu-latest
@@ -78,3 +78,17 @@ jobs:
           git add data/bg-auto.json
           git commit -q -m "chore: 배경 자동 생성 기록 $(date '+%m/%d')" || exit 0
           for i in 1 2 3; do git pull -q --rebase origin main && git push -q origin HEAD:main && exit 0; sleep 5; done; exit 1
+      - name: status (앱 자동 게시 현황, SPEC 5.8)
+        if: always()
+        env:
+          IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
+          IG_USER_ID: ${{ secrets.IG_USER_ID }}
+          BLOB_READ_WRITE_TOKEN: ${{ secrets.BLOB_READ_WRITE_TOKEN }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          CARTAVIVA_URL: ${{ vars.CARTAVIVA_URL }}
+          GITHUB_TOKEN: ${{ github.token }}
+          NODE_OPTIONS: --experimental-strip-types --no-warnings
+        run: |
+          git pull -q --rebase origin main 2>/dev/null || true
+          [ -d node_modules ] || npm ci --no-audit --no-fund
+          node scripts/ig/status.mjs || echo "상태 갱신 실패(게시와 무관)"

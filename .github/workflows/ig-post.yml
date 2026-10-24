@@ -15,7 +15,7 @@ on:
       stage_test: {description: "렌더·JPEG·Blob 업로드/삭제만 시험(인스타 게시 없음, 커밋 없음)", type: boolean, default: false}
       test_phrases: {description: "stage_test 에 쓸 문구 id(쉼표)", required: false, default: "001,002,003"}
 concurrency: {group: ig-post, cancel-in-progress: false}
-permissions: {contents: write}
+permissions: {contents: write, actions: read}
 jobs:
   # 수동 시험: 임시 대장 항목 cv-test 로 실제 배포 주소 렌더 → JPEG → Blob stage → 공개 URL 확인 → unstage → 삭제 확인
   stage-test:
@@ -61,6 +61,18 @@ jobs:
           python3 tools/ig_publish.py post cv-test --dry-run
           node scripts/ig/blob.mjs unstage cv-test
           node -e "import('@vercel/blob').then(async b=>{const r=await b.list({prefix:'ig/cv-test/'});console.log('삭제 후 남은 파일', r.blobs.length);process.exit(r.blobs.length?1:0)})"
+      - name: status (앱 자동 게시 현황, SPEC 5.8)
+        if: always()
+        env:
+          IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
+          IG_USER_ID: ${{ secrets.IG_USER_ID }}
+          BLOB_READ_WRITE_TOKEN: ${{ secrets.BLOB_READ_WRITE_TOKEN }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          CARTAVIVA_URL: ${{ vars.CARTAVIVA_URL }}
+          GITHUB_TOKEN: ${{ github.token }}
+          NODE_OPTIONS: --experimental-strip-types --no-warnings
+        run: |
+          node scripts/ig/status.mjs || echo "상태 갱신 실패(게시와 무관)"
       - name: cleanup (실패해도 Blob 정리)
         if: failure()
         run: node scripts/ig/blob.mjs unstage cv-test || true
@@ -92,15 +104,15 @@ jobs:
           cat /tmp/ids
           echo "n=$(grep -c . /tmp/ids || true)" >> "$GITHUB_OUTPUT"
       - uses: actions/setup-node@v4
-        if: steps.due.outputs.n != '0'
         with: {node-version: "22", cache: npm}
+      - name: node deps
+        run: npm ci --no-audit --no-fund
       - uses: actions/setup-python@v5
         if: steps.due.outputs.n != '0'
         with: {python-version: "3.11"}
       - name: setup
         if: steps.due.outputs.n != '0'
         run: |
-          npm ci --no-audit --no-fund
           pip install -q pillow
           git config user.name "ig-bot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
@@ -148,3 +160,16 @@ jobs:
             push
           fi
           exit $failed
+      - name: status (앱 자동 게시 현황, SPEC 5.8)
+        if: always()
+        env:
+          IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
+          IG_USER_ID: ${{ secrets.IG_USER_ID }}
+          BLOB_READ_WRITE_TOKEN: ${{ secrets.BLOB_READ_WRITE_TOKEN }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          CARTAVIVA_URL: ${{ vars.CARTAVIVA_URL }}
+          GITHUB_TOKEN: ${{ github.token }}
+          NODE_OPTIONS: --experimental-strip-types --no-warnings
+        run: |
+          git pull -q --rebase origin main 2>/dev/null || true
+          node scripts/ig/status.mjs || echo "상태 갱신 실패(게시와 무관)"

@@ -265,6 +265,21 @@ cartaviva/
   - 토큰에 `instagram_manage_insights` 권한 필요
 - **캡션 해시태그 수**: `buildCaption(p, { maxTags })` — ZIP은 10(기본), API 게시는 5
 
+### 5.8 앱에서 자동 게시 현황 보기 (2026-10-24)
+- 목적: 휴대폰 앱 안에서 설정 상태·대기열·게시 결과·Actions 실행·성과를 한 번에 본다(GitHub에 들어가지 않고)
+- **상태 파일**: GitHub Actions가 실행 끝에 `scripts/ig/status.mjs`로 `status.json`을 만들어 Vercel Blob에 덮어쓴다
+  - 경로 `status/state-{sha256(BLOB_READ_WRITE_TOKEN) 앞 16자}.json`(public, 덮어쓰기, 캐시 60초). 토큰을 아는 Actions·앱 서버만 경로를 계산할 수 있다(`src/lib/ig-status.ts`)
+  - 쓰는 곳: IG publish(매시 정각 실행·시험 실행 포함), IG metrics(매일), BG generate(실행 시). 비밀값은 넣지 않고 "등록됨/없음"만
+  - 내용: `updatedAt`, `source`(워크플로·실행 링크), `setup`(IG 토큰·Blob·Gemini·CARTAVIVA_URL 등록 여부), `account`(IG 사용자명·게시물 수·24시간 사용량, 토큰 있을 때만),
+    `queue`(대기열 id·post_after·오류 여부), `posts`(최근 10건 id·형식·상태·링크·게시 시각), `published24h`, `log`(`_log.md` 최근 10줄),
+    `runs`(최근 Actions 실행 12개: 이름·결과·시각·링크), `metrics`(이번 달 조회·보너스 기준·진행률·평균 저장률/공유율), `phrases`(전체·미사용 수), `backgrounds`(자동 칸 기록 수)
+- **앱 API** `GET /api/status`: Blob `head`로 상태 파일 URL을 찾아 읽어 그대로 돌려준다(서버 메모리 캐시 60초, 응답 no-store)
+  - `ADMIN_PASSWORD`가 설정돼 있으면 헤더 `x-admin-password`가 맞아야 한다(배경 관리와 같은 비밀번호·같은 localStorage 키)
+  - Blob 토큰이 없거나 상태 파일이 아직 없으면 `{ available: false, reason }`
+- **화면** "자동 게시 현황"(맨 위, 접힘): 펼치거나 새로고침·앱 복귀 때 다시 읽는다. 마지막 갱신 시각이 2시간 넘게 지나면 "예약 실행이 멈췄을 수 있음" 경고
+  - 설정 체크리스트 · 계정·24시간 게시 n/2 · 다음 게시 예정 · 최근 게시(인스타 링크) · 실패 표시 · 최근 Actions 실행(✓/✗, 링크) · 이번 달 성과 · GitHub Actions 바로가기
+  - 화면에서 워크플로를 실행하지는 않는다(GitHub 토큰을 앱에 두지 않음)
+
 ---
 
 ## 6. Claude Code 프롬프트 (순서대로 붙여넣기)
