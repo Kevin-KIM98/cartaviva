@@ -130,15 +130,31 @@ function hash(s: string): number {
   return h >>> 0;
 }
 
-/** 태그 그룹 → 없으면 전체 배경 → 없으면 null(그라데이션) */
+/**
+ * 태그 그룹 → 없으면 전체 배경 → 없으면 null(그라데이션).
+ * avoid = 피할 배경 id(직전 게시물과 겹치지 않게, AUTOMATION.md 작업 5). 다 피하면 남는 게 없을 때만 무시.
+ */
+export function pickBackgroundItem(
+  all: Background[],
+  tag: string | null | undefined,
+  key: string,
+  avoid: readonly string[] = [],
+): Background | null {
+  if (all.length === 0) return null;
+  const group = groupForTag(tag);
+  const fresh = all.filter((b) => !avoid.includes(b.id));
+  for (const list of [fresh, all]) {
+    const pool = list.filter((b) => b.group === group);
+    const from = pool.length ? pool : list;
+    if (from.length) return from[hash(key) % from.length];
+  }
+  return null;
+}
+
 export function pickBackground(
   all: Background[],
   tag: string | null | undefined,
   key: string,
 ): string | null {
-  if (all.length === 0) return null;
-  const group = groupForTag(tag);
-  const pool = all.filter((b) => b.group === group);
-  const from = pool.length ? pool : all;
-  return from[hash(key) % from.length].url;
+  return pickBackgroundItem(all, tag, key)?.url ?? null;
 }

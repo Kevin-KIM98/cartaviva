@@ -212,8 +212,16 @@ cartaviva/
   | `status` | `준비중` \| `발행완료` | 발행완료면 다시 게시하지 않음 |
   | `url` | 게시물 링크 | 게시 후 기록 |
   | `sponsored` | bool(선택) | true면 수익 집계 제외 |
+  | `bg_used` | 배경 id \| `gradient` | 렌더 결과. 다음 게시물이 피할 배경 |
   | `media_id`, `published_at`, `memo` | | 게시 스크립트가 기록 |
   - `collab` 필드는 두지 않는다(콜라보 게시 금지)
+- **서버 렌더** (AUTOMATION.md 작업 1): `scripts/ig/render.mjs <id>` → `${CARTAVIVA_URL}/api/card` → `out/<id>/NN.png` + `meta.json`,
+  `tools/to_jpeg.py` → 품질 92 JPEG, `scripts/ig/blob.mjs stage|unstage <id>` → Vercel Blob `ig/<id>/NN.jpg`(public, 덮어쓰기). 토큰 없으면 dry-run
+  - 쿼리 규칙은 `src/lib/card-query.ts` 하나(앱 배치와 공용)
+  - `/api/card` 추가 쿼리: `bg` = `auto`(기본) | `gradient` | 배경 id(없는 id면 auto), `bgKey` = 자동 선택 기준(기본 문구, 캐러셀은 게시물 id → 전 장 같은 배경),
+    `bgAvoid` = 피할 배경 id 쉼표 목록(직전 3개 게시물의 `bg_used`). 모두 피하면 남는 게 없을 때만 무시
+  - 응답 헤더 `x-cartaviva-bg` = 실제로 쓴 배경 id 또는 `gradient` → `meta.json`의 `ai_generated`(그라데이션만이면 false)
+  - 카드 1장 실패 시 1회 재시도, 그래도 실패하면 `tools/ig_queue/<id>.error.txt`에 사유 남기고 그 게시물 건너뜀
 - **캡션 해시태그 수**: `buildCaption(p, { maxTags })` — ZIP은 10(기본), API 게시는 5
 
 ---

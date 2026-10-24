@@ -90,3 +90,23 @@ export function setStyleParams(q: URLSearchParams, style: CardStyle) {
     if (style[key] !== DEFAULT_STYLE[key]) q.set(key, String(style[key]));
   }
 }
+
+/**
+ * 자동 게시용 이름 붙은 스타일 (AUTOMATION.md 작업 1·5). 발행 대장 style 칸 = 이 키.
+ * 화면의 프리셋(localStorage)과는 별개. 캐러셀은 전 장 같은 프리셋.
+ */
+export const STYLE_PRESETS = {
+  "preset-classic": {},
+  "preset-sunset": { font: "playfair", overlay: 40 },
+  "preset-bold": { font: "inter", overlay: 55, margin: 120 },
+  "preset-soft": { font: "noto", overlay: 35, margin: 128, logoOpacity: 35 },
+  "preset-night": { font: "playfair", overlay: 60, logo: "bl" },
+} as const satisfies Record<string, Partial<CardStyle>>;
+
+export type StylePresetKey = keyof typeof STYLE_PRESETS;
+
+/** 모르는 이름은 기본 스타일 */
+export function stylePreset(name: string | null | undefined): CardStyle {
+  const p = (STYLE_PRESETS as Record<string, Partial<CardStyle>>)[name ?? ""];
+  return normalizeStyle(p ?? {});
+}

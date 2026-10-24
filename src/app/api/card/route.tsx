@@ -10,9 +10,11 @@ export async function GET(req: Request) {
       author: searchParams.get("author") ?? "",
       lang: normalizeLang(searchParams.get("lang")),
       tag: searchParams.get("tag") ?? "",
-      bg: searchParams.get("bg") === "gradient" ? "gradient" : "auto",
+      bg: searchParams.get("bg") || "auto",
       style: styleFromParams(searchParams),
       bgVersion: searchParams.get("bgv"),
+      bgKey: searchParams.get("bgKey") ?? undefined,
+      bgAvoid: (searchParams.get("bgAvoid") ?? "").split(",").filter(Boolean).slice(0, 10),
     },
     { "Cache-Control": "public, max-age=86400, immutable" },
   );

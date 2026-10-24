@@ -4,27 +4,13 @@
 import { zipSync, strToU8, type Zippable } from "fflate";
 import { buildCaption, fileBase } from "@/lib/caption";
 import type { Phrase } from "@/lib/csv";
-import type { Lang } from "@/lib/i18n";
-import { DEFAULT_STYLE, setStyleParams, type CardStyle } from "@/lib/style";
+import { cardUrl } from "@/lib/card-query";
+import type { CardStyle } from "@/lib/style";
 
 const CONCURRENCY = 5;
 export const MAX_ROWS = 200;
 
-export type CardInput = { text: string; author?: string; lang: Lang; tag?: string };
-
-export function cardUrl(
-  { text, author, lang, tag }: CardInput,
-  style: CardStyle = DEFAULT_STYLE,
-  bgVersion = "",
-): string {
-  const q = new URLSearchParams({ text, lang });
-  if (author) q.set("author", author);
-  if (tag) q.set("tag", tag);
-  setStyleParams(q, style);
-  // 배경 목록이 바뀌면 다른 URL → CDN에 캐시된 이전 카드를 받지 않는다 (SPEC 5.4)
-  if (bgVersion) q.set("bgv", bgVersion);
-  return `/api/card?${q.toString()}`;
-}
+export { cardUrl, type CardInput } from "@/lib/card-query";
 
 export type BatchItem = { phrase: Phrase; name: string };
 
