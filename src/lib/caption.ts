@@ -2,10 +2,10 @@ import type { Phrase } from "./csv.ts";
 import type { Lang } from "./i18n.ts";
 
 const CTA: Record<Lang, string> = {
-  es: "Guárdala y compártela con quien la necesite hoy 💛 Síguenos en @cartaviva.es",
-  en: "Save it and share it with someone who needs it today 💛 Follow @cartaviva.es",
-  ja: "保存して、今日これが必要な人にシェアしてね 💛 フォローは @cartaviva.es",
-  ko: "저장하고 오늘 이 말이 필요한 사람에게 공유해 주세요 💛 팔로우 @cartaviva.es",
+  es: "Guárdala y compártela con quien la necesite hoy 💛 Síguenos en @cartaviva_frases",
+  en: "Save it and share it with someone who needs it today 💛 Follow @cartaviva_frases",
+  ja: "保存して、今日これが必要な人にシェアしてね 💛 フォローは @cartaviva_frases",
+  ko: "저장하고 오늘 이 말이 필요한 사람에게 공유해 주세요 💛 팔로우 @cartaviva_frases",
 };
 
 // SPEC 5.6 AI 라벨
