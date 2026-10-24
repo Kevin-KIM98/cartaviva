@@ -91,6 +91,40 @@ export default function Home() {
         // 추천을 못 받아도 직접 입력으로 동작
       });
   }, [applyPhrase]);
+  const [markNote, setMarkNote] = useState("");
+  // 앱에서 만든 카드를 직접 올렸으면 표시 → 자동 게시·추천에서 빠진다 (SPEC 5.19)
+  async function markManual() {
+    if (!pickedId) return;
+    let pw = "";
+    try {
+      pw = localStorage.getItem("cartaviva.adminPassword") ?? "";
+    } catch {
+      // 저장소가 막혀 있으면 매번 묻는다
+    }
+    if (!pw) pw = window.prompt("관리자 비밀번호") ?? "";
+    if (!pw) return;
+    try {
+      const res = await fetch("/api/suggestions", {
+        method: "POST",
+        headers: { "content-type": "application/json", "x-admin-password": pw },
+        body: JSON.stringify({ id: pickedId }),
+      });
+      const j = (await res.json()) as { error?: string };
+      if (!res.ok) throw new Error(j.error ?? `HTTP ${res.status}`);
+      try {
+        localStorage.setItem("cartaviva.adminPassword", pw);
+      } catch {
+        // 저장 못 해도 동작
+      }
+      const id = pickedId;
+      setBank((prev) => prev.map((b) => (b.id === id ? { ...b, status: "used", manual: true } : b)));
+      setMarkNote(`#${id} 직접 올림으로 표시했어요. 자동 게시·추천에서 빠져요.`);
+      nextPhrase();
+    } catch (err) {
+      setMarkNote(err instanceof Error ? err.message : String(err));
+    }
+  }
+
   function nextPhrase() {
     if (!fresh.length) return;
     const i = fresh.findIndex((b) => b.id === pickedId);
@@ -166,14 +200,26 @@ export default function Home() {
                   : "불러오는 중이거나 아직 없어요"}
             </span>
           </span>
-          <button
-            type="button"
-            onClick={nextPhrase}
-            disabled={!fresh.length}
-            className="h-9 rounded-full bg-foreground px-4 text-sm font-semibold text-background disabled:opacity-40"
-          >
-            🔀 다른 문구
-          </button>
+          <span className="flex gap-2">
+            <button
+              type="button"
+              onClick={markManual}
+              disabled={!pickedId}
+              title="이 카드를 인스타에 직접 올렸으면 눌러 주세요"
+              className="h-9 rounded-full border border-[var(--line)] px-3 text-sm disabled:opacity-40"
+            >
+              ✅ 직접 올림
+            </button>
+            <button
+              type="button"
+              onClick={nextPhrase}
+              disabled={!fresh.length}
+              className="h-9 rounded-full bg-foreground px-4 text-sm font-semibold text-background disabled:opacity-40"
+            >
+              🔀 다른 문구
+            </button>
+          </span>
+          {markNote ? <span className="w-full text-xs">{markNote}</span> : null}
         </div>
 
         <label className="flex flex-col gap-1 text-sm">

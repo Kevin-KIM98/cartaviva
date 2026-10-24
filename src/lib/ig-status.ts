@@ -17,6 +17,13 @@ export function benchPathname(blobToken: string, kind: "accounts" | "report"): s
   return `bench/${kind}-${tokenHash(blobToken)}.json`;
 }
 
+/** 앱에서 "직접 올림" 표시한 문구 id 목록 (SPEC 5.19) */
+export function manualUsedPathname(blobToken: string): string {
+  return `status/manual-used-${tokenHash(blobToken)}.json`;
+}
+
+export type ManualUsed = { items: { id: string; at: string }[] };
+
 export const BENCH_MAX_ACCOUNTS = 15;
 export const BENCH_USERNAME = /^[a-z0-9._]{1,30}$/;
 
@@ -76,6 +83,8 @@ export type PhraseBankItem = {
   status: string;
   /** 발행 대장(기획·게시)에 이미 들어간 문구 */
   inPost: boolean;
+  /** 앱에서 "직접 올림" 표시함 (SPEC 5.19) */
+  manual?: boolean;
 };
 
 export type IgStatus = {
