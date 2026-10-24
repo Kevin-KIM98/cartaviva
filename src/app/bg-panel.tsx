@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { BG_GROUPS, MANUAL_SLOTS, MAX_SLOT, autoPromptFor } from "@/lib/bg-prompts";
 import { toCardJpeg } from "@/lib/image-prep";
 
 export type BgItem = {
@@ -52,12 +53,25 @@ function writePw(pw: string) {
   }
 }
 
-type Slot = { id: string; group: string; item?: BgItem; prompt?: string };
+type Slot = { id: string; group: string; item?: BgItem; prompt?: string; extra?: boolean };
+
+/** 그룹마다 비어 있는 첫 자동 칸(6번~). Flow 등에서 직접 만든 이미지를 올리는 자리 (SPEC 5.4.1) */
+function nextExtraSlots(info: BgInfo): Slot[] {
+  const used = new Set(info.cached.map((b) => b.id));
+  return BG_GROUPS.flatMap((group) => {
+    for (let n = MANUAL_SLOTS + 1; n <= MAX_SLOT; n++) {
+      const id = `${group}-${n}`;
+      if (!used.has(id)) return [{ id, group, prompt: autoPromptFor(group, n), extra: true }];
+    }
+    return [];
+  });
+}
 
 function slotsOf(info: BgInfo): Slot[] {
   const slots: Slot[] = [
     ...info.cached.map((item) => ({ id: item.id, group: item.group, item })),
     ...info.missing.map((m) => ({ id: m.id, group: m.group, prompt: m.prompt })),
+    ...nextExtraSlots(info),
   ];
   return slots.sort((a, b) => a.id.localeCompare(b.id, "en", { numeric: true }));
 }
@@ -138,7 +152,7 @@ export function BgPanel({
   return (
     <details className="rounded-xl border border-black/10 p-3 dark:border-white/15">
       <summary className="cursor-pointer font-semibold">
-        배경 관리 ({info.cached.length}/{slots.length})
+        배경 관리 ({info.cached.length}/{slots.filter((s) => !s.extra).length})
       </summary>
 
       <div className="mt-3 flex flex-col gap-4">
@@ -154,6 +168,7 @@ export function BgPanel({
             />
             <span className="text-xs opacity-60">
               올리면 4:5로 잘라 1080×1350 JPEG로 줄여서 저장해요. 같은 칸에 다시 올리면 바뀌어요.
+              그룹마다 마지막 &quot;새 칸&quot;에 올리면 배경이 한 장 늘어나요(Flow 등에서 직접 만든 이미지).
             </span>
           </label>
         ) : (
@@ -186,7 +201,7 @@ export function BgPanel({
                           onClick={() => s.prompt && copy(s.prompt)}
                           className="flex h-full w-full items-center justify-center p-1 text-center text-[10px] leading-tight opacity-60"
                         >
-                          비어 있음
+                          {s.extra ? "새 칸" : "비어 있음"}
                           <br />
                           (눌러서 프롬프트 복사)
                         </button>

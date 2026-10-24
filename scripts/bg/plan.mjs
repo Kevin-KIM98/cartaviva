@@ -11,6 +11,8 @@ import { BG_GROUPS, MANUAL_SLOTS, MAX_SLOT, autoPromptFor } from "../../src/lib/
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../..");
 const cfg = JSON.parse(readFileSync(path.join(ROOT, "tools/bg_config.json"), "utf8"));
 const log = JSON.parse(readFileSync(path.join(ROOT, "data/bg-auto.json"), "utf8"));
+// 수동 실행에서 장수 줄이기(시험 1장 등). 설정값보다 늘릴 수는 없다
+const limit = Math.min(cfg.per_run_max, Number(process.env.PLAN_LIMIT) || cfg.per_run_max);
 const base = (process.env.CARTAVIVA_URL || "").replace(/\/$/, "");
 if (!/^https?:\/\//.test(base)) {
   console.error("CARTAVIVA_URL(배포된 앱 주소)이 없습니다");
@@ -32,7 +34,7 @@ const deficits = BG_GROUPS.map((group) => {
 
 // 부족한 그룹부터 한 장씩 돌아가며
 const plan = [];
-while (plan.length < cfg.per_run_max) {
+while (plan.length < limit) {
   const d = deficits.filter((x) => x.need > 0 && x.free.length).sort((a, b) => b.need - a.need)[0];
   if (!d) break;
   const id = d.free.shift();
