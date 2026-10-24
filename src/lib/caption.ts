@@ -64,12 +64,13 @@ export function hashtags(
 
 /**
  * 해시태그를 뺀 본문. 발행 대장의 caption 칸.
- * 문구(+보조 문구, 작가) / CTA(+보조 언어 CTA) / AI 라벨 — 묶음 사이에 빈 줄 (SPEC 5.9)
+ * 문구(+영어·한국어 보조, 작가) / CTA(+영어 CTA) / AI 라벨 — 묶음 사이에 빈 줄 (SPEC 5.9)
  */
 export function captionBody(p: Phrase, { ai = true }: CaptionOptions = {}): string {
   const sub = p.sub && p.subLang && p.subLang !== p.lang ? p.subLang : null;
   const blocks = [
-    [p.text, sub ? p.sub : "", p.author ? `— ${p.author}` : ""],
+    // 한국어(보조 2)는 문구만 싣고 CTA·AI 라벨은 ES·EN만
+    [p.text, sub ? p.sub : "", p.sub2 ?? "", p.author ? `— ${p.author}` : ""],
     [CTA[p.lang], sub ? CTA[sub] : ""],
     [ai ? [AI_LABEL[p.lang], ...(sub ? [AI_LABEL[sub]] : [])].join(" · ") : ""],
   ];

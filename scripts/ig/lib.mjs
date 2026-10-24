@@ -38,14 +38,31 @@ export function phraseRow(rows, id, lang) {
   return rows.find((r) => r.id === id && r.lang === lang) ?? (lang ? undefined : rows.find((r) => r.id === id));
 }
 
-/** 게시물의 카드 한 장 문구: 본문(post.lang) + 보조(post.sub_lang, 기본 en) */
+/**
+ * 게시물의 카드 한 장 문구: 본문(post.lang) + 보조 최대 2개(post.sub_langs, 기본 ["en", "ko"], SPEC 5.9).
+ * 예전 항목의 sub_lang("en" 또는 "")도 읽는다.
+ */
 export function cardPhrase(rows, post, id) {
   const lang = post.lang || "es";
   const main = phraseRow(rows, id, lang) ?? phraseRow(rows, id);
   if (!main) return null;
-  const subLang = post.sub_lang ?? "en";
-  const sub = subLang && subLang !== main.lang ? phraseRow(rows, id, subLang) : undefined;
-  return { ...main, sub: sub?.text, subLang: sub ? subLang : undefined };
+  const langs = Array.isArray(post.sub_langs)
+    ? post.sub_langs
+    : post.sub_lang !== undefined
+      ? [post.sub_lang].filter(Boolean)
+      : ["en", "ko"];
+  const subs = langs
+    .filter((l) => l && l !== main.lang)
+    .map((l) => [l, phraseRow(rows, id, l)])
+    .filter(([, r]) => r)
+    .slice(0, 2);
+  return {
+    ...main,
+    sub: subs[0]?.[1].text,
+    subLang: subs[0]?.[0],
+    sub2: subs[1]?.[1].text,
+    sub2Lang: subs[1]?.[0],
+  };
 }
 
 export function readPosts(file = POSTS_JSON) {

@@ -16,8 +16,8 @@ function weightedLength(text: string): number {
  * 글자 수 기준 48~96px. CJK 글자는 폭이 넓어 2자로 센다.
  * 보조 문구(SPEC 5.9)가 있으면 그 절반 길이를 더해 본문을 줄인다.
  */
-export function quoteFontSize(text: string, sub = ""): number {
-  const len = weightedLength(text) + weightedLength(sub) / 2;
+export function quoteFontSize(text: string, ...subs: string[]): number {
+  const len = weightedLength(text) + subs.reduce((n, s) => n + weightedLength(s ?? ""), 0) / 2;
   const min = 48, max = 96, short = 24, long = 220;
   if (len <= short) return max;
   if (len >= long) return min;
@@ -33,6 +33,8 @@ export type QuoteProps = {
   text: string;
   /** 보조 문구(영어 등, SPEC 5.9) */
   sub?: string;
+  /** 보조 문구 2(한국어 등, SPEC 5.9) */
+  sub2?: string;
   author?: string;
   lang: Lang;
   fontFamily: string;
@@ -44,13 +46,15 @@ export type QuoteProps = {
 export function QuoteCard({
   text,
   sub,
+  sub2,
   author,
   lang,
   fontFamily,
   background,
   style = DEFAULT_STYLE,
 }: QuoteProps) {
-  const size = style.size || quoteFontSize(text, sub);
+  const size = style.size || quoteFontSize(text, sub ?? "", sub2 ?? "");
+  const subs = [sub, sub2].filter((x): x is string => Boolean(x));
   const m = style.margin;
   const layer = {
     position: "absolute",
@@ -143,7 +147,7 @@ export function QuoteCard({
           >
             {text}
           </div>
-          {sub ? (
+          {subs.length ? (
             // satori는 Fragment 자식을 가로로 놓으므로 세로 상자로 감싼다
             <div style={{ display: "flex", flexDirection: "column", alignItems: "center" }}>
               <div
@@ -155,19 +159,25 @@ export function QuoteCard({
                   backgroundColor: "rgba(245,241,234,0.45)",
                 }}
               />
-              <div
-                style={{
-                  display: "flex",
-                  textAlign: "center",
-                  justifyContent: "center",
-                  fontSize: subFontSize(size),
-                  fontWeight: 400,
-                  lineHeight: 1.35,
-                  color: "rgba(245,241,234,0.85)",
-                }}
-              >
-                {sub}
-              </div>
+              {subs.map((line, i) => (
+                <div
+                  key={i}
+                  style={{
+                    display: "flex",
+                    textAlign: "center",
+                    justifyContent: "center",
+                    marginTop: i ? Math.round(subFontSize(size) * 0.5) : 0,
+                    fontSize: subFontSize(size),
+                    fontWeight: 400,
+                    lineHeight: 1.35,
+                    color: `rgba(245,241,234,${i ? 0.75 : 0.85})`,
+                    // 한글은 단어 중간에서 끊지 않는다
+                    wordBreak: /[\uac00-\ud7af]/.test(line) ? "keep-all" : "normal",
+                  }}
+                >
+                  {line}
+                </div>
+              ))}
             </div>
           ) : null}
         </div>

@@ -16,6 +16,7 @@ export default function Home() {
   const [text, setText] = useState("La música dice lo que el corazón calla.");
   // 보조 문구(영어, SPEC 5.9). 비우면 한 언어만
   const [sub, setSub] = useState("Music says what the heart keeps quiet.");
+  const [sub2, setSub2] = useState("음악은 마음이 삼킨 말을 대신 들려줘요.");
   const [author, setAuthor] = useState("CARTAVIVA");
   const [lang, setLang] = useState<Lang>("es");
   const [previewUrl, setPreviewUrl] = useState("");
@@ -29,8 +30,9 @@ export default function Home() {
   const bgVersion = bgInfo?.version ?? "";
 
   const url = useMemo(
-    () => cardUrl({ text: text.trim(), sub: sub.trim(), author: author.trim(), lang }, style, bgVersion),
-    [text, sub, author, lang, style, bgVersion],
+    () =>
+      cardUrl({ text: text.trim(), sub: sub.trim(), sub2: sub2.trim(), author: author.trim(), lang }, style, bgVersion),
+    [text, sub, sub2, author, lang, style, bgVersion],
   );
 
   // 배경 목록(버전) — 카드 URL에 붙여 배경이 바뀌면 새 카드를 받는다
@@ -126,6 +128,18 @@ export default function Home() {
             placeholder="English line (optional)"
           />
         </label>
+
+          <label className="flex flex-col gap-1 text-sm">
+            한국어 문구(보조 2) <span className="muted text-xs">영어 아래 작게 들어가요. 비우면 빠져요</span>
+            <textarea
+              value={sub2}
+              onChange={(e) => setSub2(e.target.value)}
+              rows={2}
+              maxLength={200}
+              className="rounded-lg border border-black/15 bg-transparent p-3 text-base dark:border-white/20"
+              placeholder="한국어 문구 (선택)"
+            />
+          </label>
 
         <div className="flex gap-2">
           <label className="flex flex-1 flex-col gap-1 text-sm">

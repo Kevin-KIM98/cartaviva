@@ -11,7 +11,7 @@ export function BatchPanel({ style, bgVersion }: { style: CardStyle; bgVersion: 
   const [csv, setCsv] = useState("");
   // 꺼 둔 언어만 기억 → CSV를 바꿔도 새로 생긴 언어는 기본 포함
   const [off, setOff] = useState<Set<Lang>>(new Set());
-  // SPEC 5.9: 같은 id의 ES·EN 행을 한 장으로(기본 켬)
+  // SPEC 5.9: 같은 id의 ES·EN·KO 행을 한 장으로(기본 켬)
   const [pair, setPair] = useState(true);
   const [progress, setProgress] = useState<{ done: number; total: number } | null>(null);
   const [failed, setFailed] = useState<BatchItem[]>([]);
@@ -162,8 +162,8 @@ export function BatchPanel({ style, bgVersion }: { style: CardStyle; bgVersion: 
           className="mt-1"
         />
         <span>
-          ES+EN 한 장으로 합치기
-          <span className="muted block text-xs">같은 id의 스페인어·영어 행을 한 카드에 (합친 카드 {paired}장)</span>
+          ES+EN+KO 한 장으로 합치기
+          <span className="muted block text-xs">같은 id의 스페인어·영어·한국어 행을 한 카드에 (합친 카드 {paired}장)</span>
         </span>
       </label>
 
