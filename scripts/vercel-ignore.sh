@@ -3,7 +3,7 @@
 # 앱에 영향 있는 파일이 바뀐 커밋만 배포한다. 비교할 이전 커밋이 없으면 안전하게 배포.
 
 case "$VERCEL_GIT_COMMIT_REF" in
-  plan/*|report/*) echo "기획·리포트 브랜치 — 미리보기 배포 건너뜀"; exit 0 ;;
+  plan/*|report/*|bank/*) echo "기획·리포트·문구 보충 브랜치 — 미리보기 배포 건너뜀"; exit 0 ;;
 esac
 
 PREV="${VERCEL_GIT_PREVIOUS_SHA:-HEAD^}"
