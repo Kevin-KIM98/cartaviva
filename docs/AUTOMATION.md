@@ -129,6 +129,8 @@ GitHub 설정: Secrets IG_ACCESS_TOKEN · IG_USER_ID · BLOB_READ_WRITE_TOKEN, V
 
 배경 풀은 태그별 10장 이상으로 늘리는 것이 좋습니다. 새 배경은 지금처럼 영주가 요청할 때 Higgsfield 무료 생성(항목당 1장)으로만 만들고, 예약 작업은 배경을 생성하지 않습니다.
 
+> 2026-10-24 변경(영주 결정): 배경은 GitHub Actions `bg-generate.yml`이 Gemini API로 주 1회 자동 생성해 그룹당 12장까지 채운다(SPEC 5.4.1). Claude 예약 작업은 여전히 배경을 만들지 않는다. Google Flow는 공식 API가 없어 쓰지 않는다.
+
 **Vercel 요금제 확인 필요**: Vercel Hobby는 비상업 개인 용도로 제한되고, 관련된 누군가의 금전적 이익을 위한 배포는 상업적 사용으로 정의됩니다. 수익화 계정의 카드를 이 앱으로 만들면 Pro 플랜이 필요할 수 있으니, 보너스 수익이 생기기 전에 Pro 전환이나 Vercel 지원팀 문의로 정리해 둡니다.
 
 ## Claude Code에 붙여넣을 지시문
