@@ -89,4 +89,9 @@ export type IgStatus = {
   } | null;
   phrases: { total: number; unused: number };
   backgrounds: { autoSlots: number; uploaded: number };
+  /** 무료 사용량 (SPEC 5.16). 예전 상태 파일엔 없음 */
+  usage?: {
+    actions: { month: string; minutes: number; runs: number; limit: number } | null;
+    instagramQuota: number | null;
+  };
 };

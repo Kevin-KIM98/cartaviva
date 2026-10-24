@@ -1,6 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useState } from "react";
+import { ACTIONS_FREE_MINUTES, FREE_SERVICES } from "@/lib/free-plan";
 import type { IgStatus } from "@/lib/ig-status";
 
 // 배경 관리와 같은 관리자 비밀번호 저장 키 (SPEC 5.8)
@@ -75,6 +76,56 @@ function Section({ title, children, aside }: { title: string; children: React.Re
       </div>
       {children}
     </section>
+  );
+}
+
+/** SPEC 5.16 서비스별 무료 사용량: 측정 가능한 값은 상태 파일, 나머지는 운영 규칙 */
+function UsageSection({ s }: { s: IgStatus }) {
+  const actions = s.usage?.actions ?? null;
+  const ratio = actions ? actions.minutes / (actions.limit || ACTIONS_FREE_MINUTES) : null;
+  const live: Record<string, { value: string; tone: "ok" | "bad" | "wait" | "off" }> = {
+    instagram: s.setup.igToken
+      ? { value: `24시간 ${s.published24h}/${s.dailyLimit}건`, tone: s.published24h >= s.dailyLimit ? "wait" : "ok" }
+      : { value: "토큰 등록 전", tone: "off" },
+    actions: actions
+      ? { value: `${actions.minutes}/${actions.limit}분`, tone: ratio! >= 0.8 ? "bad" : ratio! >= 0.5 ? "wait" : "ok" }
+      : { value: "다음 실행 후 표시", tone: "off" },
+    vercel: { value: "무료", tone: "ok" },
+    blob: { value: s.setup.blob ? "무료 한도 안" : "토큰 없음", tone: s.setup.blob ? "ok" : "off" },
+    gemini: { value: s.setup.gemini ? "키 있음 · 생성 꺼짐" : "키 없음", tone: "off" },
+    higgsfield: { value: "사용 안 함", tone: "off" },
+    claude: { value: "매일·매주 1번", tone: "ok" },
+  };
+  return (
+    <Section title="무료 사용량" aside={<Badge tone="ok">추가 비용 0원</Badge>}>
+      {actions ? (
+        <div className="flex flex-col gap-1">
+          <span className="text-sm">
+            GitHub Actions {actions.month} 사용 <b>{actions.minutes}분</b>(추정) / 무료 {actions.limit.toLocaleString("ko-KR")}분 · 실행 {actions.runs}번
+          </span>
+          <div className="h-2 overflow-hidden rounded-full bg-black/10 dark:bg-white/15">
+            <div
+              className={`h-full ${ratio! >= 0.8 ? "bg-red-500" : ratio! >= 0.5 ? "bg-amber-500" : "bg-green-600"}`}
+              style={{ width: `${Math.min(100, ratio! * 100)}%` }}
+            />
+          </div>
+        </div>
+      ) : null}
+      <ul className="flex flex-col divide-y divide-[var(--line)]">
+        {FREE_SERVICES.map((svc) => (
+          <li key={svc.key} className="flex items-start justify-between gap-3 py-1.5">
+            <span className="min-w-0">
+              <span className="font-medium">{svc.name}</span> <span className="muted text-xs">{svc.plan}</span>
+              <span className="muted block text-xs">{svc.note}</span>
+            </span>
+            <Badge tone={live[svc.key].tone}>{live[svc.key].value}</Badge>
+          </li>
+        ))}
+      </ul>
+      <p className="muted text-xs">
+        Vercel·Blob·Claude는 사용량을 앱에서 직접 잴 수 없어 운영 규칙(SPEC 5.15) 기준으로 표시해요. 실제 사용량은 각 서비스 화면에서 확인할 수 있어요.
+      </p>
+    </Section>
   );
 }
 
@@ -236,6 +287,8 @@ export function StatusPanel({ openOnDesktop = false }: { openOnDesktop?: boolean
                   문구 {s.phrases.total}행(미사용 {s.phrases.unused}) · 자동 배경 기록 {s.backgrounds.autoSlots}칸
                 </p>
               </Section>
+
+              <UsageSection s={s} />
 
               <Section title={`대기열 (${s.queue.length})`}>
                 {s.queue.length ? (
