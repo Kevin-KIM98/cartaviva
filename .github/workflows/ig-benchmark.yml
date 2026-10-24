@@ -1,0 +1,34 @@
+name: IG benchmark
+# SPEC 5.12. 매주 월요일 06:47 KST(= 일 21:47 UTC) 인기 계정 패턴 수집 → data/benchmark + 앱 표시(Blob)
+# 주간 분석 예약 작업(월 07:13)이 data/benchmark/latest.json 을 읽는다. 문구·이미지는 저장하지 않는다.
+on:
+  schedule:
+    - cron: "47 21 * * 0"
+  workflow_dispatch:
+concurrency: {group: ig-benchmark, cancel-in-progress: false}
+permissions: {contents: write, actions: read}
+jobs:
+  collect:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
+      IG_USER_ID: ${{ secrets.IG_USER_ID }}
+      BLOB_READ_WRITE_TOKEN: ${{ secrets.BLOB_READ_WRITE_TOKEN }}
+      NODE_OPTIONS: --experimental-strip-types --no-warnings
+      TZ: Asia/Seoul
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: {node-version: "22", cache: npm}
+      - name: collect
+        run: |
+          npm ci --no-audit --no-fund
+          node scripts/ig/benchmark.mjs
+      - name: commit
+        run: |
+          git config user.name "ig-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/benchmark
+          git commit -q -m "chore: 인기 계정 벤치마크 수집 $(date '+%m/%d')" || exit 0
+          for i in 1 2 3; do git pull -q --rebase origin main && git push -q origin HEAD:main && exit 0; sleep 5; done; exit 1
