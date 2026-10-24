@@ -166,7 +166,11 @@ cartaviva/
 - 업로드 `scripts/bg/upload.mjs`: 5.4 앱 업로드와 같은 규칙(Blob `bg/{id}-{랜덤}.jpg`, id당 1개). 앱은 목록 캐시(10분) 뒤 자동 반영
 - 기록 `data/bg-auto.json`: `{slots: {id: {attempts, last, model, prompt, status: ok|uploaded|rejected|error, reason?, url?}}}`. 워크플로가 main에 커밋
 - 비용: 주 최대 8장(+ 검사 8회). 단가는 Google 가격표 기준(구현 시점 비공식 집계로 Imagen 4 Fast 약 $0.02/장) — 키를 만든 뒤 AI Studio에서 확인
-- 비밀: `GEMINI_API_KEY`(GitHub Secrets). 쓸 수 있는 모델 확인 `python3 tools/bg_generate.py models`
+- 비밀: `GEMINI_API_KEY`(GitHub Secrets). **결제 수단을 연결하지 않은 키**를 쓴다 → 무료 사용량을 넘으면 요금 대신 오류로 멈춤(비용 0 보장).
+  무료 사용량에 이미지 모델이 없으면 생성만 실패하고, 배경은 앱 업로드(아래)로 채운다
+- 수동 실행 입력: `mode` = `run`(생성) | `models`(키로 쓸 수 있는 모델 목록만, 생성 없음), `limit` = 이번 장수(시험 1), `dry_run`. 기록 커밋은 main 실행에서만
+- 쓸 수 있는 모델 확인 `python3 tools/bg_generate.py models`
+- **앱 업로드 "새 칸"**: 배경 관리에서 그룹마다 비어 있는 첫 자동 칸(6번~)을 "새 칸"으로 보여 준다. Google Flow 등에서 영주가 직접 만든 이미지를 올리면 배경이 한 장 늘어난다(Flow 자동 조작은 하지 않음). 자동 생성은 채워진 칸을 건너뛴다
 - AI 레이블: 자동 배경도 AI 이미지 → 게시 시 `is_ai_generated=true`(5.7)
 
 ### 5.5 배치·출력

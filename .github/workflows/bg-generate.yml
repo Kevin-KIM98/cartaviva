@@ -6,6 +6,12 @@ on:
     - cron: "23 18 * * 6"
   workflow_dispatch:
     inputs:
+      mode:
+        description: "run = 생성 / models = API 키로 쓸 수 있는 모델 확인(생성 안 함)"
+        type: choice
+        options: [run, models]
+        default: run
+      limit: {description: "이번 실행 최대 장수(비우면 설정값, 시험은 1)", required: false}
       dry_run: {description: "생성하지 않고 계획만 확인", type: boolean, default: false}
 concurrency: {group: bg-generate, cancel-in-progress: false}
 permissions: {contents: write}
@@ -17,7 +23,9 @@ jobs:
       GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
       BLOB_READ_WRITE_TOKEN: ${{ secrets.BLOB_READ_WRITE_TOKEN }}
       CARTAVIVA_URL: ${{ vars.CARTAVIVA_URL }}
-      DRY: ${{ github.event.inputs.dry_run == 'true' && '--dry-run' || '' }}
+      DRY: ${{ (github.event.inputs.dry_run == 'true' || github.event.inputs.mode == 'models') && '--dry-run' || '' }}
+      MODE: ${{ github.event.inputs.mode || 'run' }}
+      PLAN_LIMIT: ${{ github.event.inputs.limit }}
       NODE_OPTIONS: --experimental-strip-types --no-warnings
       TZ: Asia/Seoul
     steps:
@@ -26,22 +34,31 @@ jobs:
         with: {node-version: "22", cache: npm}
       - uses: actions/setup-python@v5
         with: {python-version: "3.11"}
+      - name: models
+        if: env.MODE == 'models'
+        run: |
+          if [ -z "$GEMINI_API_KEY" ]; then echo "GEMINI_API_KEY 없음(Secrets 확인)"; exit 1; fi
+          python3 tools/bg_generate.py models
       - name: setup
+        if: env.MODE == 'run'
         run: |
           npm ci --no-audit --no-fund
           pip install -q pillow
       - name: plan
+        if: env.MODE == 'run'
         run: node scripts/bg/plan.mjs > /tmp/plan.json && cat /tmp/plan.json
       - name: generate
+        if: env.MODE == 'run'
         run: |
           if [ -z "$DRY" ] && [ -z "$GEMINI_API_KEY" ]; then echo "GEMINI_API_KEY 없음"; exit 1; fi
           python3 tools/bg_generate.py run /tmp/plan.json $DRY
       - name: upload
+        if: env.MODE == 'run'
         run: |
           if [ -z "$DRY" ] && [ -z "$BLOB_READ_WRITE_TOKEN" ]; then echo "BLOB_READ_WRITE_TOKEN 없음"; exit 1; fi
           node scripts/bg/upload.mjs $DRY
       - name: commit
-        if: always() && env.DRY == ''
+        if: always() && env.DRY == '' && github.ref == 'refs/heads/main'
         run: |
           git config user.name "bg-bot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
