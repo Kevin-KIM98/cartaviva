@@ -246,7 +246,7 @@ cartaviva/
     `bgAvoid` = 피할 배경 id 쉼표 목록(직전 3개 게시물의 `bg_used`). 모두 피하면 남는 게 없을 때만 무시
   - 응답 헤더 `x-cartaviva-bg` = 실제로 쓴 배경 id 또는 `gradient` → `meta.json`의 `ai_generated`(그라데이션만이면 false)
   - 카드 1장 실패 시 1회 재시도, 그래도 실패하면 `tools/ig_queue/<id>.error.txt`에 사유 남기고 그 게시물 건너뜀
-- **게시** (AUTOMATION.md 작업 3): `.github/workflows/ig-post.yml` 매시 정각 + 대기열 푸시 + 수동 실행(dry_run 선택)
+- **게시** (AUTOMATION.md 작업 3): `.github/workflows/ig-post.yml` 하루 5번(KST 10·12·15·18·21시, 5.15) + 대기열 푸시 + 수동 실행(dry_run 선택)
   - 대기열 `tools/ig_queue/<id>.json`(내용 `{}` 또는 승인 메모) + 대장 `post_after` 지남 + `<id>.error.txt` 없음 → 게시 대상(`ig_publish.py due`)
   - 순서: `caption.mjs`(빈 칸만 채움) → `render.mjs` → `to_jpeg.py` → `blob.mjs stage` → `ig_publish.py post --yes` → `blob.mjs unstage`(실패해도 실행)
   - `is_ai_generated` = `meta.json`의 `ai_generated`. 캐러셀은 부모 컨테이너에만. API가 필드를 거절하면 빼고 다시 만들고 대장 memo에 "AI 레이블 수동 필요"
@@ -269,14 +269,14 @@ cartaviva/
 - 목적: 휴대폰 앱 안에서 설정 상태·대기열·게시 결과·Actions 실행·성과를 한 번에 본다(GitHub에 들어가지 않고)
 - **상태 파일**: GitHub Actions가 실행 끝에 `scripts/ig/status.mjs`로 `status.json`을 만들어 Vercel Blob에 덮어쓴다
   - 경로 `status/state-{sha256(BLOB_READ_WRITE_TOKEN) 앞 16자}.json`(public, 덮어쓰기, 캐시 60초). 토큰을 아는 Actions·앱 서버만 경로를 계산할 수 있다(`src/lib/ig-status.ts`)
-  - 쓰는 곳: IG publish(매시 정각 실행·시험 실행 포함), IG metrics(매일), BG generate(실행 시). 비밀값은 넣지 않고 "등록됨/없음"만
+  - 쓰는 곳: IG publish(예약 실행·시험 실행 포함), IG metrics(매일), BG generate(실행 시). 비밀값은 넣지 않고 "등록됨/없음"만
   - 내용: `updatedAt`, `source`(워크플로·실행 링크), `setup`(IG 토큰·Blob·Gemini·CARTAVIVA_URL 등록 여부), `account`(IG 사용자명·게시물 수·24시간 사용량, 토큰 있을 때만),
     `queue`(대기열 id·post_after·오류 여부), `posts`(최근 10건 id·형식·상태·링크·게시 시각), `published24h`, `log`(`_log.md` 최근 10줄),
     `runs`(최근 Actions 실행 12개: 이름·결과·시각·링크), `metrics`(이번 달 조회·보너스 기준·진행률·평균 저장률/공유율), `phrases`(전체·미사용 수), `backgrounds`(자동 칸 기록 수)
 - **앱 API** `GET /api/status`: Blob `head`로 상태 파일 URL을 찾아 읽어 그대로 돌려준다(서버 메모리 캐시 60초, 응답 no-store)
   - `ADMIN_PASSWORD`가 설정돼 있으면 헤더 `x-admin-password`가 맞아야 한다(배경 관리와 같은 비밀번호·같은 localStorage 키)
   - Blob 토큰이 없거나 상태 파일이 아직 없으면 `{ available: false, reason }`
-- **화면** "자동 게시 현황"(맨 위, 접힘): 펼치거나 새로고침·앱 복귀 때 다시 읽는다. 마지막 갱신 시각이 2시간 넘게 지나면 "예약 실행이 멈췄을 수 있음" 경고
+- **화면** "자동 게시 현황"(맨 위, 접힘): 펼치거나 새로고침·앱 복귀 때 다시 읽는다. 마지막 갱신 시각이 14시간 넘게 지나면 "예약 실행이 멈췄을 수 있음" 경고(밤사이 13시간 간격이 정상)
   - 실패 경고는 main 실행·24시간 안·그 뒤 같은 워크플로 성공이 없는 것만(브랜치 시험 실행·해결된 실패 제외). `runs[].branch`
   - 설정 체크리스트 · 계정·24시간 게시 n/2 · 다음 게시 예정 · 최근 게시(인스타 링크) · 실패 표시 · 최근 Actions 실행(✓/✗, 링크) · 이번 달 성과 · GitHub Actions 바로가기
   - 화면에서 워크플로를 실행하지는 않는다(GitHub 토큰을 앱에 두지 않음)
@@ -325,6 +325,20 @@ cartaviva/
   - 캐러셀 CTA: "Desliza, guarda la que más te llegue…" / "Swipe, save your favorite…"
 - **API 해시태그 5개**(스페인어 본문): 주제 태그 + #frases + #reflexiones + (#quotes 또는 #frasesbonitas) + #frasesquesuenan. 초대형 태그만 몰리지 않게 중간 크기·시리즈 태그를 섞는다(ZIP 10개 규칙은 그대로)
 - 점검했지만 바꾸지 않은 것: 게시 시각(멕시코시티 전날 18:30 = 저녁 반응 시간대, 벤치마크 결과로 조정), 하루 1건·24시간 2건 한도, 릴스(음악을 API로 붙일 수 없어 사진·캐러셀 유지)
+
+### 5.15 무료 범위 운영 (2026-10-25, 영주 결정)
+- 원칙: 유료 결제가 필요한 설정을 켜지 않는다. 한도에 닿으면 기능을 줄이고, 요금제를 올리지 않는다(올리는 건 영주 결정)
+- **GitHub Actions**(비공개 저장소 무료 월 2,000분): 실행 1번 = 최소 1분 과금 기준으로 월 약 200분 목표
+  - IG publish 예약 하루 5번(KST 10·12·15·18·21시) ≈ 150분 + 대기열 푸시·수동 실행. 기획 PR 머지(대기열 푸시) 때는 바로 실행되므로 게시가 늦어지지 않는다
+  - IG metrics 매일 ≈ 30분, IG benchmark 매주 ≈ 4분, BG generate 예약 꺼짐(5.4.1)
+- **Vercel Hobby**: 앱에 영향 없는 커밋은 배포하지 않는다(`vercel.json` `ignoreCommand` → `scripts/vercel-ignore.sh`)
+  - 배포하는 변경: `src/`·`public/`·`package*.json`·`next.config.ts`·`tsconfig.json`·`postcss.config.mjs`·`vercel.json`·`data/bg-cache.json`·`data/benchmark/accounts.json`
+  - 배포하지 않는 변경: 게시 대장·지표·벤치마크 결과·문구 CSV·문서·워크플로·스크립트(봇 커밋 대부분), `plan/*`·`report/*` 브랜치 미리보기
+  - 이전 커밋을 비교할 수 없으면(얕은 복제 등) 안전하게 배포한다
+  - Blob: 카드 CDN 캐시(1일)·배경 목록 캐시(10분)·상태 파일 덮어쓰기로 무료 한도 안
+  - Hobby는 비상업 용도 — 수익이 생기기 전에 Pro 전환 또는 문의(§10). 코드로 해결되지 않는 항목
+- **Gemini**: 결제 없는 키만(초과 시 오류, 요금 없음). **Higgsfield**: 무료 생성만. **Meta Graph API**: 무료
+- **Claude 예약 작업**: 매일 1번·매주 1번만. 요금제 사용량 안에서 돈다(추가 결제 없음)
 
 ---
 

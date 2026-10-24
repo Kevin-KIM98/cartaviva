@@ -5,7 +5,8 @@ import type { IgStatus } from "@/lib/ig-status";
 
 // 배경 관리와 같은 관리자 비밀번호 저장 키 (SPEC 5.8)
 const PW_KEY = "cartaviva.adminPassword";
-const STALE_MS = 2 * 3600_000;
+// 예약 게시 확인은 KST 10·12·15·18·21시(SPEC 5.15) → 밤사이 13시간 간격이 정상. 14시간 넘으면 경고
+const STALE_MS = 14 * 3600_000;
 const ACTIONS_URL = "https://github.com/Kevin-KIM98/cartaviva/actions";
 
 type Resp = { available: true; status: IgStatus } | { available: false; reason: string; needPassword?: boolean };
@@ -199,7 +200,7 @@ export function StatusPanel({ openOnDesktop = false }: { openOnDesktop?: boolean
           <>
             {stale ? (
               <p className="rounded-lg bg-amber-500/15 p-3 text-sm">
-                2시간 넘게 갱신이 없어요. 매시 정각 실행이 멈췄을 수 있으니 GitHub Actions를 확인해 주세요.
+                14시간 넘게 갱신이 없어요. 예약 실행(KST 10·12·15·18·21시)이 멈췄을 수 있으니 GitHub Actions를 확인해 주세요.
               </p>
             ) : null}
             {recentFailures.length ? (
