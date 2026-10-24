@@ -35,27 +35,50 @@ function pct(x: number | null | undefined): string {
   return x == null ? "-" : `${(x * 100).toFixed(1)}%`;
 }
 
-function Check({ ok, label, hint }: { ok: boolean; label: string; hint?: string }) {
+function Badge({ tone, children }: { tone: "ok" | "bad" | "wait" | "off"; children: React.ReactNode }) {
+  const cls = {
+    ok: "bg-green-600/15 text-green-700 dark:text-green-400",
+    bad: "bg-red-600/15 text-red-700 dark:text-red-400",
+    wait: "bg-amber-500/15 text-amber-700 dark:text-amber-300",
+    off: "bg-neutral-500/15 muted",
+  }[tone];
+  return <span className={`inline-flex shrink-0 items-center rounded-full px-2 py-0.5 text-xs font-semibold ${cls}`}>{children}</span>;
+}
+
+function Check({ ok, label, detail, hint }: { ok: boolean; label: string; detail?: string; hint?: string }) {
   return (
-    <li className="flex items-start gap-2">
-      <span className={ok ? "text-green-600" : "text-red-500"}>{ok ? "✓" : "✗"}</span>
-      <span>
-        {label}
-        {!ok && hint ? <span className="block text-xs opacity-60">{hint}</span> : null}
+    <li className="flex items-start justify-between gap-3 py-1.5">
+      <span className="min-w-0">
+        <span className="font-medium">{label}</span>
+        {detail ? <span className="muted block break-all text-xs">{detail}</span> : null}
+        {!ok && hint ? <span className="muted block text-xs">{hint}</span> : null}
       </span>
+      <Badge tone={ok ? "ok" : "bad"}>{ok ? "등록됨" : "없음"}</Badge>
     </li>
   );
 }
 
-function runMark(r: IgStatus["runs"][number]): string {
-  if (r.status !== "completed") return "⏳";
-  if (r.conclusion === "success") return "✓";
-  if (r.conclusion === "skipped" || r.conclusion === "cancelled") return "–";
-  return "✗";
+function runTone(r: IgStatus["runs"][number]): ["ok" | "bad" | "wait" | "off", string] {
+  if (r.status !== "completed") return ["wait", "진행 중"];
+  if (r.conclusion === "success") return ["ok", "성공"];
+  if (r.conclusion === "skipped" || r.conclusion === "cancelled") return ["off", "건너뜀"];
+  return ["bad", "실패"];
+}
+
+function Section({ title, children, aside }: { title: string; children: React.ReactNode; aside?: React.ReactNode }) {
+  return (
+    <section className="flex min-w-0 flex-col gap-2 rounded-xl border border-[var(--line)] bg-[var(--background)] p-3">
+      <div className="flex items-center justify-between gap-2">
+        <h3 className="font-bold">{title}</h3>
+        {aside}
+      </div>
+      {children}
+    </section>
+  );
 }
 
 /** SPEC 5.8 자동 게시 현황: Actions가 Blob에 남긴 상태 파일을 보여 준다 */
-export function StatusPanel() {
+export function StatusPanel({ openOnDesktop = false }: { openOnDesktop?: boolean }) {
   const [open, setOpen] = useState(false);
   const [pw, setPw] = useState("");
   const [data, setData] = useState<Resp | null>(null);
@@ -79,6 +102,10 @@ export function StatusPanel() {
   }, []);
 
   useEffect(() => setPw(readPw()), []);
+  // PC 오른쪽 칸에서는 처음부터 펼친다 (SPEC 5.11)
+  useEffect(() => {
+    if (openOnDesktop && window.matchMedia("(min-width: 1024px)").matches) setOpen(true);
+  }, [openOnDesktop]);
 
   // 펼쳤을 때, 그리고 앱으로 돌아올 때마다 다시 읽는다
   useEffect(() => {
@@ -95,35 +122,50 @@ export function StatusPanel() {
 
   const s = data?.available ? data.status : null;
   const stale = s ? Date.now() - kstMs(s.updatedAt) > STALE_MS : false;
-  const failedRuns = s?.runs.filter((r) => r.conclusion === "failure").length ?? 0;
+  // 최근 실패: 마지막 성공 이후의 같은 워크플로 실패만 (이미 해결된 옛 실패는 세지 않음)
+  const recentFailures = s
+    ? s.runs.filter((r, i) => r.conclusion === "failure" && !s.runs.slice(0, i).some((x) => x.name === r.name && x.conclusion === "success"))
+    : [];
   const errors = s?.queue.filter((q) => q.error).length ?? 0;
-  const badge = !s ? "" : stale || failedRuns || errors ? " · ⚠️ 확인 필요" : " · 정상";
+  const warn = Boolean(s && (stale || recentFailures.length || errors));
 
   return (
-    <details
-      className="rounded-xl border border-black/10 p-3 dark:border-white/15"
-      onToggle={(e) => setOpen((e.target as HTMLDetailsElement).open)}
-    >
-      <summary className="cursor-pointer font-semibold">자동 게시 현황{badge}</summary>
+    <details className="card" open={open} onToggle={(e) => setOpen((e.target as HTMLDetailsElement).open)}>
+      <summary>
+        <span className="inline-flex flex-wrap items-center gap-2">
+          자동 게시 현황
+          {s ? <Badge tone={warn ? "wait" : "ok"}>{warn ? "확인 필요" : "정상"}</Badge> : null}
+        </span>
+      </summary>
 
-      <div className="mt-3 flex flex-col gap-4 text-sm">
-        <div className="flex items-center justify-between gap-2">
-          <span className="text-xs opacity-60">
-            {s ? `마지막 갱신 ${s.updatedAt} (${s.source.workflow})` : loading ? "불러오는 중…" : ""}
+      <div className="mt-3 flex flex-col gap-3 text-[15px]">
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <span className="muted text-sm">
+            {s ? `마지막 갱신 ${s.updatedAt} · ${s.source.workflow}` : loading ? "불러오는 중…" : ""}
           </span>
-          <button
-            type="button"
-            onClick={() => load(pw, true)}
-            disabled={loading}
-            className="h-8 rounded-full border border-black/15 px-3 text-xs disabled:opacity-40 dark:border-white/20"
-          >
-            {loading ? "…" : "새로고침"}
-          </button>
+          <div className="flex gap-2">
+            <a
+              href={ACTIONS_URL}
+              target="_blank"
+              rel="noreferrer"
+              className="flex h-9 items-center rounded-full border border-[var(--line)] px-3 text-sm"
+            >
+              GitHub Actions
+            </a>
+            <button
+              type="button"
+              onClick={() => load(pw, true)}
+              disabled={loading}
+              className="h-9 rounded-full bg-foreground px-4 text-sm font-semibold text-background disabled:opacity-40"
+            >
+              {loading ? "불러오는 중" : "새로고침"}
+            </button>
+          </div>
         </div>
 
         {data && !data.available ? (
           <div className="flex flex-col gap-2">
-            <p className="rounded-lg bg-black/5 p-2 text-xs dark:bg-white/10">{data.reason}</p>
+            <p className="rounded-lg bg-black/5 p-3 text-sm dark:bg-white/10">{data.reason}</p>
             {data.needPassword ? (
               <div className="flex gap-2">
                 <input
@@ -132,7 +174,7 @@ export function StatusPanel() {
                   onChange={(e) => setPw(e.target.value)}
                   placeholder="관리자 비밀번호"
                   autoComplete="current-password"
-                  className="flex-1 rounded-lg border border-black/15 bg-transparent p-2 text-base dark:border-white/20"
+                  className="min-w-0 flex-1 rounded-lg border border-black/15 bg-transparent p-2 text-base dark:border-white/20"
                 />
                 <button
                   type="button"
@@ -149,120 +191,135 @@ export function StatusPanel() {
         {s ? (
           <>
             {stale ? (
-              <p className="rounded-lg bg-amber-500/15 p-2 text-xs">
+              <p className="rounded-lg bg-amber-500/15 p-3 text-sm">
                 2시간 넘게 갱신이 없어요. 매시 정각 실행이 멈췄을 수 있으니 GitHub Actions를 확인해 주세요.
               </p>
             ) : null}
+            {recentFailures.length ? (
+              <p className="rounded-lg bg-red-600/10 p-3 text-sm">
+                최근 실패: {[...new Set(recentFailures.map((r) => r.name))].join(", ")} — 아래 실행 목록에서 눌러 확인하세요.
+              </p>
+            ) : null}
 
-            <section className="flex flex-col gap-1">
-              <h3 className="font-semibold">설정</h3>
-              <ul className="flex flex-col gap-1">
-                <Check ok={s.setup.igToken} label="인스타 토큰 (IG_ACCESS_TOKEN·IG_USER_ID)" hint="GitHub Secrets에 두 값을 넣어 주세요" />
-                <Check ok={s.setup.blob} label="Blob 토큰 (BLOB_READ_WRITE_TOKEN)" />
-                <Check ok={Boolean(s.setup.appUrl)} label={`앱 주소 (CARTAVIVA_URL) ${s.setup.appUrl}`} />
-                <Check ok={s.setup.gemini} label="Gemini 키 (배경 자동 생성, 선택)" hint="지금은 Flow 수동 업로드라 없어도 돼요" />
-              </ul>
-            </section>
-
-            <section className="flex flex-col gap-1">
-              <h3 className="font-semibold">계정</h3>
-              {s.account && "username" in s.account ? (
-                <p>
-                  @{s.account.username} · 게시물 {s.account.mediaCount}개 · 24시간 게시 {s.published24h}/{s.dailyLimit}
-                </p>
-              ) : s.account && "error" in s.account ? (
-                <p className="text-red-500">계정 조회 오류: {s.account.error}</p>
-              ) : (
-                <p className="opacity-60">토큰 등록 전 · 24시간 게시 {s.published24h}/{s.dailyLimit}</p>
-              )}
-            </section>
-
-            <section className="flex flex-col gap-1">
-              <h3 className="font-semibold">대기열 ({s.queue.length})</h3>
-              {s.queue.length ? (
-                <ul className="flex flex-col gap-1">
-                  {s.queue.map((q) => (
-                    <li key={q.id} className={q.error ? "text-red-500" : ""}>
-                      {q.id} · {q.kind || "-"} · {q.postAfter || "시각 없음"} 이후
-                      {q.error ? <span className="block text-xs">실패: {q.error}</span> : null}
-                    </li>
-                  ))}
+            <div className="grid gap-3 md:grid-cols-2">
+              <Section title="설정">
+                <ul className="flex flex-col divide-y divide-[var(--line)]">
+                  <Check ok={s.setup.igToken} label="인스타 토큰" detail="IG_ACCESS_TOKEN · IG_USER_ID" hint="GitHub Secrets에 두 값을 넣어 주세요" />
+                  <Check ok={s.setup.blob} label="Blob 토큰" detail="BLOB_READ_WRITE_TOKEN" />
+                  <Check ok={Boolean(s.setup.appUrl)} label="앱 주소" detail={s.setup.appUrl || "CARTAVIVA_URL"} />
+                  <Check ok={s.setup.gemini} label="Gemini 키 (선택)" detail="배경 자동 생성용" hint="지금은 Flow·직접 촬영 업로드라 없어도 돼요" />
                 </ul>
-              ) : (
-                <p className="opacity-60">게시 대기 중인 항목이 없어요.</p>
-              )}
-            </section>
+              </Section>
 
-            <section className="flex flex-col gap-1">
-              <h3 className="font-semibold">최근 게시</h3>
-              {s.posts.length ? (
-                <ul className="flex flex-col gap-2">
-                  {s.posts.map((p) => (
-                    <li key={p.id} className="flex flex-col">
-                      <span>
-                        {p.status === "발행완료" ? "✓" : "…"} {p.id} · {p.kind}
-                        {p.url ? (
-                          <>
-                            {" · "}
-                            <a href={p.url} target="_blank" rel="noreferrer" className="underline">
+              <Section
+                title="계정"
+                aside={<Badge tone={s.published24h >= s.dailyLimit ? "wait" : "ok"}>24시간 {s.published24h}/{s.dailyLimit}</Badge>}
+              >
+                {s.account && "username" in s.account ? (
+                  <p>
+                    <b>@{s.account.username}</b> · 게시물 {s.account.mediaCount}개
+                  </p>
+                ) : s.account && "error" in s.account ? (
+                  <p className="text-red-600 dark:text-red-400">계정 조회 오류: {s.account.error}</p>
+                ) : (
+                  <p className="muted">인스타 토큰을 넣으면 계정명과 게시 한도가 보여요.</p>
+                )}
+                <p className="muted text-sm">
+                  문구 {s.phrases.total}행(미사용 {s.phrases.unused}) · 자동 배경 기록 {s.backgrounds.autoSlots}칸
+                </p>
+              </Section>
+
+              <Section title={`대기열 (${s.queue.length})`}>
+                {s.queue.length ? (
+                  <ul className="flex flex-col gap-2">
+                    {s.queue.map((q) => (
+                      <li key={q.id} className="flex flex-col">
+                        <span className="flex items-center justify-between gap-2">
+                          <b className="break-all">{q.id}</b>
+                          <Badge tone={q.error ? "bad" : "wait"}>{q.error ? "실패" : "대기"}</Badge>
+                        </span>
+                        <span className="muted text-sm">
+                          {q.kind || "-"} · {q.postAfter || "시각 없음"} 이후 게시
+                        </span>
+                        {q.error ? <span className="text-sm text-red-600 dark:text-red-400">{q.error}</span> : null}
+                      </li>
+                    ))}
+                  </ul>
+                ) : (
+                  <p className="muted">게시 대기 중인 항목이 없어요.</p>
+                )}
+              </Section>
+
+              <Section title="최근 게시">
+                {s.posts.length ? (
+                  <ul className="flex flex-col gap-2">
+                    {s.posts.map((p) => (
+                      <li key={p.id} className="flex flex-col">
+                        <span className="flex items-center justify-between gap-2">
+                          <b className="break-all">{p.id}</b>
+                          {p.url ? (
+                            <a href={p.url} target="_blank" rel="noreferrer" className="text-sm underline">
                               인스타에서 보기
                             </a>
-                          </>
-                        ) : null}
-                      </span>
-                      <span className="text-xs opacity-60">
-                        {p.publishedAt ? `게시 ${p.publishedAt}` : `예정 ${p.postAfter}`} · {p.firstLine}
-                      </span>
-                    </li>
-                  ))}
+                          ) : (
+                            <Badge tone={p.status === "발행완료" ? "ok" : "wait"}>{p.status || "-"}</Badge>
+                          )}
+                        </span>
+                        <span className="muted text-sm">
+                          {p.kind} · {p.publishedAt ? `게시 ${p.publishedAt}` : `예정 ${p.postAfter}`}
+                        </span>
+                        {p.firstLine ? <span className="text-sm">“{p.firstLine}”</span> : null}
+                      </li>
+                    ))}
+                  </ul>
+                ) : (
+                  <p className="muted">아직 기획된 게시물이 없어요.</p>
+                )}
+              </Section>
+
+              {s.metrics ? (
+                <Section title={`이번 달 성과 (${s.metrics.month})`} aside={<Badge tone="off">{s.metrics.bonusStatus}</Badge>}>
+                  <p>
+                    조회 <b>{s.metrics.views ?? "-"}</b> / 기준 {s.metrics.target || "미기록"} · 진행률 <b>{pct(s.metrics.progress)}</b>
+                  </p>
+                  {s.metrics.target ? (
+                    <div className="h-2 overflow-hidden rounded-full bg-black/10 dark:bg-white/15">
+                      <div className="h-full bg-foreground" style={{ width: `${Math.min(100, (s.metrics.progress ?? 0) * 100)}%` }} />
+                    </div>
+                  ) : null}
+                  <p className="muted text-sm">
+                    평균 저장률 {pct(s.metrics.saveRate)} · 공유율 {pct(s.metrics.shareRate)} · 게시물 {s.metrics.posts}개 · 수집 {s.metrics.updated}
+                  </p>
+                </Section>
+              ) : null}
+
+              <Section title="최근 실행">
+                <ul className="flex flex-col divide-y divide-[var(--line)]">
+                  {s.runs.map((r) => {
+                    const [tone, label] = runTone(r);
+                    return (
+                      <li key={r.url}>
+                        <a href={r.url} target="_blank" rel="noreferrer" className="flex items-center justify-between gap-2 py-1.5">
+                          <span className="min-w-0">
+                            <span className="block font-medium">{r.name}</span>
+                            <span className="muted text-xs">
+                              {r.at} · {r.event === "schedule" ? "예약" : r.event === "workflow_dispatch" ? "수동" : r.event}
+                            </span>
+                          </span>
+                          <Badge tone={tone}>{label}</Badge>
+                        </a>
+                      </li>
+                    );
+                  })}
                 </ul>
-              ) : (
-                <p className="opacity-60">아직 기획된 게시물이 없어요.</p>
-              )}
-            </section>
-
-            {s.metrics ? (
-              <section className="flex flex-col gap-1">
-                <h3 className="font-semibold">이번 달 성과 ({s.metrics.month})</h3>
-                <p>
-                  조회 {s.metrics.views ?? "-"} / 기준 {s.metrics.target || "미기록"} → {pct(s.metrics.progress)} · 보너스{" "}
-                  {s.metrics.bonusStatus}
-                </p>
-                <p className="text-xs opacity-70">
-                  평균 저장률 {pct(s.metrics.saveRate)} · 공유율 {pct(s.metrics.shareRate)} · 게시물 {s.metrics.posts}개 · 수집{" "}
-                  {s.metrics.updated}
-                </p>
-              </section>
-            ) : null}
-
-            <section className="flex flex-col gap-1">
-              <h3 className="font-semibold">최근 실행</h3>
-              <ul className="flex flex-col gap-1 text-xs">
-                {s.runs.map((r) => (
-                  <li key={r.url}>
-                    <a href={r.url} target="_blank" rel="noreferrer" className={r.conclusion === "failure" ? "text-red-500" : ""}>
-                      {runMark(r)} {r.at} · {r.name} · {r.event === "schedule" ? "예약" : r.event === "workflow_dispatch" ? "수동" : r.event}
-                    </a>
-                  </li>
-                ))}
-              </ul>
-            </section>
+              </Section>
+            </div>
 
             {s.log.length ? (
-              <section className="flex flex-col gap-1">
-                <h3 className="font-semibold">게시 기록</h3>
-                <pre className="overflow-x-auto whitespace-pre-wrap rounded-lg bg-black/5 p-2 text-[11px] dark:bg-white/10">
-                  {s.log.join("\n")}
-                </pre>
-              </section>
+              <Section title="게시 기록">
+                <pre className="overflow-x-auto whitespace-pre-wrap text-xs leading-relaxed">{s.log.join("\n")}</pre>
+              </Section>
             ) : null}
-
-            <p className="text-xs opacity-60">
-              문구 {s.phrases.total}개(미사용 {s.phrases.unused}) · 자동 배경 기록 {s.backgrounds.autoSlots}칸 ·{" "}
-              <a href={ACTIONS_URL} target="_blank" rel="noreferrer" className="underline">
-                GitHub Actions 열기
-              </a>
-            </p>
           </>
         ) : null}
       </div>

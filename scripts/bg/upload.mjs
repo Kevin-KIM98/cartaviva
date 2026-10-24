@@ -29,7 +29,11 @@ for (const [id, slot] of Object.entries(log.slots)) {
     continue;
   }
   const blob = await put(`bg/${id}.jpg`, jpeg, { access: "public", contentType: "image/jpeg", addRandomSuffix: true });
-  const stale = (await list({ prefix: `bg/${id}-` })).blobs.map((b) => b.url).filter((u) => u !== blob.url);
+  // bg/{id}-… 와 bg/{id}~photo-… 둘 다 (bg/calm-1 접두어는 calm-10 도 잡으므로 정확히 확인)
+  const stale = (await list({ prefix: `bg/${id}` })).blobs
+    .filter((b) => b.pathname.match(/^bg\/([a-z]+-\d+)(~photo)?-[^/]+\.jpg$/)?.[1] === id)
+    .map((b) => b.url)
+    .filter((u) => u !== blob.url);
   if (stale.length) await del(stale);
   slot.status = "uploaded";
   slot.url = blob.url;

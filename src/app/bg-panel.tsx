@@ -9,6 +9,8 @@ export type BgItem = {
   group: string;
   url: string;
   source: "repo" | "upload";
+  /** false = 직접 찍은 사진(AI 레이블 없음, SPEC 5.10) */
+  ai?: boolean;
 };
 
 export type BgPrompt = {
@@ -88,11 +90,14 @@ export function BgPanel({
   const [pw, setPw] = useState("");
   const [busy, setBusy] = useState<string | null>(null);
   const [note, setNote] = useState("");
+  // 직접 찍은 사진(AI 아님)으로 올리기 (SPEC 5.10)
+  const [photo, setPhoto] = useState(false);
 
   useEffect(() => setPw(readPw()), []);
 
   async function call(id: string, method: "POST" | "DELETE", body?: Blob): Promise<BgInfo> {
-    const res = await fetch(`/api/bg?id=${encodeURIComponent(id)}`, {
+    const qs = method === "POST" && photo ? "&photo=1" : "";
+    const res = await fetch(`/api/bg?id=${encodeURIComponent(id)}${qs}`, {
       method,
       headers: { "x-admin-password": pw, ...(body ? { "content-type": "image/jpeg" } : {}) },
       body,
@@ -111,7 +116,7 @@ export function BgPanel({
       setNote(`${id}: 올리는 중… (${Math.round(jpeg.size / 1024)}KB)`);
       const next = await call(id, "POST", jpeg);
       writePw(pw);
-      setNote(`${id}: 올렸어요.`);
+      setNote(`${id}: 올렸어요${photo ? " (직접 찍은 사진 · AI 레이블 없음)" : ""}.`);
       onChanged(next);
     } catch (err) {
       setNote(`${id}: ${err instanceof Error ? err.message : String(err)}`);
@@ -150,8 +155,8 @@ export function BgPanel({
   const canEdit = info.uploadEnabled && pw.length > 0 && busy === null;
 
   return (
-    <details className="rounded-xl border border-black/10 p-3 dark:border-white/15">
-      <summary className="cursor-pointer font-semibold">
+    <details className="card">
+      <summary>
         배경 관리 ({info.cached.length}/{slots.filter((s) => !s.extra).length})
       </summary>
 
@@ -166,9 +171,20 @@ export function BgPanel({
               autoComplete="current-password"
               className="rounded-lg border border-black/15 bg-transparent p-2 text-base dark:border-white/20"
             />
-            <span className="text-xs opacity-60">
+            <span className="text-xs muted">
               올리면 4:5로 잘라 1080×1350 JPEG로 줄여서 저장해요. 같은 칸에 다시 올리면 바뀌어요.
-              그룹마다 마지막 &quot;새 칸&quot;에 올리면 배경이 한 장 늘어나요(Flow 등에서 직접 만든 이미지).
+              그룹마다 마지막 &quot;새 칸&quot;에 올리면 배경이 한 장 늘어나요(Flow 실사풍 이미지 또는 직접 찍은 사진).
+            </span>
+          </label>
+        ) : null}
+        {info.uploadEnabled ? (
+          <label className="flex items-start gap-2 text-sm">
+            <input type="checkbox" checked={photo} onChange={(e) => setPhoto(e.target.checked)} className="mt-1" />
+            <span>
+              직접 찍은 사진(AI 아님)으로 올리기
+              <span className="muted block text-xs">
+                이 배경을 쓴 게시물은 AI 레이블·&quot;Imagen generada con IA&quot; 문구를 붙이지 않아요. 글자·사람 얼굴·로고가 없는 사진만.
+              </span>
             </span>
           </label>
         ) : (
@@ -181,7 +197,7 @@ export function BgPanel({
         {groups.map((g) => (
           <div key={g} className="flex flex-col gap-2">
             <span className="text-sm font-semibold">{GROUP_LABEL[g] ?? g}</span>
-            <div className="grid grid-cols-3 gap-2">
+            <div className="grid grid-cols-3 gap-2 sm:grid-cols-4 xl:grid-cols-5">
               {slots
                 .filter((s) => s.group === g)
                 .map((s) => (
@@ -199,7 +215,7 @@ export function BgPanel({
                         <button
                           type="button"
                           onClick={() => s.prompt && copy(s.prompt)}
-                          className="flex h-full w-full items-center justify-center p-1 text-center text-[10px] leading-tight opacity-60"
+                          className="flex h-full w-full items-center justify-center p-1 text-center text-[10px] leading-tight muted"
                         >
                           {s.extra ? "새 칸" : "비어 있음"}
                           <br />
@@ -214,8 +230,8 @@ export function BgPanel({
                     </div>
                     <span className="flex items-center justify-between text-[11px]">
                       {s.id.replace(/^\w+-/, "#")}
-                      <span className="opacity-60">
-                        {s.item ? (s.item.source === "upload" ? "업로드" : "저장소") : ""}
+                      <span className="muted">
+                        {s.item ? (s.item.source === "upload" ? (s.item.ai === false ? "사진" : "업로드") : "저장소") : ""}
                       </span>
                     </span>
                     {info.uploadEnabled ? (

@@ -105,8 +105,17 @@ def mark_phrases_used(ids):
     PHRASES.write_text(buf.getvalue(), encoding="utf-8")
 
 
-def caption(it):
+# src/lib/caption.ts AI_LABEL 과 같은 문구. 직접 찍은 사진 배경이면 이 줄을 뺀다 (SPEC 5.10)
+AI_LABEL_TEXTS = ("Imagen generada con IA", "Image generated with AI", "AIで生成された画像", "AI로 생성된 이미지")
+
+
+def caption(it, ai=True):
     cap = (it.get("caption") or "").strip()
+    if not ai:
+        cap = "\n".join(ln for ln in cap.split("\n") if not any(t in ln for t in AI_LABEL_TEXTS))
+        while "\n\n\n" in cap:
+            cap = cap.replace("\n\n\n", "\n\n")
+        cap = cap.strip()
     if not cap:
         sys.exit(f"[{it['id']}] caption 이 비어 있습니다(scripts/ig/caption.mjs 로 채우기)")
     tags, seen = [], set()
@@ -243,7 +252,7 @@ def post(pid, yes, dry):
     if not us or len(us) > 10:
         sys.exit(f"카드 수 오류: {len(us)}")
     ai = bool(meta.get("ai_generated"))
-    cap = caption(it)
+    cap = caption(it, ai)
     kind = "carousel" if len(us) > 1 else "image"
     print(f"종류 {kind} · 카드 {len(us)}장 · 배경 {meta.get('bg')} · is_ai_generated={str(ai).lower()}\n--- 캡션 ---\n{cap}\n-----------")
     if dry:

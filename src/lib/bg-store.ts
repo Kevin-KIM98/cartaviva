@@ -26,7 +26,10 @@ export function checkPassword(given: string | null): boolean {
   return timingSafeEqual(a, b);
 }
 
-type Uploaded = { id: string; url: string; uploadedAt: Date };
+type Uploaded = { id: string; url: string; uploadedAt: Date; photo: boolean };
+
+/** bg/{id}-{랜덤}.jpg (AI) 또는 bg/{id}~photo-{랜덤}.jpg (직접 찍은 사진, SPEC 5.10) */
+const UPLOAD_RE = /^([a-z]+-\d+)(~photo)?-[^/]+\.jpg$/;
 
 let cached: { at: number; items: Promise<Uploaded[]> } | null = null;
 
@@ -38,11 +41,11 @@ async function fetchUploaded(): Promise<Uploaded[]> {
   do {
     const page = await list({ prefix: PREFIX, cursor });
     for (const b of page.blobs) {
-      const m = b.pathname.slice(PREFIX.length).match(/^([a-z]+-\d+)-[^/]+\.jpg$/);
+      const m = b.pathname.slice(PREFIX.length).match(UPLOAD_RE);
       if (!m || !groupForId(m[1])) continue;
       const prev = latest.get(m[1]);
       if (!prev || b.uploadedAt > prev.uploadedAt) {
-        latest.set(m[1], { id: m[1], url: b.url, uploadedAt: b.uploadedAt });
+        latest.set(m[1], { id: m[1], url: b.url, uploadedAt: b.uploadedAt, photo: Boolean(m[2]) });
       }
     }
     cursor = page.hasMore ? page.cursor : undefined;
@@ -78,6 +81,7 @@ function merge(uploaded: Uploaded[]): Background[] {
       createdAt: u.uploadedAt.toISOString().slice(0, 10),
       group: groupForId(u.id)!,
       source: "upload",
+      ai: !u.photo,
     });
   }
   return [...byId.values()].sort((a, b) => a.id.localeCompare(b.id, "en", { numeric: true }));
@@ -104,18 +108,21 @@ export async function allBackgrounds(wantVersion?: string | null): Promise<Backg
 /** 배경 목록이 바뀌면 바뀌는 값. 카드 URL의 bgv로 CDN 캐시를 나눈다 */
 export function backgroundsVersion(items: Background[]): string {
   const h = createHash("sha1");
-  for (const b of items) h.update(`${b.id}=${b.url};`);
+  for (const b of items) h.update(`${b.id}=${b.url}${b.ai ? "" : "~photo"};`);
   return h.digest("hex").slice(0, 10);
 }
 
-/** 이 id로 올라간 파일 URL 전부 (pathname = bg/{id}-{랜덤}.jpg) */
+/** 이 id로 올라간 파일 URL 전부 (pathname = bg/{id}-{랜덤}.jpg 또는 bg/{id}~photo-{랜덤}.jpg) */
 async function urlsForId(id: string): Promise<string[]> {
-  const page = await list({ prefix: `${PREFIX}${id}-` });
-  return page.blobs.map((b) => b.url);
+  // 접두어 bg/calm-1 은 calm-10 도 잡으므로 id를 정확히 다시 확인
+  const page = await list({ prefix: `${PREFIX}${id}` });
+  return page.blobs
+    .filter((b) => b.pathname.slice(PREFIX.length).match(UPLOAD_RE)?.[1] === id)
+    .map((b) => b.url);
 }
 
-export async function uploadBackground(id: string, jpeg: Uint8Array): Promise<string> {
-  const blob = await put(`${PREFIX}${id}.jpg`, Buffer.from(jpeg), {
+export async function uploadBackground(id: string, jpeg: Uint8Array, photo = false): Promise<string> {
+  const blob = await put(`${PREFIX}${id}${photo ? "~photo" : ""}.jpg`, Buffer.from(jpeg), {
     access: "public",
     contentType: "image/jpeg",
     // 매번 새 URL → CDN·서버 캐시가 이전 이미지를 내주지 않는다

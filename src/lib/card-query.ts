@@ -6,6 +6,8 @@ import { DEFAULT_STYLE, setStyleParams, type CardStyle } from "./style.ts";
 
 export type CardInput = {
   text: string;
+  /** 보조 문구(영어 등, SPEC 5.9) */
+  sub?: string;
   author?: string;
   lang: Lang;
   tag?: string;
@@ -18,11 +20,12 @@ export type CardInput = {
 };
 
 export function cardQuery(
-  { text, author, lang, tag, bg, bgKey, bgAvoid }: CardInput,
+  { text, sub, author, lang, tag, bg, bgKey, bgAvoid }: CardInput,
   style: CardStyle = DEFAULT_STYLE,
   bgVersion = "",
 ): URLSearchParams {
   const q = new URLSearchParams({ text, lang });
+  if (sub) q.set("sub", sub);
   if (author) q.set("author", author);
   if (tag) q.set("tag", tag);
   setStyleParams(q, style);

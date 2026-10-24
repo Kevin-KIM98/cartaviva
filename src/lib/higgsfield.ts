@@ -66,7 +66,12 @@ function isBgUrl(url: unknown): url is string {
   return typeof url === "string" && (/^https?:\/\//.test(url) || LOCAL_BG.test(url));
 }
 
-export type Background = BgCacheItem & { group: BgGroup; source: "repo" | "upload" };
+export type Background = BgCacheItem & {
+  group: BgGroup;
+  source: "repo" | "upload";
+  /** AI 이미지인지. 직접 찍은 사진 업로드만 false (SPEC 5.10) */
+  ai: boolean;
+};
 
 /** 고정 칸(1~5)과 자동 생성 칸(6~) 모두. 업로드·Blob 목록 검증에 쓴다 */
 export function groupForId(id: string): BgGroup | null {
@@ -83,7 +88,7 @@ export function cachedBackgrounds(): Background[] {
     const group = known.get(it?.id);
     if (!group || seen.has(it.id) || !isBgUrl(it.url)) continue;
     seen.add(it.id);
-    out.push({ ...it, group, source: "repo" });
+    out.push({ ...it, group, source: "repo", ai: true });
   }
   return out;
 }

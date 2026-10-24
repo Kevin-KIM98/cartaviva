@@ -10,9 +10,10 @@ import path from "node:path";
 import { cardUrl } from "../../src/lib/card-query.ts";
 import { normalizeLang } from "../../src/lib/i18n.ts";
 import { STYLE_PRESETS, stylePreset } from "../../src/lib/style.ts";
-import { findPost, readPhraseRows, readPosts, ROOT } from "./lib.mjs";
+import { cardPhrase, findPost, readPhraseRows, readPosts, ROOT } from "./lib.mjs";
 
 export const BG_HEADER = "x-cartaviva-bg";
+export const BG_AI_HEADER = "x-cartaviva-bg-ai";
 const CARD_W = 1080;
 const CARD_H = 1350;
 
@@ -43,7 +44,6 @@ export function recentBackgrounds(posts, id, n = 3) {
 
 /** 대장 항목 → 카드 요청 목록. 규칙 위반은 throw */
 export function planCards(post, phrases, base, bgVersion = "", avoid = []) {
-  const byId = new Map(phrases.map((p) => [p.id, p]));
   const ids = post.phrase_ids ?? [];
   if (post.kind === "single" && ids.length !== 1) throw new Error(`single 은 카드 1장 (지금 ${ids.length})`);
   if (post.kind === "carousel" && (ids.length < 2 || ids.length > 10)) throw new Error(`carousel 은 2~10장 (지금 ${ids.length})`);
@@ -52,12 +52,13 @@ export function planCards(post, phrases, base, bgVersion = "", avoid = []) {
   if (post.collab) throw new Error("콜라보 게시는 지원하지 않음(작업 5)");
   const style = stylePreset(post.style);
   return ids.map((pid) => {
-    const p = byId.get(pid);
+    const p = cardPhrase(phrases, post, pid);
     if (!p) throw new Error(`data/phrases.csv 에 문구 id '${pid}' 가 없음`);
     // 캐러셀은 같은 태그·같은 배경으로 통일: 태그는 게시물 것, 자동 선택 기준은 게시물 id
     return cardUrl(
       {
         text: p.text,
+        sub: p.sub,
         author: p.author,
         lang: normalizeLang(post.lang || p.lang),
         tag: post.tag || p.tag,
@@ -80,7 +81,7 @@ async function fetchCard(url) {
       const buf = Buffer.from(await res.arrayBuffer());
       const size = pngSize(buf);
       if (!size || size.w !== CARD_W || size.h !== CARD_H) throw new Error(`PNG ${CARD_W}×${CARD_H} 아님`);
-      return { buf, bg: res.headers.get(BG_HEADER) || "" };
+      return { buf, bg: res.headers.get(BG_HEADER) || "", ai: res.headers.get(BG_AI_HEADER) === "1" };
     } catch (err) {
       if (attempt >= 1) throw err;
     }
@@ -114,23 +115,26 @@ async function main() {
   rmSync(dir, { recursive: true, force: true });
   mkdirSync(dir, { recursive: true });
   const used = new Set();
+  let ai = false;
   for (const [i, url] of urls.entries()) {
     const name = `${String(i + 1).padStart(2, "0")}.png`;
     try {
-      const { buf, bg } = await fetchCard(url);
-      writeFileSync(path.join(dir, name), buf);
-      used.add(bg || "unknown");
-      console.log(`  ${name} ← 배경 ${bg || "?"}`);
+      const card = await fetchCard(url);
+      writeFileSync(path.join(dir, name), card.buf);
+      used.add(card.bg || "unknown");
+      ai ||= card.ai;
+      console.log(`  ${name} ← 배경 ${card.bg || "?"}${card.ai ? "" : " (AI 아님)"}`);
     } catch (err) {
       fail(id, `카드 ${i + 1}/${urls.length}: ${err.message}\n${url}`);
     }
   }
-  // 배경 한 가지면 그 id, 섞였으면 첫 번째. 그라데이션만 쓴 게시물은 AI 레이블 없음
+  // 배경 한 가지면 그 id, 섞였으면 첫 번째. AI 레이블은 AI 배경을 하나라도 썼을 때만
+  // (그라데이션·직접 찍은 사진만이면 false, SPEC 5.10)
   const bgs = [...used];
   const meta = {
     cards: urls.length,
     bg: bgs.find((b) => b !== "gradient") ?? "gradient",
-    ai_generated: bgs.some((b) => b !== "gradient"),
+    ai_generated: ai,
   };
   writeFileSync(path.join(dir, "meta.json"), JSON.stringify(meta, null, 1) + "\n");
   console.log(`out/${id}/ 카드 ${urls.length}장 · 배경 ${meta.bg} · AI ${meta.ai_generated}`);

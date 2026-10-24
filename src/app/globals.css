@@ -24,3 +24,41 @@ body {
   color: var(--foreground);
   font-family: Arial, Helvetica, sans-serif;
 }
+
+/* SPEC 5.11 가독성: 카드형 패널·보조 글씨 대비 */
+:root {
+  --surface: #f6f6f7;
+  --line: rgba(0, 0, 0, 0.1);
+  --muted: #5f6368;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --surface: #141417;
+    --line: rgba(255, 255, 255, 0.12);
+    --muted: #a8a8b3;
+  }
+}
+
+body {
+  font-family: system-ui, -apple-system, "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", Arial, sans-serif;
+  font-size: 15px;
+  line-height: 1.55;
+}
+
+.card {
+  border: 1px solid var(--line);
+  background: var(--surface);
+  border-radius: 16px;
+  padding: 16px;
+}
+
+details.card > summary {
+  cursor: pointer;
+  font-weight: 700;
+  font-size: 1.05rem;
+}
+
+.muted {
+  color: var(--muted);
+}

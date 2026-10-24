@@ -30,16 +30,16 @@ export function PromptsPanel({ info }: { info: BgInfo | null }) {
   const r = info.rule;
 
   return (
-    <details className="rounded-xl border border-black/10 p-3 dark:border-white/15">
-      <summary className="cursor-pointer font-semibold">
+    <details className="card">
+      <summary>
         이미지 생성 프롬프트 (빈 칸 {missing.length})
       </summary>
 
       <div className="mt-3 flex flex-col gap-4">
-        <p className="rounded-lg bg-black/5 p-2 text-xs leading-relaxed dark:bg-white/10">
-          Higgsfield 설정: 비율 <b>{r.aspect_ratio}</b> · <b>{r.count}장</b>만(변형 금지) ·{" "}
-          <b>무료 생성만</b>(크레딧 사용 금지). 만든 이미지는 위 <b>배경 관리</b>의 같은 칸에
-          올리세요.
+        <p className="rounded-lg bg-black/5 p-2 text-sm leading-relaxed dark:bg-white/10">
+          아래는 <b>1~5번 고정 칸</b>(추상 배경) 프롬프트예요. 새로 늘리는 배경은 <b>배경 관리 → 그룹의 &quot;새 칸&quot;</b>을
+          누르면 <b>실사 사진풍</b> 프롬프트가 복사돼요. Google Flow에서 비율 <b>{r.aspect_ratio}</b>로 <b>{r.count}장</b>만
+          만들고, 직접 찍은 사진이 있으면 그걸 먼저 올려 주세요(SPEC 5.10).
         </p>
 
         <div className="flex flex-wrap items-center gap-2">

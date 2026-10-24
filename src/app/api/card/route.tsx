@@ -7,6 +7,7 @@ export async function GET(req: Request) {
   return renderQuote(
     {
       text: searchParams.get("text") ?? "",
+      sub: searchParams.get("sub") ?? "",
       author: searchParams.get("author") ?? "",
       lang: normalizeLang(searchParams.get("lang")),
       tag: searchParams.get("tag") ?? "",

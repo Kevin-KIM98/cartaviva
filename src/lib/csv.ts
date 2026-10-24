@@ -8,6 +8,9 @@ export type Phrase = {
   author: string;
   tag: string;
   series: string;
+  /** 보조 문구(같은 id의 다른 언어 행, SPEC 5.9) */
+  sub?: string;
+  subLang?: Lang;
 };
 
 /** RFC 4180 CSV: 따옴표 안의 쉼표·줄바꿈, "" 이스케이프 지원 */
@@ -72,4 +75,16 @@ export function parsePhrases(input: string): Phrase[] {
       series: get(r, idx.series),
     }))
     .filter((p) => p.text !== "");
+}
+
+/**
+ * 같은 id의 main 언어 행과 sub 언어 행을 한 장으로 합친다 (SPEC 5.9, 기본 ES+EN).
+ * 짝이 된 sub 행은 빠지고, 짝 없는 행은 그대로 남는다.
+ */
+export function pairBilingual(phrases: Phrase[], main: Lang = "es", subLang: Lang = "en"): Phrase[] {
+  const subs = new Map(phrases.filter((p) => p.lang === subLang).map((p) => [p.id, p]));
+  const mains = new Set(phrases.filter((p) => p.lang === main && subs.has(p.id)).map((p) => p.id));
+  return phrases
+    .filter((p) => !(p.lang === subLang && mains.has(p.id)))
+    .map((p) => (p.lang === main && subs.has(p.id) ? { ...p, sub: subs.get(p.id)!.text, subLang } : p));
 }

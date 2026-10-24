@@ -14,6 +14,8 @@ import { DEFAULT_STYLE, type CardStyle } from "@/lib/style";
 
 export default function Home() {
   const [text, setText] = useState("La música dice lo que el corazón calla.");
+  // 보조 문구(영어, SPEC 5.9). 비우면 한 언어만
+  const [sub, setSub] = useState("Music says what the heart keeps quiet.");
   const [author, setAuthor] = useState("CARTAVIVA");
   const [lang, setLang] = useState<Lang>("es");
   const [previewUrl, setPreviewUrl] = useState("");
@@ -27,8 +29,8 @@ export default function Home() {
   const bgVersion = bgInfo?.version ?? "";
 
   const url = useMemo(
-    () => cardUrl({ text: text.trim(), author: author.trim(), lang }, style, bgVersion),
-    [text, author, lang, style, bgVersion],
+    () => cardUrl({ text: text.trim(), sub: sub.trim(), author: author.trim(), lang }, style, bgVersion),
+    [text, sub, author, lang, style, bgVersion],
   );
 
   // 배경 목록(버전) — 카드 URL에 붙여 배경이 바뀌면 새 카드를 받는다
@@ -85,90 +87,112 @@ export default function Home() {
   }
 
   return (
-    <main className="mx-auto flex min-h-screen w-full max-w-md flex-col gap-4 px-4 py-6">
-      <header className="flex flex-col gap-1">
-        <h1 className="text-xl font-bold tracking-[0.2em]">CARTAVIVA</h1>
+    <main className="mx-auto w-full max-w-md px-4 py-6 lg:max-w-[1200px] lg:px-8 lg:py-10">
+      <header className="flex flex-col gap-1 lg:flex-row lg:items-baseline lg:gap-4">
+        <h1 className="text-2xl font-bold tracking-[0.2em]">CARTAVIVA</h1>
         {/* 배포 확인용: 머지 후 안내받은 커밋 번호와 같으면 새 버전 (SPEC 5.5.1) */}
-        <p className="text-xs opacity-50">{process.env.NEXT_PUBLIC_APP_VERSION}</p>
+        <p className="muted text-xs">{process.env.NEXT_PUBLIC_APP_VERSION}</p>
       </header>
 
-      <StatusPanel />
+      {/* SPEC 5.11: 모바일 한 줄, PC 두 줄(왼쪽 카드 만들기 · 오른쪽 현황·관리) */}
+      <div className="mt-4 flex flex-col gap-4 lg:mt-6 lg:grid lg:grid-cols-[440px_minmax(0,1fr)] lg:items-start lg:gap-8">
+        <div className="lg:hidden">
+          <StatusPanel />
+        </div>
 
-      <label className="flex flex-col gap-1 text-sm">
-        문구
-        <textarea
-          value={text}
-          onChange={(e) => setText(e.target.value)}
-          rows={4}
-          maxLength={300}
-          className="rounded-lg border border-black/15 bg-transparent p-3 text-base dark:border-white/20"
-          placeholder="카드에 들어갈 문구"
-        />
-        <span className="self-end text-xs opacity-60">{text.length}/300</span>
-      </label>
-
-      <div className="flex gap-2">
-        <label className="flex flex-1 flex-col gap-1 text-sm">
-          작가
-          <input
-            value={author}
-            onChange={(e) => setAuthor(e.target.value)}
-            maxLength={60}
+        <section className="flex flex-col gap-4">
+          <h2 className="hidden text-lg font-bold lg:block">카드 만들기</h2>
+        <label className="flex flex-col gap-1 text-sm">
+          문구
+          <textarea
+            value={text}
+            onChange={(e) => setText(e.target.value)}
+            rows={4}
+            maxLength={300}
             className="rounded-lg border border-black/15 bg-transparent p-3 text-base dark:border-white/20"
+            placeholder="카드에 들어갈 문구"
+          />
+          <span className="muted self-end text-xs">{text.length}/300</span>
+        </label>
+
+        <label className="flex flex-col gap-1 text-sm">
+          영어 문구(보조) <span className="muted text-xs">스페인어 아래 작게 들어가요. 비우면 한 언어만</span>
+          <textarea
+            value={sub}
+            onChange={(e) => setSub(e.target.value)}
+            rows={2}
+            maxLength={200}
+            className="rounded-lg border border-black/15 bg-transparent p-3 text-base dark:border-white/20"
+            placeholder="English line (optional)"
           />
         </label>
-        <label className="flex w-24 flex-col gap-1 text-sm">
-          언어
-          <select
-            value={lang}
-            onChange={(e) => setLang(e.target.value as Lang)}
-            className="rounded-lg border border-black/15 bg-transparent p-3 text-base dark:border-white/20"
-          >
-            {LANGS.map((l) => (
-              <option key={l} value={l}>
-                {l.toUpperCase()}
-              </option>
-            ))}
-          </select>
-        </label>
-      </div>
 
-      <StylePanel style={style} onChange={setStyle} />
+        <div className="flex gap-2">
+          <label className="flex flex-1 flex-col gap-1 text-sm">
+            작가
+            <input
+              value={author}
+              onChange={(e) => setAuthor(e.target.value)}
+              maxLength={60}
+              className="rounded-lg border border-black/15 bg-transparent p-3 text-base dark:border-white/20"
+            />
+          </label>
+          <label className="flex w-24 flex-col gap-1 text-sm">
+            언어
+            <select
+              value={lang}
+              onChange={(e) => setLang(e.target.value as Lang)}
+              className="rounded-lg border border-black/15 bg-transparent p-3 text-base dark:border-white/20"
+            >
+              {LANGS.map((l) => (
+                <option key={l} value={l}>
+                  {l.toUpperCase()}
+                </option>
+              ))}
+            </select>
+          </label>
+        </div>
 
-      <div className="relative aspect-[4/5] w-full overflow-hidden rounded-xl bg-neutral-900">
-        {previewUrl ? (
-          // eslint-disable-next-line @next/next/no-img-element
-          <img
-            src={previewUrl}
-            alt="카드 미리보기"
-            className="h-full w-full object-cover"
-            onLoad={() => setLoading(false)}
-            onError={() => setLoading(false)}
-          />
-        ) : null}
-        {loading ? (
-          <div className="absolute inset-0 flex items-center justify-center text-sm text-white/70">
-            렌더링 중…
+        <StylePanel style={style} onChange={setStyle} />
+
+        <div className="relative aspect-[4/5] w-full overflow-hidden rounded-xl bg-neutral-900">
+          {previewUrl ? (
+            // eslint-disable-next-line @next/next/no-img-element
+            <img
+              src={previewUrl}
+              alt="카드 미리보기"
+              className="h-full w-full object-cover"
+              onLoad={() => setLoading(false)}
+              onError={() => setLoading(false)}
+            />
+          ) : null}
+          {loading ? (
+            <div className="absolute inset-0 flex items-center justify-center text-sm text-white/70">
+              렌더링 중…
+            </div>
+          ) : null}
+        </div>
+
+        <button
+          onClick={download}
+          disabled={!text.trim() || downloading}
+          className="h-12 rounded-full bg-foreground font-semibold text-background disabled:opacity-40"
+        >
+          {downloading ? "준비 중…" : "PNG 다운로드 (1080×1350)"}
+        </button>
+
+        <ReelsPanel cardUrl={previewUrl} namePrefix={`cartaviva_${lang}`} />
+        </section>
+
+        <section className="flex flex-col gap-4">
+          <div className="hidden lg:block">
+            <StatusPanel openOnDesktop />
           </div>
-        ) : null}
+          <BatchPanel style={style} bgVersion={bgVersion} />
+          <BgPanel info={bgInfo} onChanged={setBgInfo} />
+          <PromptsPanel info={bgInfo} />
+        </section>
       </div>
-
-      <button
-        onClick={download}
-        disabled={!text.trim() || downloading}
-        className="h-12 rounded-full bg-foreground font-semibold text-background disabled:opacity-40"
-      >
-        {downloading ? "준비 중…" : "PNG 다운로드 (1080×1350)"}
-      </button>
-
-      <ReelsPanel cardUrl={previewUrl} namePrefix={`cartaviva_${lang}`} />
-
-      <BatchPanel style={style} bgVersion={bgVersion} />
-
-      <BgPanel info={bgInfo} onChanged={setBgInfo} />
-
-      <PromptsPanel info={bgInfo} />
-
     </main>
   );
 }

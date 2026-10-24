@@ -16,6 +16,8 @@ export type BgMode = "auto" | "gradient" | (string & {});
 
 export type QuoteInput = {
   text: string;
+  /** 보조 문구(영어 등, SPEC 5.9) */
+  sub?: string;
   author?: string;
   lang: Lang;
   tag?: string;
@@ -31,6 +33,8 @@ export type QuoteInput = {
 
 /** 실제로 쓴 배경 id 또는 gradient. 서버 렌더(scripts/ig/render.mjs)가 AI 레이블 판단에 쓴다 */
 export const BG_HEADER = "x-cartaviva-bg";
+/** 그 배경이 AI 이미지인지(1|0). 직접 찍은 사진 업로드는 0 (SPEC 5.10) */
+export const BG_AI_HEADER = "x-cartaviva-bg-ai";
 
 const bgCache = new Map<string, Promise<string | null>>();
 
@@ -75,6 +79,7 @@ function loadBackground(url: string): Promise<string | null> {
 export async function renderQuote(
   {
     text,
+    sub,
     author,
     lang,
     tag,
@@ -88,6 +93,7 @@ export async function renderQuote(
 ): Promise<ImageResponse> {
   const body = text.trim().slice(0, 300) || " ";
   const by = (author ?? "").trim().slice(0, 60);
+  const second = (sub ?? "").trim().slice(0, 200);
   let picked = null;
   if (bg !== "gradient") {
     const all = await allBackgrounds(bgVersion);
@@ -98,7 +104,7 @@ export async function renderQuote(
   const latin = FONT_FAMILY[style.font];
 
   const [fonts, background] = await Promise.all([
-    loadFonts(lang, { 700: body + WATERMARK, 400: by ? `— ${by}` : "" }, latin),
+    loadFonts(lang, { 700: body + WATERMARK, 400: (by ? `— ${by}` : "") + second }, latin),
     picked ? loadBackground(picked.url) : null,
   ]);
 
@@ -106,6 +112,7 @@ export async function renderQuote(
     (
       <QuoteCard
         text={body}
+        sub={second || undefined}
         author={by || undefined}
         lang={lang}
         fontFamily={fontStack(lang, latin).map((f) => `"${f}"`).join(", ")}
@@ -117,7 +124,11 @@ export async function renderQuote(
       width: CARD_WIDTH,
       height: CARD_HEIGHT,
       fonts,
-      headers: { ...headers, [BG_HEADER]: background && picked ? picked.id : "gradient" },
+      headers: {
+        ...headers,
+        [BG_HEADER]: background && picked ? picked.id : "gradient",
+        [BG_AI_HEADER]: background && picked && picked.ai ? "1" : "0",
+      },
     },
   );
 }

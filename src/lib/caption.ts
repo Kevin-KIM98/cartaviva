@@ -30,32 +30,57 @@ function toHashtag(s: string): string {
 export type CaptionOptions = {
   /** 해시태그 개수. ZIP 캡션은 10, API 게시용은 5 (AUTOMATION.md 작업 2) */
   maxTags?: number;
+  /** AI 배경이면 AI 라벨 줄. 직접 찍은 사진 배경이면 false (SPEC 5.10) */
+  ai?: boolean;
 };
+
+/** 캡션의 AI 라벨 줄을 알아보는 문구(게시 스크립트가 사진 배경일 때 지운다) */
+export const AI_LABEL_TEXTS = Object.values(AI_LABEL);
 
 export const ZIP_MAX_TAGS = 10;
 export const API_MAX_TAGS = 5;
 
-/** tag 열 + 언어별 고정 태그, 중복 제거 후 maxTags개(기본 10) */
+/** 두 언어 고정 태그를 번갈아 (SPEC 5.9) */
+function interleave(a: string[], b: string[]): string[] {
+  const out: string[] = [];
+  for (let i = 0; i < Math.max(a.length, b.length); i++) {
+    if (a[i]) out.push(a[i]);
+    if (b[i]) out.push(b[i]);
+  }
+  return out;
+}
+
+/** tag 열 + 언어별 고정 태그(보조 언어가 있으면 번갈아), 중복 제거 후 maxTags개(기본 10) */
 export function hashtags(
-  p: Pick<Phrase, "tag" | "lang">,
+  p: Pick<Phrase, "tag" | "lang" | "subLang">,
   { maxTags = ZIP_MAX_TAGS }: CaptionOptions = {},
 ): string[] {
-  const all = [...p.tag.split(/[\s,;|]+/), ...BASE_TAGS[p.lang]]
+  const base = p.subLang && p.subLang !== p.lang ? interleave(BASE_TAGS[p.lang], BASE_TAGS[p.subLang]) : BASE_TAGS[p.lang];
+  const all = [...p.tag.split(/[\s,;|]+/), ...base]
     .map(toHashtag)
     .filter(Boolean);
   return Array.from(new Set(all)).slice(0, maxTags).map((t) => `#${t}`);
 }
 
-/** 해시태그를 뺀 본문(문구 / 작가 / CTA / AI 라벨). 발행 대장의 caption 칸 */
-export function captionBody(p: Phrase): string {
-  return [p.text, p.author ? `— ${p.author}` : "", "", CTA[p.lang], "", AI_LABEL[p.lang]]
-    .filter((line, i, a) => !(line === "" && a[i - 1] === ""))
-    .join("\n")
-    .trim();
+/**
+ * 해시태그를 뺀 본문. 발행 대장의 caption 칸.
+ * 문구(+보조 문구, 작가) / CTA(+보조 언어 CTA) / AI 라벨 — 묶음 사이에 빈 줄 (SPEC 5.9)
+ */
+export function captionBody(p: Phrase, { ai = true }: CaptionOptions = {}): string {
+  const sub = p.sub && p.subLang && p.subLang !== p.lang ? p.subLang : null;
+  const blocks = [
+    [p.text, sub ? p.sub : "", p.author ? `— ${p.author}` : ""],
+    [CTA[p.lang], sub ? CTA[sub] : ""],
+    [ai ? [AI_LABEL[p.lang], ...(sub ? [AI_LABEL[sub]] : [])].join(" · ") : ""],
+  ];
+  return blocks
+    .map((lines) => lines.filter(Boolean).join("\n"))
+    .filter(Boolean)
+    .join("\n\n");
 }
 
 export function buildCaption(p: Phrase, opts: CaptionOptions = {}): string {
-  return `${captionBody(p)}\n\n${hashtags(p, opts).join(" ")}`.trim() + "\n";
+  return `${captionBody(p, opts)}\n\n${hashtags(p, opts).join(" ")}`.trim() + "\n";
 }
 
 /** SPEC 5.5 series 슬러그 */

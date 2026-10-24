@@ -92,7 +92,9 @@ const posts = readPosts();
 const now = Date.now();
 const parse = (s) => Date.parse(`${(s ?? "").replace(" ", "T")}:00+09:00`);
 const phraseRows = readPhraseRows();
-const firstText = new Map(phraseRows.map((p) => [p.id, p.text]));
+// 같은 id의 첫 행(보통 es)만
+const firstText = new Map();
+for (const p of phraseRows) if (!firstText.has(p.id)) firstText.set(p.id, p.text);
 const queueIds = existsSync(Q) ? readdirSync(Q).filter((f) => f.endsWith(".json") && f !== "check.json").map((f) => f.slice(0, -5)) : [];
 const bgAuto = readJson("data/bg-auto.json", { slots: {} });
 const logLines = existsSync(path.join(Q, "_log.md"))
