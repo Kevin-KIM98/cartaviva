@@ -171,5 +171,4 @@ jobs:
           GITHUB_TOKEN: ${{ github.token }}
           NODE_OPTIONS: --experimental-strip-types --no-warnings
         run: |
-          git pull -q --rebase origin main 2>/dev/null || true
           node scripts/ig/status.mjs || echo "상태 갱신 실패(게시와 무관)"
