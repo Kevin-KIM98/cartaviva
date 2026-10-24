@@ -8,6 +8,7 @@ export async function GET(req: Request) {
     {
       text: searchParams.get("text") ?? "",
       sub: searchParams.get("sub") ?? "",
+      sub2: searchParams.get("sub2") ?? "",
       author: searchParams.get("author") ?? "",
       lang: normalizeLang(searchParams.get("lang")),
       tag: searchParams.get("tag") ?? "",

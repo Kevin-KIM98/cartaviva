@@ -59,6 +59,7 @@ export function planCards(post, phrases, base, bgVersion = "", avoid = []) {
       {
         text: p.text,
         sub: p.sub,
+        sub2: p.sub2,
         author: p.author,
         lang: normalizeLang(post.lang || p.lang),
         tag: post.tag || p.tag,

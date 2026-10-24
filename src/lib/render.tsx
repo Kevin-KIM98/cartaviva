@@ -18,6 +18,8 @@ export type QuoteInput = {
   text: string;
   /** 보조 문구(영어 등, SPEC 5.9) */
   sub?: string;
+  /** 보조 문구 2(한국어 등) */
+  sub2?: string;
   author?: string;
   lang: Lang;
   tag?: string;
@@ -80,6 +82,7 @@ export async function renderQuote(
   {
     text,
     sub,
+    sub2,
     author,
     lang,
     tag,
@@ -94,6 +97,7 @@ export async function renderQuote(
   const body = text.trim().slice(0, 300) || " ";
   const by = (author ?? "").trim().slice(0, 60);
   const second = (sub ?? "").trim().slice(0, 200);
+  const third = (sub2 ?? "").trim().slice(0, 200);
   let picked = null;
   if (bg !== "gradient") {
     const all = await allBackgrounds(bgVersion);
@@ -104,7 +108,7 @@ export async function renderQuote(
   const latin = FONT_FAMILY[style.font];
 
   const [fonts, background] = await Promise.all([
-    loadFonts(lang, { 700: body + WATERMARK, 400: (by ? `— ${by}` : "") + second }, latin),
+    loadFonts(lang, { 700: body + WATERMARK, 400: (by ? `— ${by}` : "") + second + third }, latin),
     picked ? loadBackground(picked.url) : null,
   ]);
 
@@ -113,6 +117,7 @@ export async function renderQuote(
       <QuoteCard
         text={body}
         sub={second || undefined}
+        sub2={third || undefined}
         author={by || undefined}
         lang={lang}
         fontFamily={fontStack(lang, latin).map((f) => `"${f}"`).join(", ")}

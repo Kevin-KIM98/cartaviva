@@ -11,6 +11,9 @@ export type Phrase = {
   /** 보조 문구(같은 id의 다른 언어 행, SPEC 5.9) */
   sub?: string;
   subLang?: Lang;
+  /** 보조 문구 2(한국어 등) */
+  sub2?: string;
+  sub2Lang?: Lang;
 };
 
 /** RFC 4180 CSV: 따옴표 안의 쉼표·줄바꿈, "" 이스케이프 지원 */
@@ -77,14 +80,30 @@ export function parsePhrases(input: string): Phrase[] {
     .filter((p) => p.text !== "");
 }
 
+/** 보조 언어 기본값: 영어 → 한국어 (SPEC 5.9) */
+export const SUB_LANGS: Lang[] = ["en", "ko"];
+
 /**
- * 같은 id의 main 언어 행과 sub 언어 행을 한 장으로 합친다 (SPEC 5.9, 기본 ES+EN).
- * 짝이 된 sub 행은 빠지고, 짝 없는 행은 그대로 남는다.
+ * 같은 id의 main 언어 행에 보조 언어 행(최대 2개)을 붙여 한 장으로 합친다 (SPEC 5.9, 기본 ES+EN+KO).
+ * 붙은 보조 행은 빠지고, 짝 없는 행은 그대로 남는다.
  */
-export function pairBilingual(phrases: Phrase[], main: Lang = "es", subLang: Lang = "en"): Phrase[] {
-  const subs = new Map(phrases.filter((p) => p.lang === subLang).map((p) => [p.id, p]));
-  const mains = new Set(phrases.filter((p) => p.lang === main && subs.has(p.id)).map((p) => p.id));
+export function pairBilingual(phrases: Phrase[], main: Lang = "es", subLangs: Lang[] = SUB_LANGS): Phrase[] {
+  const mainIds = new Set(phrases.filter((p) => p.lang === main).map((p) => p.id));
+  const byLang = new Map(subLangs.map((l) => [l, new Map(phrases.filter((p) => p.lang === l).map((p) => [p.id, p]))]));
   return phrases
-    .filter((p) => !(p.lang === subLang && mains.has(p.id)))
-    .map((p) => (p.lang === main && subs.has(p.id) ? { ...p, sub: subs.get(p.id)!.text, subLang } : p));
+    .filter((p) => !(subLangs.includes(p.lang) && p.lang !== main && mainIds.has(p.id)))
+    .map((p) => {
+      if (p.lang !== main) return p;
+      const found = subLangs.flatMap((l) => {
+        const row = byLang.get(l)?.get(p.id);
+        return row ? [{ text: row.text, lang: l }] : [];
+      });
+      return {
+        ...p,
+        sub: found[0]?.text,
+        subLang: found[0]?.lang,
+        sub2: found[1]?.text,
+        sub2Lang: found[1]?.lang,
+      };
+    });
 }
