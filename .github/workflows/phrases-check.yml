@@ -1,0 +1,22 @@
+name: Phrases check
+# SPEC 5.19: 문구는 자동 생성만, 중복은 합칠 수 없게. data/phrases.csv 가 바뀌는 PR·main 푸시마다
+# check-phrases(해시 중복·120자·hash 칸 불일치 = 실패)를 돌린다. 실패하면 PR을 머지하지 말 것.
+on:
+  pull_request:
+    paths: ["data/phrases.csv"]
+  push:
+    branches: [main]
+    paths: ["data/phrases.csv"]
+permissions: {contents: read}
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env:
+      NODE_OPTIONS: --experimental-strip-types --no-warnings
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: {node-version: "22"}
+      - name: check-phrases
+        run: node scripts/ig/check-phrases.mjs

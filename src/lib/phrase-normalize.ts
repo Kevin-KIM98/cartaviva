@@ -1,4 +1,4 @@
-// 문구 정규화 (SPEC 5.6·5.7). 브라우저(추천 문구 중복 표시)·서버·scripts 공용이라 import 없이 둔다.
+// 문구 정규화 (SPEC 5.6·5.7). 서버·scripts 공용, import 없이 둔다.
 
 /** 라틴 악센트만 떼고(é→e, ñ→n) 일본어 탁점 등은 NFC로 되돌려 유지 */
 export function stripAccents(s: string): string {
