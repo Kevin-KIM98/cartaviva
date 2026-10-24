@@ -5,6 +5,7 @@ import { BatchPanel } from "@/app/batch-panel";
 import { BgPanel, type BgInfo } from "@/app/bg-panel";
 import { PromptsPanel } from "@/app/prompts-panel";
 import { ReelsPanel } from "@/app/reels-panel";
+import { StatusPanel } from "@/app/status-panel";
 import { StylePanel } from "@/app/style-panel";
 import { cardUrl, saveBlob } from "@/lib/batch";
 import { LANGS, type Lang } from "@/lib/i18n";
@@ -90,6 +91,8 @@ export default function Home() {
         {/* 배포 확인용: 머지 후 안내받은 커밋 번호와 같으면 새 버전 (SPEC 5.5.1) */}
         <p className="text-xs opacity-50">{process.env.NEXT_PUBLIC_APP_VERSION}</p>
       </header>
+
+      <StatusPanel />
 
       <label className="flex flex-col gap-1 text-sm">
         문구
