@@ -27,7 +27,7 @@ const phrase = {
   tag: post.tag || first.tag,
   subLang: first.subLang ? normalizeLang(first.subLang) : undefined,
 };
-if (force || !post.caption) post.caption = captionBody(phrase);
+if (force || !post.caption) post.caption = captionBody(phrase, { kind: post.kind === "carousel" ? "carousel" : "single" });
 if (force || !post.hashtags) post.hashtags = hashtags(phrase, { maxTags: API_MAX_TAGS }).join(" ");
 writePosts(posts);
 console.log(`${post.caption}\n\n${post.hashtags}`);

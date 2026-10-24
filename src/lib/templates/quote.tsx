@@ -1,6 +1,13 @@
 import type { Lang } from "@/lib/i18n";
 import { DEFAULT_STYLE, type CardStyle } from "@/lib/style";
 
+/** 워터마크 = 계정 핸들. 공유·스크린샷으로 퍼질 때 계정을 찾아오게 (SPEC 5.14) */
+export const BRAND_HANDLE = "@cartaviva_frases";
+
+/** 캐러셀 첫 장·마지막 장 안내 문구 (Latin-1 글자만: 모든 라틴 폰트에 있음) */
+export const SWIPE_CUE = "Desliza »";
+export const SAVE_CUE = "Guárdala · Compártela";
+
 export const CARD_WIDTH = 1080;
 export const CARD_HEIGHT = 1350;
 
@@ -35,6 +42,9 @@ export type QuoteProps = {
   sub?: string;
   /** 보조 문구 2(한국어 등, SPEC 5.9) */
   sub2?: string;
+  /** 캐러셀 위치(1부터)와 전체 장수. 있으면 쪽수·안내 문구 표시 (SPEC 5.14) */
+  page?: number;
+  total?: number;
   author?: string;
   lang: Lang;
   fontFamily: string;
@@ -47,6 +57,8 @@ export function QuoteCard({
   text,
   sub,
   sub2,
+  page,
+  total,
   author,
   lang,
   fontFamily,
@@ -63,6 +75,12 @@ export function QuoteCard({
     width: CARD_WIDTH,
     height: CARD_HEIGHT,
   } as const;
+  const carousel = Boolean(page && total && total > 1);
+  const cue = carousel ? (page === 1 ? SWIPE_CUE : page === total ? SAVE_CUE : "") : "";
+  // 쪽수는 위쪽, 로고와 겹치지 않는 쪽 / 안내 문구는 아래쪽, 로고 반대편
+  const pagePos = { top: m / 2, ...(style.logo === "tr" ? { left: m } : { right: m }) };
+  const cuePos = { bottom: m / 2, ...(style.logo === "bl" ? { right: m } : { left: m }) };
+  const chrome = (opacity: number) => `rgba(245,241,234,${opacity})`;
   const logoPos = {
     ...(style.logo[0] === "t" ? { top: m / 2 } : { bottom: m / 2 }),
     ...(style.logo[1] === "l" ? { left: m } : { right: m }),
@@ -202,13 +220,44 @@ export function QuoteCard({
             position: "absolute",
             ...logoPos,
             display: "flex",
-            fontSize: 24,
+            fontSize: 26,
             fontWeight: 700,
-            letterSpacing: "0.3em",
+            letterSpacing: "0.06em",
             color: `rgba(245,241,234,${style.logoOpacity / 100})`,
           }}
         >
-          CARTAVIVA
+          {BRAND_HANDLE}
+        </div>
+      ) : null}
+      {carousel ? (
+        <div
+          style={{
+            position: "absolute",
+            ...pagePos,
+            display: "flex",
+            fontSize: 26,
+            fontWeight: 400,
+            padding: "6px 16px",
+            borderRadius: 999,
+            backgroundColor: "rgba(0,0,0,0.35)",
+            color: chrome(0.85),
+          }}
+        >
+          {`${page}/${total}`}
+        </div>
+      ) : null}
+      {cue ? (
+        <div
+          style={{
+            position: "absolute",
+            ...cuePos,
+            display: "flex",
+            fontSize: 28,
+            fontWeight: 700,
+            color: chrome(0.9),
+          }}
+        >
+          {cue}
         </div>
       ) : null}
     </div>
