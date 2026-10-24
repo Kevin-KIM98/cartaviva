@@ -61,7 +61,11 @@ git checkout data/posts.json   # 임시 항목 되돌리기
 - `out/`은 커밋하지 않는다(.gitignore)
 - 스타일 프리셋 이름은 `src/lib/style.ts`의 `STYLE_PRESETS`
 
-## 배경 자동 생성 (SPEC 5.4.1)
+## 배경 보충 (SPEC 5.4.1)
+- **지금 방식(무료)**: Google Flow에서 4:5 배경을 만들어 앱 **배경 관리 → 그룹의 "새 칸" → 올리기**. 글자·사람·워터마크·로고가 없는 이미지만. "새 칸"을 누르면 그 칸용 프롬프트가 복사됨
+- 자동 생성(아래)은 결제 연결 전까지 주간 예약이 꺼져 있음
+
+### 자동 생성 (결제 연결 시)
 - GitHub Secrets에 `GEMINI_API_KEY`(Google AI Studio → Get API key) 추가. `BLOB_READ_WRITE_TOKEN`, Variable `CARTAVIVA_URL`은 게시와 같이 씀
 - Actions → **BG generate** → Run workflow(dry_run 체크)로 계획 확인 → 체크 해제하고 실행하면 최대 8장 생성·검사·업로드
 - 로컬: `export NODE_OPTIONS="--experimental-strip-types --no-warnings"; node scripts/bg/plan.mjs > /tmp/plan.json; python3 tools/bg_generate.py run /tmp/plan.json --dry-run`
