@@ -4,7 +4,6 @@ import { useCallback, useEffect, useMemo, useState } from "react";
 import { BenchmarkPanel } from "@/app/benchmark-panel";
 import { BgPanel, type BgInfo } from "@/app/bg-panel";
 import { PromptsPanel } from "@/app/prompts-panel";
-import { ReelsPanel } from "@/app/reels-panel";
 import { StatusPanel } from "@/app/status-panel";
 import { StylePanel } from "@/app/style-panel";
 import { cardUrl, saveBlob } from "@/lib/batch";
@@ -226,7 +225,6 @@ export default function Home() {
           {downloading ? "준비 중…" : "PNG 다운로드 (1080×1350)"}
         </button>
 
-        <ReelsPanel cardUrl={previewUrl} namePrefix={`cartaviva_${lang}`} />
         </section>
 
         <section className="flex flex-col gap-4">

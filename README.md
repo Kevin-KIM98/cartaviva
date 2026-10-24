@@ -26,7 +26,6 @@ npm run dev
   3. **Deployments → 최신 배포 ⋯ → Redeploy**
 - 저장소 파일로 넣을 수도 있음: `public/bg/`에 JPEG + `data/bg-cache.json` 항목 추가 후 커밋
 - PWA 아이콘을 바꾸려면 `node scripts/make-icons.mjs`
-- 릴스 MP4 변환은 첫 사용 때 unpkg CDN에서 ffmpeg core(~31MB)를 받음(SPEC 5.5.2)
 
 ## 인스타 자동 게시 — 로컬 시험 (docs/AUTOMATION.md)
 Node 22.6+(타입 제거 실행), Python 3 + Pillow(`pip install pillow`) 필요.
