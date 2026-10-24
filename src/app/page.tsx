@@ -9,7 +9,6 @@ import { StatusPanel } from "@/app/status-panel";
 import { StylePanel } from "@/app/style-panel";
 import { cardUrl, saveBlob } from "@/lib/batch";
 import type { PhraseBankItem } from "@/lib/ig-status";
-import { normalizePhrase } from "@/lib/phrase-normalize";
 import { loadLastStyle, loadStyleMode, saveLastStyle, saveStyleMode } from "@/lib/presets";
 import { autoPresetKey, DEFAULT_STYLE, resolveStyle, type CardStyle, type StyleMode } from "@/lib/style";
 
@@ -91,50 +90,11 @@ export default function Home() {
         // 추천을 못 받아도 직접 입력으로 동작
       });
   }, [applyPhrase]);
-  const [markNote, setMarkNote] = useState("");
-  // 앱에서 만든 카드를 직접 올렸으면 표시 → 자동 게시·추천에서 빠진다 (SPEC 5.19)
-  async function markManual() {
-    if (!pickedId) return;
-    let pw = "";
-    try {
-      pw = localStorage.getItem("cartaviva.adminPassword") ?? "";
-    } catch {
-      // 저장소가 막혀 있으면 매번 묻는다
-    }
-    if (!pw) pw = window.prompt("관리자 비밀번호") ?? "";
-    if (!pw) return;
-    try {
-      const res = await fetch("/api/suggestions", {
-        method: "POST",
-        headers: { "content-type": "application/json", "x-admin-password": pw },
-        body: JSON.stringify({ id: pickedId }),
-      });
-      const j = (await res.json()) as { error?: string };
-      if (!res.ok) throw new Error(j.error ?? `HTTP ${res.status}`);
-      try {
-        localStorage.setItem("cartaviva.adminPassword", pw);
-      } catch {
-        // 저장 못 해도 동작
-      }
-      const id = pickedId;
-      setBank((prev) => prev.map((b) => (b.id === id ? { ...b, status: "used", manual: true } : b)));
-      setMarkNote(`#${id} 직접 올림으로 표시했어요. 자동 게시·추천에서 빠져요.`);
-      nextPhrase();
-    } catch (err) {
-      setMarkNote(err instanceof Error ? err.message : String(err));
-    }
-  }
-
   function nextPhrase() {
     if (!fresh.length) return;
     const i = fresh.findIndex((b) => b.id === pickedId);
     applyPhrase(fresh[(i + 1) % fresh.length]);
   }
-  // 직접 쓴 문구가 은행의 다른 문구와 같으면 알려 준다(정규화 비교)
-  const duplicate = useMemo(() => {
-    const n = normalizePhrase(text);
-    return n ? bank.find((b) => b.id !== pickedId && normalizePhrase(b.es) === n) : undefined;
-  }, [bank, text, pickedId]);
 
   // 마지막 스타일 복원·자동 저장 (마운트 후에만 localStorage 접근)
   useEffect(() => {
@@ -187,29 +147,21 @@ export default function Home() {
 
         <section className="flex flex-col gap-4">
           <h2 className="hidden text-lg font-bold lg:block">카드 만들기</h2>
-        <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-[var(--line)] p-3 text-sm">
-          <span className="min-w-0">
-            <b>추천 문구</b>{" "}
-            <span className="muted">
-              {fresh.length
-                ? pickedId
-                  ? `#${pickedId} · 미사용 ${fresh.length}개 중`
-                  : `미사용 ${fresh.length}개`
-                : bank.length
-                  ? "미사용 문구가 없어요(매일 기획이 채워요)"
-                  : "불러오는 중이거나 아직 없어요"}
+        {/* 문구는 자동 생성된 문구 은행에서만 (SPEC 5.18·5.19). 화면에서 직접 쓰지 않는다 */}
+        <div className="flex flex-col gap-3 rounded-xl border border-[var(--line)] p-3">
+          <div className="flex flex-wrap items-center justify-between gap-2 text-sm">
+            <span className="min-w-0">
+              <b>추천 문구</b>{" "}
+              <span className="muted">
+                {fresh.length
+                  ? pickedId
+                    ? `#${pickedId} · 미사용 ${fresh.length}개`
+                    : `미사용 ${fresh.length}개`
+                  : bank.length
+                    ? "미사용 문구가 없어요(자동 생성이 채워요)"
+                    : "불러오는 중이에요"}
+              </span>
             </span>
-          </span>
-          <span className="flex gap-2">
-            <button
-              type="button"
-              onClick={markManual}
-              disabled={!pickedId}
-              title="이 카드를 인스타에 직접 올렸으면 눌러 주세요"
-              className="h-9 rounded-full border border-[var(--line)] px-3 text-sm disabled:opacity-40"
-            >
-              ✅ 직접 올림
-            </button>
             <button
               type="button"
               onClick={nextPhrase}
@@ -218,54 +170,23 @@ export default function Home() {
             >
               🔀 다른 문구
             </button>
-          </span>
-          {markNote ? <span className="w-full text-xs">{markNote}</span> : null}
+          </div>
+          <dl className="flex flex-col gap-2 text-sm">
+            {(
+              [
+                ["스페인어", text, "text-base font-semibold"],
+                ["영어", sub, ""],
+                ["한국어", sub2, ""],
+              ] as const
+            ).map(([label, value, cls]) => (
+              <div key={label} className="flex flex-col">
+                <dt className="muted text-xs">{label}</dt>
+                <dd className={cls}>{value || "—"}</dd>
+              </div>
+            ))}
+          </dl>
+          <p className="muted text-xs">문구는 매일·매주 자동 생성되고, 기존 문구와 겹치면 생성 단계에서 걸러져요.</p>
         </div>
-
-        <label className="flex flex-col gap-1 text-sm">
-          스페인어 문구(본문)
-          <textarea
-            value={text}
-            onChange={(e) => {
-              setText(e.target.value);
-              setPickedId(null);
-            }}
-            rows={4}
-            maxLength={300}
-            className="rounded-lg border border-black/15 bg-transparent p-3 text-base dark:border-white/20"
-            placeholder="카드에 들어갈 문구"
-          />
-          <span className="flex justify-between text-xs">
-            <span className="text-amber-600 dark:text-amber-400">
-              {duplicate ? `이미 있는 문구예요(#${duplicate.id}). 다른 문구를 써 주세요.` : ""}
-            </span>
-            <span className="muted">{text.length}/300</span>
-          </span>
-        </label>
-
-        <label className="flex flex-col gap-1 text-sm">
-          영어 문구(보조) <span className="muted text-xs">스페인어 아래 작게 들어가요. 비우면 한 언어만</span>
-          <textarea
-            value={sub}
-            onChange={(e) => setSub(e.target.value)}
-            rows={2}
-            maxLength={200}
-            className="rounded-lg border border-black/15 bg-transparent p-3 text-base dark:border-white/20"
-            placeholder="English line (optional)"
-          />
-        </label>
-
-          <label className="flex flex-col gap-1 text-sm">
-            한국어 문구(보조 2) <span className="muted text-xs">영어 아래 작게 들어가요. 비우면 빠져요</span>
-            <textarea
-              value={sub2}
-              onChange={(e) => setSub2(e.target.value)}
-              rows={2}
-              maxLength={200}
-              className="rounded-lg border border-black/15 bg-transparent p-3 text-base dark:border-white/20"
-              placeholder="한국어 문구 (선택)"
-            />
-          </label>
 
         <StylePanel
           style={style}

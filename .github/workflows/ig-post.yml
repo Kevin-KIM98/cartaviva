@@ -109,17 +109,6 @@ jobs:
         with: {node-version: "22", cache: npm}
       - name: node deps
         run: npm ci --no-audit --no-fund
-      - name: sync manual-used (앱 "직접 올림" → 문구 used, SPEC 5.19)
-        if: github.ref == 'refs/heads/main'
-        run: |
-          node scripts/ig/sync-manual.mjs
-          if ! git diff --quiet data/phrases.csv; then
-            git config user.name "ig-bot"
-            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-            git add data/phrases.csv
-            git commit -q -m "chore: 앱에서 직접 올린 문구 사용됨 반영"
-            for i in 1 2 3; do git pull -q --rebase origin main && git push -q origin HEAD:main && break; sleep 5; done
-          fi
       - uses: actions/setup-python@v5
         if: steps.due.outputs.n != '0'
         with: {python-version: "3.11"}
