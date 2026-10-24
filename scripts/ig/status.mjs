@@ -184,6 +184,22 @@ const status = {
   },
 };
 
+// 문구 은행: 앱 "추천 문구"와 중복 표시에 쓴다 (SPEC 5.18). 최근 400개 id
+{
+  const inPost = new Set(posts.flatMap((p) => p.phrase_ids ?? []));
+  const byId = new Map();
+  for (const r of phraseRows) {
+    const it = byId.get(r.id) ?? { id: r.id, es: "", en: "", ko: "", tag: "", status: "", inPost: inPost.has(r.id) };
+    if (r.lang === "es" || r.lang === "en" || r.lang === "ko") it[r.lang] = r.text;
+    if (r.lang === "es" || !it.tag) {
+      it.tag = r.tag;
+      it.status = r.status;
+    }
+    byId.set(r.id, it);
+  }
+  status.phraseBank = [...byId.values()].slice(-400);
+}
+
 status.usage = {
   actions: await actionsUsage(),
   instagramQuota: status.account && "quotaUsage" in status.account ? status.account.quotaUsage : null,

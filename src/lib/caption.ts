@@ -90,7 +90,8 @@ export function captionBody(p: Phrase, { ai = true, kind }: CaptionOptions = {})
   const cta = (l: Lang) => (kind === "carousel" ? (CTA_CAROUSEL[l] ?? CTA[l]) : CTA[l]);
   const blocks = [
     // 한국어(보조 2)는 문구만 싣고 CTA·AI 라벨은 ES·EN만
-    [p.text, sub ? p.sub : "", p.sub2 ?? "", p.author ? `— ${p.author}` : ""],
+    // 작가가 브랜드명이면 줄을 뺀다(CTA에 핸들이 있음, SPEC 5.18)
+    [p.text, sub ? p.sub : "", p.sub2 ?? "", p.author && !/^cartaviva$/i.test(p.author) ? `— ${p.author}` : ""],
     // 자동 게시(kind 있음)만 댓글·태그 유도 한 줄
     [kind && p.lang === "es" ? QUESTION[kind] : "", cta(p.lang), sub ? cta(sub) : ""],
     [ai ? [AI_LABEL[p.lang], ...(sub ? [AI_LABEL[sub]] : [])].join(" · ") : ""],

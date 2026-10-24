@@ -2,15 +2,9 @@
 // 정규화 = 소문자 → 악센트 제거 → 구두점·공백 제거, 그 결과의 SHA-1.
 
 import { createHash } from "node:crypto";
+import { normalizePhrase, stripAccents } from "./phrase-normalize.ts";
 
-/** 라틴 악센트만 떼고(é→e, ñ→n) 일본어 탁점 등은 NFC로 되돌려 유지 */
-function stripAccents(s: string): string {
-  return s.normalize("NFD").replace(/[̀-ͯ]/g, "").normalize("NFC");
-}
-
-export function normalizePhrase(text: string): string {
-  return stripAccents(text.toLowerCase()).replace(/[^\p{L}\p{N}]/gu, "");
-}
+export { normalizePhrase };
 
 export function phraseHash(text: string): string {
   return createHash("sha1").update(normalizePhrase(text)).digest("hex");

@@ -99,7 +99,8 @@ export async function renderQuote(
   headers?: Record<string, string>,
 ): Promise<ImageResponse> {
   const body = text.trim().slice(0, 300) || " ";
-  const by = (author ?? "").trim().slice(0, 60);
+  // 작가가 브랜드명이면 줄을 빼고 워터마크 핸들로 대신한다 (SPEC 5.18)
+  const by = (author ?? "").trim().replace(/^cartaviva$/i, "").slice(0, 60);
   const second = (sub ?? "").trim().slice(0, 200);
   const third = (sub2 ?? "").trim().slice(0, 200);
   let picked = null;
