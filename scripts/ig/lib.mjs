@@ -33,6 +33,21 @@ export function writePhraseRows(rows, file = PHRASES_CSV) {
   writeFileSync(file, lines.join("\n") + "\n");
 }
 
+/** 문구 행 찾기: 같은 id가 언어별로 여러 행일 수 있다(SPEC 5.9). lang 행이 없으면 그 id의 첫 행 */
+export function phraseRow(rows, id, lang) {
+  return rows.find((r) => r.id === id && r.lang === lang) ?? (lang ? undefined : rows.find((r) => r.id === id));
+}
+
+/** 게시물의 카드 한 장 문구: 본문(post.lang) + 보조(post.sub_lang, 기본 en) */
+export function cardPhrase(rows, post, id) {
+  const lang = post.lang || "es";
+  const main = phraseRow(rows, id, lang) ?? phraseRow(rows, id);
+  if (!main) return null;
+  const subLang = post.sub_lang ?? "en";
+  const sub = subLang && subLang !== main.lang ? phraseRow(rows, id, subLang) : undefined;
+  return { ...main, sub: sub?.text, subLang: sub ? subLang : undefined };
+}
+
 export function readPosts(file = POSTS_JSON) {
   return JSON.parse(readFileSync(file, "utf8"));
 }

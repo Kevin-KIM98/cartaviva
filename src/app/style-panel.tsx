@@ -49,7 +49,7 @@ function Slider({
     <label className="flex flex-col gap-1 text-sm">
       <span className="flex justify-between">
         {label}
-        <span className="opacity-60">{display ?? `${value}${unit}`}</span>
+        <span className="muted">{display ?? `${value}${unit}`}</span>
       </span>
       <input
         type="range"
@@ -102,8 +102,8 @@ export function StylePanel({
   const autoSize = style.size === 0;
 
   return (
-    <details className="rounded-xl border border-black/10 p-3 dark:border-white/15">
-      <summary className="cursor-pointer font-semibold">스타일</summary>
+    <details className="card">
+      <summary>스타일</summary>
 
       <div className="mt-3 flex flex-col gap-4">
         <div className="flex flex-col gap-1 text-sm">
@@ -120,7 +120,7 @@ export function StylePanel({
               </button>
             ))}
           </div>
-          <span className="text-xs opacity-60">일본어·한국어 글자는 항상 Noto Sans JP/KR</span>
+          <span className="text-xs muted">일본어·한국어 글자는 항상 Noto Sans JP/KR</span>
         </div>
 
         <div className="flex flex-col gap-2">
@@ -235,7 +235,7 @@ export function StylePanel({
                   <button
                     type="button"
                     onClick={() => remove(n)}
-                    className="text-xs opacity-60"
+                    className="text-xs muted"
                     aria-label={`${n} 삭제`}
                   >
                     삭제
@@ -244,7 +244,7 @@ export function StylePanel({
               ))}
             </ul>
           ) : (
-            <span className="text-xs opacity-60">저장된 프리셋 없음</span>
+            <span className="text-xs muted">저장된 프리셋 없음</span>
           )}
           {note ? <span className="text-xs opacity-70">{note}</span> : null}
         </div>

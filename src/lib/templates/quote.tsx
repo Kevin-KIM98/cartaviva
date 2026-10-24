@@ -6,18 +6,33 @@ export const CARD_HEIGHT = 1350;
 
 const CJK = /[぀-ヿ㐀-鿿가-힯＀-￯]/;
 
-/** 글자 수 기준 48~96px. CJK 글자는 폭이 넓어 2자로 센다. */
-export function quoteFontSize(text: string): number {
+function weightedLength(text: string): number {
   let len = 0;
   for (const ch of text) len += CJK.test(ch) ? 2 : 1;
+  return len;
+}
+
+/**
+ * 글자 수 기준 48~96px. CJK 글자는 폭이 넓어 2자로 센다.
+ * 보조 문구(SPEC 5.9)가 있으면 그 절반 길이를 더해 본문을 줄인다.
+ */
+export function quoteFontSize(text: string, sub = ""): number {
+  const len = weightedLength(text) + weightedLength(sub) / 2;
   const min = 48, max = 96, short = 24, long = 220;
   if (len <= short) return max;
   if (len >= long) return min;
   return Math.round(max - ((len - short) / (long - short)) * (max - min));
 }
 
+/** 보조 문구 = 본문의 50% (30~46px) */
+export function subFontSize(main: number): number {
+  return Math.max(30, Math.min(46, Math.round(main * 0.5)));
+}
+
 export type QuoteProps = {
   text: string;
+  /** 보조 문구(영어 등, SPEC 5.9) */
+  sub?: string;
   author?: string;
   lang: Lang;
   fontFamily: string;
@@ -28,13 +43,14 @@ export type QuoteProps = {
 
 export function QuoteCard({
   text,
+  sub,
   author,
   lang,
   fontFamily,
   background,
   style = DEFAULT_STYLE,
 }: QuoteProps) {
-  const size = style.size || quoteFontSize(text);
+  const size = style.size || quoteFontSize(text, sub);
   const m = style.margin;
   const layer = {
     position: "absolute",
@@ -108,6 +124,7 @@ export function QuoteCard({
           style={{
             flex: 1,
             display: "flex",
+            flexDirection: "column",
             alignItems: "center",
             justifyContent: "center",
           }}
@@ -126,6 +143,33 @@ export function QuoteCard({
           >
             {text}
           </div>
+          {sub ? (
+            // satori는 Fragment 자식을 가로로 놓으므로 세로 상자로 감싼다
+            <div style={{ display: "flex", flexDirection: "column", alignItems: "center" }}>
+              <div
+                style={{
+                  display: "flex",
+                  width: 72,
+                  height: 2,
+                  margin: `${Math.round(size * 0.55)}px 0`,
+                  backgroundColor: "rgba(245,241,234,0.45)",
+                }}
+              />
+              <div
+                style={{
+                  display: "flex",
+                  textAlign: "center",
+                  justifyContent: "center",
+                  fontSize: subFontSize(size),
+                  fontWeight: 400,
+                  lineHeight: 1.35,
+                  color: "rgba(245,241,234,0.85)",
+                }}
+              >
+                {sub}
+              </div>
+            </div>
+          ) : null}
         </div>
         {author ? (
           <div

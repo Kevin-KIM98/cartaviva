@@ -62,7 +62,8 @@ export async function POST(req: Request) {
   if (buf.byteLength > MAX_UPLOAD_BYTES) return deny(413, "2MB 이하 JPEG만 올릴 수 있어요.");
   if (!(buf[0] === 0xff && buf[1] === 0xd8 && buf[2] === 0xff)) return deny(415, "JPEG가 아니에요.");
   try {
-    await uploadBackground(g.id, buf);
+    // photo=1: 직접 찍은 사진(AI 아님) → 이 배경을 쓴 게시물은 AI 레이블 없음 (SPEC 5.10)
+    await uploadBackground(g.id, buf, new URL(req.url).searchParams.get("photo") === "1");
   } catch (err) {
     return deny(502, `저장하지 못했어요: ${err instanceof Error ? err.message : String(err)}`);
   }

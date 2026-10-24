@@ -2,7 +2,7 @@
 
 import { useMemo, useRef, useState } from "react";
 import { MAX_ROWS, planBatch, runBatch, saveBlob, type BatchItem } from "@/lib/batch";
-import { parsePhrases } from "@/lib/csv";
+import { pairBilingual, parsePhrases } from "@/lib/csv";
 import { LANGS, type Lang } from "@/lib/i18n";
 import type { CardStyle } from "@/lib/style";
 
@@ -11,12 +11,16 @@ export function BatchPanel({ style, bgVersion }: { style: CardStyle; bgVersion: 
   const [csv, setCsv] = useState("");
   // 꺼 둔 언어만 기억 → CSV를 바꿔도 새로 생긴 언어는 기본 포함
   const [off, setOff] = useState<Set<Lang>>(new Set());
+  // SPEC 5.9: 같은 id의 ES·EN 행을 한 장으로(기본 켬)
+  const [pair, setPair] = useState(true);
   const [progress, setProgress] = useState<{ done: number; total: number } | null>(null);
   const [failed, setFailed] = useState<BatchItem[]>([]);
   const [message, setMessage] = useState("");
   const abortRef = useRef<AbortController | null>(null);
 
-  const phrases = useMemo(() => parsePhrases(csv), [csv]);
+  const parsed = useMemo(() => parsePhrases(csv), [csv]);
+  const phrases = useMemo(() => (pair ? pairBilingual(parsed) : parsed), [parsed, pair]);
+  const paired = phrases.filter((p) => p.sub).length;
   const counts = useMemo(() => {
     const c = new Map<Lang, number>();
     for (const p of phrases) c.set(p.lang, (c.get(p.lang) ?? 0) + 1);
@@ -86,9 +90,9 @@ export function BatchPanel({ style, bgVersion }: { style: CardStyle; bgVersion: 
   const tooMany = items.length > MAX_ROWS;
 
   return (
-    <section className="mt-4 flex flex-col gap-3 border-t border-black/10 pt-6 dark:border-white/15">
+    <section className="card flex flex-col gap-3">
       <h2 className="text-lg font-bold">CSV 일괄 생성</h2>
-      <p className="text-xs opacity-60">
+      <p className="muted text-sm">
         열: id, lang, text, author, tag, series · 위 스타일이 그대로 적용돼요
       </p>
 
@@ -148,6 +152,20 @@ export function BatchPanel({ style, bgVersion }: { style: CardStyle; bgVersion: 
           </div>
         </div>
       ) : null}
+
+      <label className="flex items-start gap-2 text-sm">
+        <input
+          type="checkbox"
+          checked={pair}
+          disabled={running}
+          onChange={(e) => setPair(e.target.checked)}
+          className="mt-1"
+        />
+        <span>
+          ES+EN 한 장으로 합치기
+          <span className="muted block text-xs">같은 id의 스페인어·영어 행을 한 카드에 (합친 카드 {paired}장)</span>
+        </span>
+      </label>
 
       <p className="text-sm">
         카드 {items.length}장
