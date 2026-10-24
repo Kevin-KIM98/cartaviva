@@ -51,7 +51,7 @@ export function planCards(post, phrases, base, bgVersion = "", avoid = []) {
   if (post.style && !(post.style in STYLE_PRESETS)) throw new Error(`모르는 style: ${post.style}`);
   if (post.collab) throw new Error("콜라보 게시는 지원하지 않음(작업 5)");
   const style = stylePreset(post.style);
-  return ids.map((pid) => {
+  return ids.map((pid, i) => {
     const p = cardPhrase(phrases, post, pid);
     if (!p) throw new Error(`data/phrases.csv 에 문구 id '${pid}' 가 없음`);
     // 캐러셀은 같은 태그·같은 배경으로 통일: 태그는 게시물 것, 자동 선택 기준은 게시물 id
@@ -60,6 +60,9 @@ export function planCards(post, phrases, base, bgVersion = "", avoid = []) {
         text: p.text,
         sub: p.sub,
         sub2: p.sub2,
+        // 캐러셀 쪽수·첫 장 "Desliza »"·마지막 장 저장 안내 (SPEC 5.14)
+        page: ids.length > 1 ? i + 1 : undefined,
+        total: ids.length > 1 ? ids.length : undefined,
         author: p.author,
         lang: normalizeLang(post.lang || p.lang),
         tag: post.tag || p.tag,

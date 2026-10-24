@@ -6,9 +6,8 @@ import { allBackgrounds } from "@/lib/bg-store";
 import { LOCAL_BG, pickBackgroundItem } from "@/lib/higgsfield";
 import type { Lang } from "@/lib/i18n";
 import { DEFAULT_STYLE, FONT_FAMILY, type CardStyle } from "@/lib/style";
-import { CARD_HEIGHT, CARD_WIDTH, QuoteCard } from "@/lib/templates/quote";
+import { BRAND_HANDLE, CARD_HEIGHT, CARD_WIDTH, QuoteCard, SAVE_CUE, SWIPE_CUE } from "@/lib/templates/quote";
 
-const WATERMARK = "CARTAVIVA";
 const MAX_BG_BYTES = 8 * 1024 * 1024;
 
 /** auto = 태그로 자동 선택, gradient = 그라데이션, 그 밖 = 배경 id 지정(없는 id면 auto) */
@@ -20,6 +19,9 @@ export type QuoteInput = {
   sub?: string;
   /** 보조 문구 2(한국어 등) */
   sub2?: string;
+  /** 캐러셀 위치·전체 장수 (SPEC 5.14) */
+  page?: number;
+  total?: number;
   author?: string;
   lang: Lang;
   tag?: string;
@@ -83,6 +85,8 @@ export async function renderQuote(
     text,
     sub,
     sub2,
+    page,
+    total,
     author,
     lang,
     tag,
@@ -108,7 +112,14 @@ export async function renderQuote(
   const latin = FONT_FAMILY[style.font];
 
   const [fonts, background] = await Promise.all([
-    loadFonts(lang, { 700: body + WATERMARK, 400: (by ? `— ${by}` : "") + second + third }, latin),
+    loadFonts(
+      lang,
+      {
+        700: body + BRAND_HANDLE + SWIPE_CUE + SAVE_CUE,
+        400: (by ? `— ${by}` : "") + second + third + "0123456789/",
+      },
+      latin,
+    ),
     picked ? loadBackground(picked.url) : null,
   ]);
 
@@ -118,6 +129,8 @@ export async function renderQuote(
         text={body}
         sub={second || undefined}
         sub2={third || undefined}
+        page={page}
+        total={total}
         author={by || undefined}
         lang={lang}
         fontFamily={fontStack(lang, latin).map((f) => `"${f}"`).join(", ")}

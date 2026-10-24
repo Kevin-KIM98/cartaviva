@@ -115,7 +115,7 @@ cartaviva/
   | `overlay` | 0~80 (%) | 45 | **배경 이미지에만** 적용하는 검정 오버레이. 그라데이션 배경엔 적용 안 함. 성능 때문에 단색(그라데이션 오버레이는 장당 +0.25초) |
   | `radius` | 0~120 (px) | 0 | 카드 모서리. 바깥은 투명 PNG |
   | `margin` | 48~160 (px) | 96 | 안전 여백 |
-  | `logo` | `tl` \| `tr` \| `bl` \| `br` | `br` | 워터마크 위치. 로고 파일이 생기기 전까지 "CARTAVIVA" 글자 |
+  | `logo` | `tl` \| `tr` \| `bl` \| `br` | `br` | 워터마크 위치. 로고 파일이 생기기 전까지 계정 핸들 `@cartaviva_frases` 글자(5.14) |
   | `logoOpacity` | 0~100 (%) | 45 | 0이면 숨김 |
 - 프리셋: 이름 붙여 localStorage에 저장·불러오기·삭제. 마지막 스타일은 자동 저장. 저장 실패(사파리 비공개 모드 등)해도 동작
 
@@ -316,6 +316,15 @@ cartaviva/
 
 ### 5.13 앱 화면 정리 (2026-10-25)
 - CSV 일괄 생성(ZIP) 패널과 `/api/phrases`를 앱에서 뺀다(영주 결정: 자동 게시로 대체). 5.5의 브라우저 배치는 더 이상 화면에 없다
+
+### 5.14 바이럴 점검 반영 (2026-10-25)
+- **워터마크 = 계정 핸들 `@cartaviva_frases`**(5.3의 "CARTAVIVA" 글자 대체). 스크린샷·스토리 공유로 퍼질 때 계정을 찾아오게. 위치·투명도는 스타일 그대로
+- **캐러셀 표시**(1.5 자동 넘버링): `/api/card` `page`·`total`(2~10) → 위쪽에 `n/전체` 쪽수(로고와 다른 쪽), 첫 장 아래 "Desliza »"(넘겨 보기), 마지막 장 아래 "Guárdala · Compártela"(저장·공유). `render.mjs`가 캐러셀이면 자동으로 붙인다
+- **캡션**(자동 게시, `captionBody(p, { kind })`):
+  - 댓글·태그 유도 한 줄(스페인어): 단일 "¿A quién se la dedicarías? Etiquétala 👇", 캐러셀 "¿Cuál es la tuya? Cuéntanos en comentarios 👇"
+  - 캐러셀 CTA: "Desliza, guarda la que más te llegue…" / "Swipe, save your favorite…"
+- **API 해시태그 5개**(스페인어 본문): 주제 태그 + #frases + #reflexiones + (#quotes 또는 #frasesbonitas) + #frasesquesuenan. 초대형 태그만 몰리지 않게 중간 크기·시리즈 태그를 섞는다(ZIP 10개 규칙은 그대로)
+- 점검했지만 바꾸지 않은 것: 게시 시각(멕시코시티 전날 18:30 = 저녁 반응 시간대, 벤치마크 결과로 조정), 하루 1건·24시간 2건 한도, 릴스(음악을 API로 붙일 수 없어 사진·캐러셀 유지)
 
 ---
 

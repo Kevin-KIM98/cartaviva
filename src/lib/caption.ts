@@ -8,6 +8,18 @@ const CTA: Record<Lang, string> = {
   ko: "저장하고 오늘 이 말이 필요한 사람에게 공유해 주세요 💛 팔로우 @cartaviva_frases",
 };
 
+// 캐러셀은 넘겨 보고 저장하게 (SPEC 5.14)
+const CTA_CAROUSEL: Partial<Record<Lang, string>> = {
+  es: "Desliza, guarda la que más te llegue y compártela con quien la necesite 💛 Síguenos en @cartaviva_frases",
+  en: "Swipe, save your favorite and share it with someone who needs it 💛 Follow @cartaviva_frases",
+};
+
+// 댓글·태그를 부르는 한 줄 (스페인어만, SPEC 5.14)
+const QUESTION = {
+  single: "¿A quién se la dedicarías? Etiquétala 👇",
+  carousel: "¿Cuál es la tuya? Cuéntanos en comentarios 👇",
+} as const;
+
 // SPEC 5.6 AI 라벨
 const AI_LABEL: Record<Lang, string> = {
   es: "Imagen generada con IA",
@@ -32,6 +44,8 @@ export type CaptionOptions = {
   maxTags?: number;
   /** AI 배경이면 AI 라벨 줄. 직접 찍은 사진 배경이면 false (SPEC 5.10) */
   ai?: boolean;
+  /** 게시 형식. 캐러셀이면 넘겨 보기 CTA (SPEC 5.14). 없으면 기존 ZIP 캡션 그대로 */
+  kind?: "single" | "carousel";
 };
 
 /** 캡션의 AI 라벨 줄을 알아보는 문구(게시 스크립트가 사진 배경일 때 지운다) */
@@ -55,6 +69,11 @@ export function hashtags(
   p: Pick<Phrase, "tag" | "lang" | "subLang">,
   { maxTags = ZIP_MAX_TAGS }: CaptionOptions = {},
 ): string[] {
+  // API 게시(5개 이하, 스페인어): 주제 + 중간 크기 스페인어 2개 + 영어 1개(보조가 영어일 때) + 시리즈 태그 (SPEC 5.14)
+  if (maxTags <= 5 && p.lang === "es") {
+    const curated = [...p.tag.split(/[\s,;|]+/), "frases", "reflexiones", p.subLang === "en" ? "quotes" : "frasesbonitas", "frasesquesuenan"];
+    return Array.from(new Set(curated.map(toHashtag).filter(Boolean))).slice(0, maxTags).map((t) => `#${t}`);
+  }
   const base = p.subLang && p.subLang !== p.lang ? interleave(BASE_TAGS[p.lang], BASE_TAGS[p.subLang]) : BASE_TAGS[p.lang];
   const all = [...p.tag.split(/[\s,;|]+/), ...base]
     .map(toHashtag)
@@ -66,12 +85,14 @@ export function hashtags(
  * 해시태그를 뺀 본문. 발행 대장의 caption 칸.
  * 문구(+영어·한국어 보조, 작가) / CTA(+영어 CTA) / AI 라벨 — 묶음 사이에 빈 줄 (SPEC 5.9)
  */
-export function captionBody(p: Phrase, { ai = true }: CaptionOptions = {}): string {
+export function captionBody(p: Phrase, { ai = true, kind }: CaptionOptions = {}): string {
   const sub = p.sub && p.subLang && p.subLang !== p.lang ? p.subLang : null;
+  const cta = (l: Lang) => (kind === "carousel" ? (CTA_CAROUSEL[l] ?? CTA[l]) : CTA[l]);
   const blocks = [
     // 한국어(보조 2)는 문구만 싣고 CTA·AI 라벨은 ES·EN만
     [p.text, sub ? p.sub : "", p.sub2 ?? "", p.author ? `— ${p.author}` : ""],
-    [CTA[p.lang], sub ? CTA[sub] : ""],
+    // 자동 게시(kind 있음)만 댓글·태그 유도 한 줄
+    [kind && p.lang === "es" ? QUESTION[kind] : "", cta(p.lang), sub ? cta(sub) : ""],
     [ai ? [AI_LABEL[p.lang], ...(sub ? [AI_LABEL[sub]] : [])].join(" · ") : ""],
   ];
   return blocks
