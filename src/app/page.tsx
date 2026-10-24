@@ -8,7 +8,8 @@ import { ReelsPanel } from "@/app/reels-panel";
 import { StatusPanel } from "@/app/status-panel";
 import { StylePanel } from "@/app/style-panel";
 import { cardUrl, saveBlob } from "@/lib/batch";
-import { LANGS, type Lang } from "@/lib/i18n";
+import type { PhraseBankItem } from "@/lib/ig-status";
+import { normalizePhrase } from "@/lib/phrase-normalize";
 import { loadLastStyle, loadStyleMode, saveLastStyle, saveStyleMode } from "@/lib/presets";
 import { autoPresetKey, DEFAULT_STYLE, resolveStyle, type CardStyle, type StyleMode } from "@/lib/style";
 
@@ -17,8 +18,12 @@ export default function Home() {
   // 보조 문구(영어, SPEC 5.9). 비우면 한 언어만
   const [sub, setSub] = useState("Music says what the heart keeps quiet.");
   const [sub2, setSub2] = useState("음악은 마음이 삼킨 말을 대신 들려줘요.");
-  const [author, setAuthor] = useState("CARTAVIVA");
-  const [lang, setLang] = useState<Lang>("es");
+  // 작가 줄은 쓰지 않는다(워터마크 핸들로 대신, SPEC 5.18). 언어는 스페인어 본문 고정
+  const author = "";
+  const lang = "es";
+  // 추천 문구(문구 은행, SPEC 5.18)
+  const [bank, setBank] = useState<PhraseBankItem[]>([]);
+  const [pickedId, setPickedId] = useState<string | null>(null);
   const [previewUrl, setPreviewUrl] = useState("");
   const [loading, setLoading] = useState(true);
   const [downloading, setDownloading] = useState(false);
@@ -63,6 +68,39 @@ export default function Home() {
     document.addEventListener("visibilitychange", onVisible);
     return () => document.removeEventListener("visibilitychange", onVisible);
   }, [loadBackgrounds]);
+
+  // 추천 문구: 아직 기획·게시에 안 쓴 자체 문구(ES·EN·KO 묶음)
+  const fresh = useMemo(() => bank.filter((b) => b.es && !b.inPost && b.status !== "used"), [bank]);
+  const applyPhrase = useCallback((b: PhraseBankItem) => {
+    setText(b.es);
+    setSub(b.en);
+    setSub2(b.ko);
+    setPickedId(b.id);
+  }, []);
+  useEffect(() => {
+    fetch("/api/suggestions", { cache: "no-store" })
+      .then((r) => r.json())
+      .then((j: { items?: PhraseBankItem[] }) => {
+        const items = j.items ?? [];
+        setBank(items);
+        // 처음 열 때 샘플 대신 미사용 문구 하나로 시작
+        const first = items.find((b) => b.es && !b.inPost && b.status !== "used");
+        if (first) applyPhrase(first);
+      })
+      .catch(() => {
+        // 추천을 못 받아도 직접 입력으로 동작
+      });
+  }, [applyPhrase]);
+  function nextPhrase() {
+    if (!fresh.length) return;
+    const i = fresh.findIndex((b) => b.id === pickedId);
+    applyPhrase(fresh[(i + 1) % fresh.length]);
+  }
+  // 직접 쓴 문구가 은행의 다른 문구와 같으면 알려 준다(정규화 비교)
+  const duplicate = useMemo(() => {
+    const n = normalizePhrase(text);
+    return n ? bank.find((b) => b.id !== pickedId && normalizePhrase(b.es) === n) : undefined;
+  }, [bank, text, pickedId]);
 
   // 마지막 스타일 복원·자동 저장 (마운트 후에만 localStorage 접근)
   useEffect(() => {
@@ -115,17 +153,48 @@ export default function Home() {
 
         <section className="flex flex-col gap-4">
           <h2 className="hidden text-lg font-bold lg:block">카드 만들기</h2>
+        <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-[var(--line)] p-3 text-sm">
+          <span className="min-w-0">
+            <b>추천 문구</b>{" "}
+            <span className="muted">
+              {fresh.length
+                ? pickedId
+                  ? `#${pickedId} · 미사용 ${fresh.length}개 중`
+                  : `미사용 ${fresh.length}개`
+                : bank.length
+                  ? "미사용 문구가 없어요(매일 기획이 채워요)"
+                  : "불러오는 중이거나 아직 없어요"}
+            </span>
+          </span>
+          <button
+            type="button"
+            onClick={nextPhrase}
+            disabled={!fresh.length}
+            className="h-9 rounded-full bg-foreground px-4 text-sm font-semibold text-background disabled:opacity-40"
+          >
+            🔀 다른 문구
+          </button>
+        </div>
+
         <label className="flex flex-col gap-1 text-sm">
-          문구
+          스페인어 문구(본문)
           <textarea
             value={text}
-            onChange={(e) => setText(e.target.value)}
+            onChange={(e) => {
+              setText(e.target.value);
+              setPickedId(null);
+            }}
             rows={4}
             maxLength={300}
             className="rounded-lg border border-black/15 bg-transparent p-3 text-base dark:border-white/20"
             placeholder="카드에 들어갈 문구"
           />
-          <span className="muted self-end text-xs">{text.length}/300</span>
+          <span className="flex justify-between text-xs">
+            <span className="text-amber-600 dark:text-amber-400">
+              {duplicate ? `이미 있는 문구예요(#${duplicate.id}). 다른 문구를 써 주세요.` : ""}
+            </span>
+            <span className="muted">{text.length}/300</span>
+          </span>
         </label>
 
         <label className="flex flex-col gap-1 text-sm">
@@ -151,32 +220,6 @@ export default function Home() {
               placeholder="한국어 문구 (선택)"
             />
           </label>
-
-        <div className="flex gap-2">
-          <label className="flex flex-1 flex-col gap-1 text-sm">
-            작가
-            <input
-              value={author}
-              onChange={(e) => setAuthor(e.target.value)}
-              maxLength={60}
-              className="rounded-lg border border-black/15 bg-transparent p-3 text-base dark:border-white/20"
-            />
-          </label>
-          <label className="flex w-24 flex-col gap-1 text-sm">
-            언어
-            <select
-              value={lang}
-              onChange={(e) => setLang(e.target.value as Lang)}
-              className="rounded-lg border border-black/15 bg-transparent p-3 text-base dark:border-white/20"
-            >
-              {LANGS.map((l) => (
-                <option key={l} value={l}>
-                  {l.toUpperCase()}
-                </option>
-              ))}
-            </select>
-          </label>
-        </div>
 
         <StylePanel
           style={style}

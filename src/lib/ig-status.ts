@@ -65,6 +65,19 @@ export type RunInfo = {
   url: string;
 };
 
+/** id 하나 = 스페인어·영어·한국어 묶음 */
+export type PhraseBankItem = {
+  id: string;
+  es: string;
+  en: string;
+  ko: string;
+  tag: string;
+  /** data/phrases.csv status (new | used) */
+  status: string;
+  /** 발행 대장(기획·게시)에 이미 들어간 문구 */
+  inPost: boolean;
+};
+
 export type IgStatus = {
   updatedAt: string;
   source: { workflow: string; url: string };
@@ -89,6 +102,8 @@ export type IgStatus = {
   } | null;
   phrases: { total: number; unused: number };
   backgrounds: { autoSlots: number; uploaded: number };
+  /** 문구 은행 (SPEC 5.18). 예전 상태 파일엔 없음 */
+  phraseBank?: PhraseBankItem[];
   /** 무료 사용량 (SPEC 5.16). 예전 상태 파일엔 없음 */
   usage?: {
     actions: { month: string; minutes: number; runs: number; limit: number } | null;
