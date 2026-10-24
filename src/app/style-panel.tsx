@@ -8,8 +8,12 @@ import {
   FONTS,
   LOGO_POSITIONS,
   RANGES,
+  STYLE_PRESET_LABELS,
+  STYLE_PRESETS,
   type CardStyle,
   type LogoPosition,
+  type StyleMode,
+  type StylePresetKey,
 } from "@/lib/style";
 
 const LOGO_LABELS: Record<LogoPosition, string> = {
@@ -63,12 +67,22 @@ function Slider({
   );
 }
 
-/** SPEC 5.3 스타일 패널 */
+/**
+ * SPEC 5.3·5.17 스타일 패널: 기본은 "자동 추천". 프리셋 칩 몇 개 + 세부 조정(접힘).
+ * style = 지금 카드에 쓰이는 스타일, 세부 조정을 건드리면 "직접" 모드가 된다.
+ */
 export function StylePanel({
   style,
+  mode,
+  autoKey,
+  onMode,
   onChange,
 }: {
   style: CardStyle;
+  mode: StyleMode;
+  /** 자동 추천이 지금 고른 프리셋 */
+  autoKey: StylePresetKey;
+  onMode: (m: StyleMode) => void;
   onChange: (s: CardStyle) => void;
 }) {
   const [presets, setPresets] = useState<Presets>({});
@@ -100,11 +114,40 @@ export function StylePanel({
   }
 
   const autoSize = style.size === 0;
+  const current =
+    mode === "auto"
+      ? `자동 추천 · ${STYLE_PRESET_LABELS[autoKey].name}`
+      : mode === "custom"
+        ? "직접 조정"
+        : STYLE_PRESET_LABELS[mode].name;
 
   return (
     <details className="card">
-      <summary>스타일</summary>
+      <summary>
+        스타일 <span className="muted text-sm font-normal">· {current}</span>
+      </summary>
 
+      <div className="mt-3 flex flex-col gap-3">
+        <div className="flex flex-wrap gap-2">
+          <button type="button" onClick={() => onMode("auto")} className={chip(mode === "auto")}>
+            ✨ 자동 추천
+          </button>
+          {(Object.keys(STYLE_PRESETS) as StylePresetKey[]).map((k) => (
+            <button key={k} type="button" onClick={() => onMode(k)} className={chip(mode === k)}>
+              {STYLE_PRESET_LABELS[k].name}
+            </button>
+          ))}
+        </div>
+        <p className="muted text-sm">
+          {mode === "auto"
+            ? `문구 길이·주제를 보고 골라요. 지금: ${STYLE_PRESET_LABELS[autoKey].name} — ${STYLE_PRESET_LABELS[autoKey].desc}`
+            : mode === "custom"
+              ? "세부 조정에서 직접 바꾼 스타일이에요. 자동 추천을 누르면 되돌아가요."
+              : STYLE_PRESET_LABELS[mode].desc}
+        </p>
+
+      <details className="rounded-xl border border-[var(--line)] p-3">
+        <summary className="cursor-pointer text-sm font-semibold">세부 조정 (직접 바꾸기)</summary>
       <div className="mt-3 flex flex-col gap-4">
         <div className="flex flex-col gap-1 text-sm">
           폰트
@@ -248,6 +291,8 @@ export function StylePanel({
           )}
           {note ? <span className="text-xs opacity-70">{note}</span> : null}
         </div>
+      </div>
+      </details>
       </div>
     </details>
   );

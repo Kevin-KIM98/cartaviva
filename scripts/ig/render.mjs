@@ -9,7 +9,7 @@ import { mkdirSync, rmSync, writeFileSync } from "node:fs";
 import path from "node:path";
 import { cardUrl } from "../../src/lib/card-query.ts";
 import { normalizeLang } from "../../src/lib/i18n.ts";
-import { STYLE_PRESETS, stylePreset } from "../../src/lib/style.ts";
+import { autoPresetKey, STYLE_PRESETS, stylePreset } from "../../src/lib/style.ts";
 import { cardPhrase, findPost, readPhraseRows, readPosts, ROOT } from "./lib.mjs";
 
 export const BG_HEADER = "x-cartaviva-bg";
@@ -48,9 +48,15 @@ export function planCards(post, phrases, base, bgVersion = "", avoid = []) {
   if (post.kind === "single" && ids.length !== 1) throw new Error(`single 은 카드 1장 (지금 ${ids.length})`);
   if (post.kind === "carousel" && (ids.length < 2 || ids.length > 10)) throw new Error(`carousel 은 2~10장 (지금 ${ids.length})`);
   if (!["single", "carousel"].includes(post.kind)) throw new Error(`kind 는 single | carousel (지금 ${post.kind})`);
-  if (post.style && !(post.style in STYLE_PRESETS)) throw new Error(`모르는 style: ${post.style}`);
+  if (post.style && post.style !== "auto" && !(post.style in STYLE_PRESETS)) throw new Error(`모르는 style: ${post.style}`);
   if (post.collab) throw new Error("콜라보 게시는 지원하지 않음(작업 5)");
-  const style = stylePreset(post.style);
+  // style 비었거나 "auto" → 첫 장 문구·태그로 자동 추천(캐러셀 전 장 같은 스타일, SPEC 5.17)
+  let style;
+  if (post.style && post.style !== "auto") style = stylePreset(post.style);
+  else {
+    const first = cardPhrase(phrases, post, ids[0]);
+    style = stylePreset(autoPresetKey(first?.text ?? "", post.tag ?? "", first?.sub ?? ""));
+  }
   return ids.map((pid, i) => {
     const p = cardPhrase(phrases, post, pid);
     if (!p) throw new Error(`data/phrases.csv 에 문구 id '${pid}' 가 없음`);
