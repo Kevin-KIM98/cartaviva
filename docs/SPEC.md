@@ -11,7 +11,7 @@
 |---|---|---|
 | 앱/프로젝트명 | **CARTAVIVA** (까르타비바) | 스페인어 carta(카드·편지) + viva(살아있는). 도메인·핸들 확보 쉬움 |
 | GitHub 저장소 | `Kevin-KIM98/cartaviva` | private 로 시작 |
-| 인스타그램 계정 | **@cartaviva.es** (1순위) | 스페인어권 타깃. 예비: `@cartaviva_frases`, `@cartaviva.latam` |
+| 인스타그램 계정 | **@cartaviva_frases** (2026-10-24 개설 확정) | 스페인어권 타깃. 1순위 `@cartaviva.es`는 사용 불가였음. 캡션 CTA(`src/lib/caption.ts`)도 이 핸들 |
 | 콘텐츠 시리즈명 | *Frases que suenan* ("울리는 문구") | SOUNDCINÉ 음악과 연결 |
 | 대안 후보 | FRASEO / VERSOLAB / LUMICARTA | 핸들 점유 시 순서대로 시도 |
 
@@ -318,7 +318,7 @@ ffmpeg.wasm으로 선택한 PNG를 5초 MP4(줌인 1.05배)로 변환하는 버�
 
 ---
 
-## 8. 인스타그램 계정 생성 절차 (@cartaviva.es)
+## 8. 인스타그램 계정 생성 절차 (@cartaviva_frases)
 
 1. 인스타 앱 → 새 계정 → 이메일은 채널 전용 주소 사용(개인 계정과 분리)
 2. 사용자명 `cartaviva.es` → 점유 시 `cartaviva_frases` → `cartaviva.latam`
