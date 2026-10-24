@@ -333,7 +333,7 @@ cartaviva/
   - IG metrics 매일 ≈ 30분, IG benchmark 매주 ≈ 4분, BG generate 예약 꺼짐(5.4.1)
 - **Vercel Hobby**: 앱에 영향 없는 커밋은 배포하지 않는다(`vercel.json` `ignoreCommand` → `scripts/vercel-ignore.sh`)
   - 배포하는 변경: `src/`·`public/`·`package*.json`·`next.config.ts`·`tsconfig.json`·`postcss.config.mjs`·`vercel.json`·`data/bg-cache.json`·`data/benchmark/accounts.json`
-  - 배포하지 않는 변경: 게시 대장·지표·벤치마크 결과·문구 CSV·문서·워크플로·스크립트(봇 커밋 대부분), `plan/*`·`report/*` 브랜치 미리보기
+  - 배포하지 않는 변경: 게시 대장·지표·벤치마크 결과·문구 CSV·문서·워크플로·스크립트(봇 커밋 대부분), `plan/*`·`report/*`·`bank/*` 브랜치 미리보기
   - 이전 커밋을 비교할 수 없으면(얕은 복제 등) 안전하게 배포한다
   - Blob: 카드 CDN 캐시(1일)·배경 목록 캐시(10분)·상태 파일 덮어쓰기로 무료 한도 안
   - Hobby는 비상업 용도 — 수익이 생기기 전에 Pro 전환 또는 문의(§10). 코드로 해결되지 않는 항목
