@@ -340,6 +340,13 @@ cartaviva/
 - **Gemini**: 결제 없는 키만(초과 시 오류, 요금 없음). **Higgsfield**: 무료 생성만. **Meta Graph API**: 무료
 - **Claude 예약 작업**: 매일 1번·매주 1번만. 요금제 사용량 안에서 돈다(추가 결제 없음)
 
+### 5.16 앱에서 무료 사용량 보기 (2026-10-25)
+- "자동 게시 현황"에 **무료 사용량** 칸: 서비스별(인스타 API·GitHub Actions·Vercel·Blob·Gemini·Higgsfield·Claude 예약 작업) 요금제·운영 규칙·현재 상태 배지
+  - 목록은 `src/lib/free-plan.ts` `FREE_SERVICES`(5.15와 같은 내용) 한 곳에서 관리
+- 측정하는 값(상태 파일 `usage`): GitHub Actions 이번 달 사용 분(추정) = 이번 달 실행마다 (끝−시작)을 분 단위 올림해 합침(건너뛴 실행 제외, 무료 2,000분 대비 막대: 50% 노랑·80% 빨강), 인스타 24시간 게시 수
+  - 결제 API는 GITHUB_TOKEN으로 볼 수 없어 추정치. Vercel·Blob·Claude 사용량은 앱에서 잴 수 없어 규칙 기준으로 표시
+- 상태 파일이 갱신될 때(예약 실행·지표·벤치마크) 함께 갱신
+
 ---
 
 ## 6. Claude Code 프롬프트 (순서대로 붙여넣기)

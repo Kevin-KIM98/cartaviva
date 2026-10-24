@@ -6,6 +6,7 @@
 import { existsSync, readFileSync, readdirSync } from "node:fs";
 import path from "node:path";
 import { put } from "@vercel/blob";
+import { ACTIONS_FREE_MINUTES } from "../../src/lib/free-plan.ts";
 import { statusPathname } from "../../src/lib/ig-status.ts";
 import { readPhraseRows, readPosts, ROOT } from "./lib.mjs";
 
@@ -48,6 +49,37 @@ async function runs() {
   } catch {
     return [];
   }
+}
+
+/**
+ * 이번 달 Actions 사용 분(추정, SPEC 5.16): 실행마다 (끝 - 시작)을 분 단위로 올림해 합친다.
+ * 결제 API는 GITHUB_TOKEN으로 볼 수 없어 실행 시간으로 계산한다.
+ */
+async function actionsUsage() {
+  if (!env.GITHUB_TOKEN || !env.GITHUB_REPOSITORY) return null;
+  const month = kst().slice(0, 7);
+  let minutes = 0;
+  let count = 0;
+  try {
+    for (let page = 1; page <= 10; page++) {
+      const res = await fetch(
+        `https://api.github.com/repos/${env.GITHUB_REPOSITORY}/actions/runs?per_page=100&page=${page}&created=%3E%3D${month}-01`,
+        { headers: { authorization: `Bearer ${env.GITHUB_TOKEN}`, accept: "application/vnd.github+json" }, signal: AbortSignal.timeout(15_000) },
+      );
+      const runs = (await res.json()).workflow_runs ?? [];
+      for (const r of runs) {
+        if (r.conclusion === "skipped") continue;
+        const start = Date.parse(r.run_started_at ?? r.created_at);
+        const end = r.status === "completed" ? Date.parse(r.updated_at) : Date.now();
+        minutes += Math.max(1, Math.ceil((end - start) / 60_000));
+        count++;
+      }
+      if (runs.length < 100) break;
+    }
+  } catch {
+    return null;
+  }
+  return { month, minutes, runs: count, limit: ACTIONS_FREE_MINUTES };
 }
 
 /** IG 계정·24시간 사용량 (토큰 있을 때만, 호출 2번) */
@@ -145,10 +177,16 @@ const status = {
   runs: await runs(),
   metrics: metrics(),
   phrases: { total: phraseRows.length, unused: phraseRows.filter((p) => p.status !== "used").length },
+  usage: null,
   backgrounds: {
     autoSlots: Object.keys(bgAuto.slots ?? {}).length,
     uploaded: Object.values(bgAuto.slots ?? {}).filter((s) => s.status === "uploaded").length,
   },
+};
+
+status.usage = {
+  actions: await actionsUsage(),
+  instagramQuota: status.account && "quotaUsage" in status.account ? status.account.quotaUsage : null,
 };
 
 if (process.argv.includes("--print") || !env.BLOB_READ_WRITE_TOKEN) {
