@@ -12,10 +12,64 @@ on:
     inputs:
       id: {description: "대장 id (비우면 대기열 전체)", required: false}
       dry_run: {description: "게시하지 않고 내용만 확인", type: boolean, default: false}
+      stage_test: {description: "렌더·JPEG·Blob 업로드/삭제만 시험(인스타 게시 없음, 커밋 없음)", type: boolean, default: false}
+      test_phrases: {description: "stage_test 에 쓸 문구 id(쉼표)", required: false, default: "001,002,003"}
 concurrency: {group: ig-post, cancel-in-progress: false}
 permissions: {contents: write}
 jobs:
+  # 수동 시험: 임시 대장 항목 cv-test 로 실제 배포 주소 렌더 → JPEG → Blob stage → 공개 URL 확인 → unstage → 삭제 확인
+  stage-test:
+    if: github.event.inputs.stage_test == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      BLOB_READ_WRITE_TOKEN: ${{ secrets.BLOB_READ_WRITE_TOKEN }}
+      CARTAVIVA_URL: ${{ vars.CARTAVIVA_URL }}
+      PHRASES: ${{ github.event.inputs.test_phrases }}
+      NODE_OPTIONS: --experimental-strip-types --no-warnings
+      TZ: Asia/Seoul
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: {node-version: "22", cache: npm}
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.11"}
+      - name: setup
+        run: |
+          npm ci --no-audit --no-fund
+          pip install -q pillow
+          [ -n "$CARTAVIVA_URL" ] || { echo "CARTAVIVA_URL 없음"; exit 1; }
+          [ -n "$BLOB_READ_WRITE_TOKEN" ] || { echo "BLOB_READ_WRITE_TOKEN 없음"; exit 1; }
+      - name: render → jpeg → stage → unstage
+        run: |
+          python3 - <<'PY'
+          import json, os
+          ids = [x.strip() for x in os.environ["PHRASES"].split(",") if x.strip()]
+          json.dump([{"id": "cv-test", "kind": "carousel" if len(ids) > 1 else "single", "lang": "es", "tag": "motivacion",
+                      "phrase_ids": ids, "style": "preset-sunset", "bg": "", "caption": "", "hashtags": "",
+                      "post_after": "2000-01-01 00:00", "status": "준비중", "url": ""}], open("data/posts.json", "w"), ensure_ascii=False)
+          PY
+          node scripts/ig/caption.mjs cv-test
+          node scripts/ig/render.mjs cv-test
+          python3 tools/to_jpeg.py out/cv-test --keep
+          cat out/cv-test/meta.json
+          node scripts/ig/blob.mjs stage cv-test
+          for u in $(python3 -c "import json;print(' '.join(json.load(open('out/cv-test/urls.json'))))"); do
+            code=$(curl -s -o /dev/null -w '%{http_code} %{content_type}' "$u"); echo "공개 확인 $code $u"
+            case "$code" in 200\ image/jpeg*) ;; *) echo "공개 URL 실패"; exit 1;; esac
+          done
+          python3 tools/ig_publish.py post cv-test --dry-run
+          node scripts/ig/blob.mjs unstage cv-test
+          node -e "import('@vercel/blob').then(async b=>{const r=await b.list({prefix:'ig/cv-test/'});console.log('삭제 후 남은 파일', r.blobs.length);process.exit(r.blobs.length?1:0)})"
+      - name: cleanup (실패해도 Blob 정리)
+        if: failure()
+        run: node scripts/ig/blob.mjs unstage cv-test || true
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: {name: cv-test-cards, path: "out/cv-test/*.jpg", if-no-files-found: ignore}
+
   post:
+    if: github.event.inputs.stage_test != 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 30
     env:
