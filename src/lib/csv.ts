@@ -1,4 +1,5 @@
-import { normalizeLang, type Lang } from "@/lib/i18n";
+// scripts/ig/*.mjs도 Node 타입 제거 실행으로 읽으므로 상대 경로 + .ts 확장자
+import { normalizeLang, type Lang } from "./i18n.ts";
 
 export type Phrase = {
   id: string;

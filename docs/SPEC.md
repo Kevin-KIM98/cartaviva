@@ -91,7 +91,7 @@ cartaviva/
 
 ### 5.1 입력
 - 시트 URL 붙여넣기(공개 CSV) 또는 직접 텍스트 붙여넣기(한 줄 = 한 카드)
-- 열: `id, lang, text, author, tag, series`. `lang` 미지정 시 기본 `es`
+- 열: `id, lang, text, author, tag, series`(+ 자동 게시용 `hash, status, created`, 5.7). `lang` 미지정 시 기본 `es`. 앱은 모르는 열을 무시한다
 - **언어 선택**: 한 행 = 한 언어(long 형식). 일괄 생성 화면에서 ES/EN/JA/KO 칩으로 생성할 언어를 고른다(기본: CSV에 있는 언어 전부).
   같은 `id`를 언어별 행으로 두면 언어만 바꿔 같은 디자인으로 재생성된다(1.2)
 
@@ -183,6 +183,38 @@ cartaviva/
 
 ### 5.6 안전장치
 - 중복 해시 차단, 타인 문구 금지 체크박스(원문 작성 확인), AI 라벨 문구 캡션 자동 삽입("Imagen generada con IA")
+
+### 5.7 자동 게시 데이터 (2026-10-24, [AUTOMATION.md](AUTOMATION.md))
+- **문구 해시**: `src/lib/phrase-hash.ts` — 소문자 → 라틴 악센트 제거(é→e, ñ→n) → 글자·숫자 외(구두점·공백) 제거 → SHA-1(hex)
+- **data/phrases.csv 추가 열**
+  | 열 | 값 | 비고 |
+  |---|---|---|
+  | `hash` | 정규화 SHA-1 | 비워 두면 `check-phrases.mjs --write`가 채움. 문구를 고치면 비우고 다시 |
+  | `status` | `new` \| `used` | 게시되면 `used` |
+  | `created` | `YYYY-MM-DD`(KST) | 최근 60일 비교 기준 |
+- **중복 검사** `node --experimental-strip-types scripts/ig/check-phrases.mjs [--write] [--text "후보"]`
+  - 실패: 해시가 같은 문구, 120자 초과, id 중복, hash 칸 불일치
+  - 경고: 핵심 단어(정규화한 4글자 이상, 기능어 제외) 3개 이상이 최근 60일 문구와 겹침 → 다시 쓴다
+- **발행 대장 `data/posts.json`** (배열, 들여쓰기 1칸)
+  | 필드 | 값 | 비고 |
+  |---|---|---|
+  | `id` | `cv-YYYYMMDD-a` | 대기열 파일명과 같음 |
+  | `kind` | `single` \| `carousel` | single = 카드 1장, carousel = 2~10장 |
+  | `lang` | `es` 등 | |
+  | `tag` | phrases.csv tag | 배경 그룹 결정. 캐러셀은 한 태그로 통일 |
+  | `phrase_ids` | `["101", ...]` | 카드 순서. 캐러셀 첫 장은 훅, 마지막 장은 저장·공유 유도 |
+  | `style` | `preset-*` | `src/lib/style.ts`의 `STYLE_PRESETS`. 캐러셀 전 장 같은 프리셋 |
+  | `bg` | `""` \| 배경 id \| `gradient` | 비우면 렌더 때 태그 그룹에서 직전 3개 게시물과 겹치지 않게 고름 |
+  | `caption` | 본문 | 해시태그 제외. `captionBody()`(문구·CTA·AI 라벨) |
+  | `hashtags` | `#a #b ...` | 최대 5개(`hashtags(p, { maxTags: 5 })`) |
+  | `ai_generated` | bool | AI 배경이면 true, 그라데이션이면 false. 렌더 결과로 덮어씀 |
+  | `post_after` | `YYYY-MM-DD HH:mm` (KST) | 이 시각이 지난 뒤 첫 정각 실행에서 게시 |
+  | `status` | `준비중` \| `발행완료` | 발행완료면 다시 게시하지 않음 |
+  | `url` | 게시물 링크 | 게시 후 기록 |
+  | `sponsored` | bool(선택) | true면 수익 집계 제외 |
+  | `media_id`, `published_at`, `memo` | | 게시 스크립트가 기록 |
+  - `collab` 필드는 두지 않는다(콜라보 게시 금지)
+- **캡션 해시태그 수**: `buildCaption(p, { maxTags })` — ZIP은 10(기본), API 게시는 5
 
 ---
 

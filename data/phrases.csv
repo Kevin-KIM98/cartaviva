@@ -1,6 +1,6 @@
-id,lang,text,author,tag,series
-001,es,"No esperes el momento perfecto, toma el momento y hazlo perfecto.",CARTAVIVA,motivacion,Frases que suenan
-002,es,"La música dice lo que el corazón calla.",CARTAVIVA,musica,Frases que suenan
-003,es,"Hoy es un buen día para empezar de nuevo.",CARTAVIVA,motivacion,Frases que suenan
-004,en,"Small steps every day still move you forward.",CARTAVIVA,motivation,Words that sound
-005,ja,"小さな一歩でも、毎日続ければ道になる。",CARTAVIVA,motivation,響く言葉
+id,lang,text,author,tag,series,hash,status,created
+001,es,"No esperes el momento perfecto, toma el momento y hazlo perfecto.",CARTAVIVA,motivacion,Frases que suenan,8741e9540ee4eb019f5ad1a5bc0dbb04b62f9458,new,2026-10-21
+002,es,La música dice lo que el corazón calla.,CARTAVIVA,musica,Frases que suenan,bc4f870fe009d75f7e64d3095483d0cf76a4ff7b,new,2026-10-21
+003,es,Hoy es un buen día para empezar de nuevo.,CARTAVIVA,motivacion,Frases que suenan,633066dee8f0843d4c26d367206b8f2bff5adc27,new,2026-10-21
+004,en,Small steps every day still move you forward.,CARTAVIVA,motivation,Words that sound,08e86da05154496c8b6487fcea70e5f745f25697,new,2026-10-21
+005,ja,小さな一歩でも、毎日続ければ道になる。,CARTAVIVA,motivation,響く言葉,e8656855cab0da5fd075d30e2d1a162e5823b634,new,2026-10-21
