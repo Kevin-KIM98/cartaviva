@@ -3,6 +3,8 @@
 
 명령
   models                    이 API 키로 쓸 수 있는 이미지 생성·검사 모델 목록
+  try <model> [<model> ...]  시험 1장: 모델을 순서대로 시도해 처음 성공한 모델로 1장만 만들고 멈춤
+                            (무료 사용량이 없는 모델은 오류로 끝나 비용 0) → out/bg/test.jpg, 검사 결과 출력
   run <plan.json> [--dry-run]
       plan.json(scripts/bg/plan.mjs 출력)의 칸마다 1장 생성 → 글자·사람·워터마크·로고 검사
       → 통과하면 4:5 가운데 크롭 1080×1350 JPEG → out/bg/<id>.jpg, data/bg-auto.json 에 기록
@@ -49,9 +51,9 @@ def call(method, path, body=None):
         raise ApiError(f"API 오류 {ex.code} {path.split('?')[0]}: {ex.read().decode(errors='replace')[:500]}")
 
 
-def generate(prompt):
+def generate(prompt, model=None):
     """칸당 1장. Imagen 은 4:5 가 없어 3:4 로 받아 크롭, Gemini 이미지 모델은 4:5"""
-    model = CFG["model"]
+    model = model or CFG["model"]
     if model.startswith("imagen"):
         r = call("POST", f"models/{model}:predict", {
             "instances": [{"prompt": prompt}],
@@ -113,6 +115,30 @@ def models():
             print(f"{name}  {','.join(acts)}")
 
 
+TEST_PROMPT = "still lake reflecting a lavender twilight sky, minimal, no text, no letters, no people, minimal, 4:5"
+
+
+def try_models(names):
+    """처음 성공한 모델 하나로 1장만. 실패(무료 사용량 없음 등)는 비용 없이 다음 모델로"""
+    OUT.mkdir(parents=True, exist_ok=True)
+    for name in names:
+        try:
+            card = to_card(generate(TEST_PROMPT, name))
+        except ApiError as ex:
+            print(f"  {name}: 실패 — {str(ex)[:300]}")
+            continue
+        (OUT / "test.jpg").write_bytes(card)
+        print(f"  {name}: 생성 성공 {len(card) // 1024}KB → out/bg/test.jpg")
+        try:
+            bad = check(card)
+            print(f"  검사({CFG['check_model']}): {'통과' if not bad else '탈락 ' + ','.join(bad)}")
+        except ApiError as ex:
+            print(f"  검사({CFG['check_model']}) 실패 — {str(ex)[:300]}")
+        print(f"WORKING_MODEL={name}")
+        return
+    sys.exit("모든 모델 실패 — 이 키로는 무료 이미지 생성이 안 됩니다")
+
+
 def run(plan_file, dry):
     plan = json.loads(Path(plan_file).read_text(encoding="utf-8"))
     if not plan:
@@ -152,6 +178,8 @@ if __name__ == "__main__":
     try:
         if args[:1] == ["models"]:
             models()
+        elif args[:1] == ["try"] and len(args) > 1:
+            try_models(args[1:])
         elif args[:1] == ["run"] and len(args) == 2:
             run(args[1], "--dry-run" in sys.argv)
         else:

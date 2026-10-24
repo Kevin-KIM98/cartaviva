@@ -7,11 +7,12 @@ on:
   workflow_dispatch:
     inputs:
       mode:
-        description: "run = 생성 / models = API 키로 쓸 수 있는 모델 확인(생성 안 함)"
+        description: "run = 생성 / models = 모델 확인(생성 안 함) / try = 시험 1장(업로드 안 함, 결과는 아티팩트)"
         type: choice
-        options: [run, models]
+        options: [run, models, try]
         default: run
       limit: {description: "이번 실행 최대 장수(비우면 설정값, 시험은 1)", required: false}
+      models: {description: "try 에서 순서대로 시도할 모델(공백 구분)", required: false, default: "gemini-3.1-flash-lite-image gemini-2.5-flash-image gemini-3.1-flash-image"}
       dry_run: {description: "생성하지 않고 계획만 확인", type: boolean, default: false}
 concurrency: {group: bg-generate, cancel-in-progress: false}
 permissions: {contents: write}
@@ -23,7 +24,8 @@ jobs:
       GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
       BLOB_READ_WRITE_TOKEN: ${{ secrets.BLOB_READ_WRITE_TOKEN }}
       CARTAVIVA_URL: ${{ vars.CARTAVIVA_URL }}
-      DRY: ${{ (github.event.inputs.dry_run == 'true' || github.event.inputs.mode == 'models') && '--dry-run' || '' }}
+      DRY: ${{ (github.event.inputs.dry_run == 'true' || github.event.inputs.mode == 'models' || github.event.inputs.mode == 'try') && '--dry-run' || '' }}
+      TRY_MODELS: ${{ github.event.inputs.models }}
       MODE: ${{ github.event.inputs.mode || 'run' }}
       PLAN_LIMIT: ${{ github.event.inputs.limit }}
       NODE_OPTIONS: --experimental-strip-types --no-warnings
@@ -39,6 +41,15 @@ jobs:
         run: |
           if [ -z "$GEMINI_API_KEY" ]; then echo "GEMINI_API_KEY 없음(Secrets 확인)"; exit 1; fi
           python3 tools/bg_generate.py models
+      - name: try
+        if: env.MODE == 'try'
+        run: |
+          if [ -z "$GEMINI_API_KEY" ]; then echo "GEMINI_API_KEY 없음(Secrets 확인)"; exit 1; fi
+          pip install -q pillow
+          python3 tools/bg_generate.py try $TRY_MODELS
+      - uses: actions/upload-artifact@v4
+        if: env.MODE == 'try'
+        with: {name: bg-test, path: out/bg/test.jpg, if-no-files-found: ignore}
       - name: setup
         if: env.MODE == 'run'
         run: |
