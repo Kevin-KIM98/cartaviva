@@ -222,6 +222,16 @@ cartaviva/
     `bgAvoid` = 피할 배경 id 쉼표 목록(직전 3개 게시물의 `bg_used`). 모두 피하면 남는 게 없을 때만 무시
   - 응답 헤더 `x-cartaviva-bg` = 실제로 쓴 배경 id 또는 `gradient` → `meta.json`의 `ai_generated`(그라데이션만이면 false)
   - 카드 1장 실패 시 1회 재시도, 그래도 실패하면 `tools/ig_queue/<id>.error.txt`에 사유 남기고 그 게시물 건너뜀
+- **게시** (AUTOMATION.md 작업 3): `.github/workflows/ig-post.yml` 매시 정각 + 대기열 푸시 + 수동 실행(dry_run 선택)
+  - 대기열 `tools/ig_queue/<id>.json`(내용 `{}` 또는 승인 메모) + 대장 `post_after` 지남 + `<id>.error.txt` 없음 → 게시 대상(`ig_publish.py due`)
+  - 순서: `caption.mjs`(빈 칸만 채움) → `render.mjs` → `to_jpeg.py` → `blob.mjs stage` → `ig_publish.py post --yes` → `blob.mjs unstage`(실패해도 실행)
+  - `is_ai_generated` = `meta.json`의 `ai_generated`. 캐러셀은 부모 컨테이너에만. API가 필드를 거절하면 빼고 다시 만들고 대장 memo에 "AI 레이블 수동 필요"
+  - 24시간 한도 `daily_limit`(2): 대장 `published_at` 24시간 안 건수와 API `content_publishing_limit` 중 큰 값이 한도면 `post_after`를 다음 날 같은 시각으로 미루고 exit 3
+  - 게시 후 대장 `status=발행완료, url, media_id, published_at, bg_used, ai_generated`, 문구 `status=used`, 대기열 파일 삭제, `_log.md`에 링크
+  - 실패하면 `<id>.error.txt`(그 id는 파일을 지울 때까지 건너뜀), `_log.md`에 실패 기록
+  - 점검: `tools/ig_queue/check.json` 푸시 → `_log.md`에 계정·쿼터. 로컬은 `python3 tools/ig_publish.py check [--dry-run]`
+  - `tools/ig_config.json`: `approval` = `pr`(Claude가 PR, 영주가 머지 = 승인) | `auto`(main 직행). 예약 작업(기획)이 읽는다. 게시 워크플로는 main만 본다
+  - 콜라보·스토리·릴스 게시는 지원하지 않는다(사진·캐러셀만)
 - **캡션 해시태그 수**: `buildCaption(p, { maxTags })` — ZIP은 10(기본), API 게시는 5
 
 ---

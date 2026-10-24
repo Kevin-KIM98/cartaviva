@@ -43,14 +43,21 @@ cat > data/posts.json <<'JSON'
 JSON
 
 # 3) 문구 검사 → 렌더 → JPEG → Blob(토큰 없으면 dry-run)
-node --experimental-strip-types scripts/ig/check-phrases.mjs
-node --experimental-strip-types scripts/ig/render.mjs cv-test-a   # out/cv-test-a/01~03.png + meta.json
+export NODE_OPTIONS="--experimental-strip-types --no-warnings"
+node scripts/ig/check-phrases.mjs
+node scripts/ig/caption.mjs cv-test-a                              # 빈 caption·hashtags(5개) 채우기
+node scripts/ig/render.mjs cv-test-a   # out/cv-test-a/01~03.png + meta.json
 python3 tools/to_jpeg.py out/cv-test-a                             # 01~03.jpg (품질 92)
 node scripts/ig/blob.mjs stage cv-test-a                           # BLOB_READ_WRITE_TOKEN 있으면 ig/cv-test-a/NN.jpg 공개 URL
+python3 tools/ig_publish.py post cv-test-a --dry-run              # 보낼 캡션·AI 레이블 확인(토큰 불필요)
+python3 tools/ig_publish.py check --dry-run
 node scripts/ig/blob.mjs unstage cv-test-a
 
 git checkout data/posts.json   # 임시 항목 되돌리기
 ```
+- 실제 게시는 GitHub Actions(`ig-post.yml`)가 한다. 필요한 설정: Secrets `IG_ACCESS_TOKEN`·`IG_USER_ID`·`BLOB_READ_WRITE_TOKEN`,
+  Variable `CARTAVIVA_URL`, Settings → Actions → Workflow permissions = Read and write
+- 처음 연결 점검: `tools/ig_queue/check.json`(내용 `{}`)을 main에 푸시 → `tools/ig_queue/_log.md`에 계정명·쿼터가 찍히면 완료
 - `out/`은 커밋하지 않는다(.gitignore)
 - 스타일 프리셋 이름은 `src/lib/style.ts`의 `STYLE_PRESETS`
 
