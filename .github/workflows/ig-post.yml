@@ -5,8 +5,8 @@ name: IG publish
 # 흐름: render.mjs(/api/card) → to_jpeg.py → blob.mjs stage → ig_publish.py post → blob.mjs unstage
 on:
   schedule:
-    # UTC 1·3·6·9·12시 = KST 10·12·15·18·21시
-    - cron: "0 1,3,6,9,12 * * *"
+    # UTC 1·3·6·9·12시 7분 = KST 10·12·15·18·21시 7분 (정각 지연 회피, SPEC 5.21)
+    - cron: "7 1,3,6,9,12 * * *"
   push:
     branches: [main]
     paths: ["tools/ig_queue/*.json"]

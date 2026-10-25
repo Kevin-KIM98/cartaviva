@@ -9,15 +9,25 @@
   "frases.motivacionales.diarias",
   "guillerhuerta",
   "ange__cano",
-  "puropinchipower",
-  "_memesmexico",
-  "memesgraciosos.mx"
+  "puropinchipower"
  ],
  "groups": {
-  "대형 문구": ["escritodefrases", "defreds", "frases.motivacionales.diarias"],
-  "시·감성 작가": ["elvirasastre", "miguelgane", "redry13", "unpoemaolavida"],
-  "멕시코 위로·일러스트": ["guillerhuerta", "ange__cano", "puropinchipower"],
-  "멕시코 유머·밈": ["_memesmexico", "memesgraciosos.mx"]
+  "대형 문구": [
+   "escritodefrases",
+   "defreds",
+   "frases.motivacionales.diarias"
+  ],
+  "시·감성 작가": [
+   "elvirasastre",
+   "miguelgane",
+   "redry13",
+   "unpoemaolavida"
+  ],
+  "멕시코 위로·일러스트": [
+   "guillerhuerta",
+   "ange__cano",
+   "puropinchipower"
+  ]
  },
- "note": "2026-10-25 웹 기사·인스타 주소로 확인한 계정. 패턴만 비교(문구·이미지 사용 금지). 앱에서 목록을 저장하면 앱 목록이 우선"
+ "note": "2026-10-25 웹 기사·인스타 주소로 확인한 계정. 패턴만 비교(문구·이미지 사용 금지). 앱에서 목록을 저장하면 앱 목록이 우선 · 2026-10-25 유머·밈 계정 제외(영주 지시)"
 }

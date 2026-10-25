@@ -6,7 +6,7 @@ import type { IgStatus } from "@/lib/ig-status";
 
 // 배경 관리와 같은 관리자 비밀번호 저장 키 (SPEC 5.8)
 const PW_KEY = "cartaviva.adminPassword";
-// 예약 게시 확인은 KST 10·12·15·18·21시(SPEC 5.15) → 밤사이 13시간 간격이 정상. 14시간 넘으면 경고
+// 예약 게시 확인은 KST 10·12·15·18·21시 7분(SPEC 5.15·5.21) → 밤사이 13시간 간격이 정상. 14시간 넘으면 경고
 const STALE_MS = 14 * 3600_000;
 const ACTIONS_URL = "https://github.com/Kevin-KIM98/cartaviva/actions";
 
