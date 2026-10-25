@@ -3,7 +3,7 @@
   "escritodefrases",
   "defreds",
   "elvirasastre",
-  "laesanchez",
+  "miguelgane",
   "redry13",
   "unpoemaolavida",
   "frases.motivacionales.diarias",
@@ -15,7 +15,7 @@
  ],
  "groups": {
   "대형 문구": ["escritodefrases", "defreds", "frases.motivacionales.diarias"],
-  "시·감성 작가": ["elvirasastre", "laesanchez", "redry13", "unpoemaolavida"],
+  "시·감성 작가": ["elvirasastre", "miguelgane", "redry13", "unpoemaolavida"],
   "멕시코 위로·일러스트": ["guillerhuerta", "ange__cano", "puropinchipower"],
   "멕시코 유머·밈": ["_memesmexico", "memesgraciosos.mx"]
  },
