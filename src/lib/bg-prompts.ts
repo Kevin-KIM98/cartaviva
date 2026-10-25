@@ -42,7 +42,7 @@ export const BG_PROMPTS: Record<BgGroup, string[]> = {
 export const MANUAL_SLOTS = 5;
 
 /**
- * 글자가 비치기 쉬운 사물(손편지·펼친 책)은 빈 봉투·덮인 책으로 바꿨다(2026-10-25).
+ * 글자가 비치기 쉬운 사물(손편지·펼친 책)은 빈 봉투·덮인 책으로, 로고가 찍히기 쉬운 운동화는 무지 운동화로 바꿨다(2026-10-25).
  * 6번부터 = 실사 사진풍 (SPEC 5.10 ②). 실제 장소·사물 사진처럼 보이게, 글자 들어갈 여백을 둔다.
  * 칸 n(≥6)은 PHOTO_PROMPTS[(n-6)%5] + PHOTO_VARIANTS[floor((n-6)/5)%길이]
  */
@@ -50,7 +50,7 @@ export const PHOTO_PROMPTS: Record<BgGroup, string[]> = {
   motivation: [
     "real photograph of an empty mountain road at sunrise, warm golden light, mist in the valley",
     "real photograph of a city rooftop at dawn, soft orange sky, distant skyline silhouettes",
-    "real photograph of running shoes on a wet track at early morning, low angle, soft light",
+    "real photograph of plain unbranded running shoes on a wet track at early morning, low angle, soft light",
     "real photograph of a lone tree on a hill against a clear morning sky",
     "real photograph of ocean waves at sunrise on a quiet Mexican beach, wet sand reflections",
   ],
