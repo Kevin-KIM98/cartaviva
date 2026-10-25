@@ -1,14 +1,14 @@
 {
- "updatedAt": "2026-10-25 13:10",
+ "updatedAt": "2026-10-25 13:13",
  "week": "2026-W43",
  "accounts": [
   {
    "username": "escritodefrases",
    "name": "Escrito de frases.",
-   "followers": 5586317,
+   "followers": 5586315,
    "sampled": 30,
    "postsPerWeek": 27.6,
-   "avgLikes": 10075,
+   "avgLikes": 10078,
    "avgComments": 47,
    "engagement": 0.0018,
    "formats": {
@@ -37,14 +37,14 @@
      "permalink": "https://www.instagram.com/p/DewYz_FuL_b/",
      "format": "single",
      "excerpt": "Ig:escritodefrases ",
-     "likes": 24602,
+     "likes": 24607,
      "comments": 21
     },
     {
      "permalink": "https://www.instagram.com/p/DexWNmViA7r/",
      "format": "single",
      "excerpt": "Ig:escritodefrases ",
-     "likes": 20462,
+     "likes": 20464,
      "comments": 12
     },
     {
@@ -114,7 +114,7 @@
    "followers": 598068,
    "sampled": 3,
    "postsPerWeek": 1.1,
-   "avgLikes": 41308,
+   "avgLikes": 41312,
    "avgComments": 531,
    "engagement": 0.07,
    "formats": {
@@ -133,7 +133,7 @@
      "permalink": "https://www.instagram.com/p/De2QFoZEXdj/",
      "format": "carousel",
      "excerpt": "💍 23/10/2026 ❤️ Te quiero porque te quiero. Y te quiero, ta",
-     "likes": 87309,
+     "likes": 87317,
      "comments": 1423
     },
     {
@@ -147,14 +147,60 @@
      "permalink": "https://www.instagram.com/p/DeuNbN0tlhY/",
      "format": "single",
      "excerpt": "🌾 🌊",
-     "likes": 11856,
+     "likes": 11860,
      "comments": 36
     }
    ]
   },
   {
-   "username": "laesanchez",
-   "error": "사용자 이름이 laesanchez인 사용자를 찾을 수 없습니다."
+   "username": "miguelgane",
+   "name": "MIGUEL GANE",
+   "followers": 350442,
+   "sampled": 14,
+   "postsPerWeek": 3.6,
+   "avgLikes": 7697,
+   "avgComments": 72,
+   "engagement": 0.0128,
+   "formats": {
+    "single": 3,
+    "carousel": 8,
+    "reel": 3
+   },
+   "avgCaptionLen": 217,
+   "avgHashtags": 0.4,
+   "topHashtags": [
+    "#romaardiendoytubailando"
+   ],
+   "hoursMx": {
+    "4": 1,
+    "5": 2,
+    "8": 1,
+    "9": 2,
+    "13": 8
+   },
+   "top": [
+    {
+     "permalink": "https://www.instagram.com/p/DeaAL10jaBQ/",
+     "format": "carousel",
+     "excerpt": "Poema de mi libro, #RomaArdiendoYTuBailando. 🔥",
+     "likes": 27197,
+     "comments": 194
+    },
+    {
+     "permalink": "https://www.instagram.com/p/DezxA8mjac-/",
+     "format": "carousel",
+     "excerpt": "Poema de mi libro, #RomaArdiendoYTuBailando. 🔥",
+     "likes": 9907,
+     "comments": 70
+    },
+    {
+     "permalink": "https://www.instagram.com/p/Dd6HDdgjYE9/",
+     "format": "carousel",
+     "excerpt": "La culpa es tuya, Maricarmen.",
+     "likes": 8542,
+     "comments": 395
+    }
+   ]
   },
   {
    "username": "redry13",
@@ -403,7 +449,7 @@
    "followers": 270432,
    "sampled": 13,
    "postsPerWeek": 3.3,
-   "avgLikes": 13272,
+   "avgLikes": 13273,
    "avgComments": 66,
    "engagement": 0.0493,
    "formats": {
@@ -436,14 +482,14 @@
      "permalink": "https://www.instagram.com/p/DechCm4FM1s/",
      "format": "carousel",
      "excerpt": "❤️‍🩹👻🥺🧡",
-     "likes": 44040,
+     "likes": 44044,
      "comments": 50
     },
     {
      "permalink": "https://www.instagram.com/p/DefoUAMFDnW/",
      "format": "carousel",
      "excerpt": "Mi corazón te encontrará en todos los más allá 🐾❤️‍🩹🫂🦴🧡",
-     "likes": 21966,
+     "likes": 21967,
      "comments": 28
     }
    ]
@@ -498,7 +544,7 @@
   {
    "username": "_memesmexico",
    "name": "Memes En Español🎭🇲🇽",
-   "followers": 45133,
+   "followers": 45132,
    "sampled": 30,
    "postsPerWeek": 0.7,
    "avgLikes": 996,
@@ -605,16 +651,16 @@
   }
  ],
  "summary": {
-  "accounts": 11,
+  "accounts": 12,
   "formatShare": {
-   "reel": 0.176,
-   "carousel": 0.188,
-   "single": 0.636
+   "reel": 0.178,
+   "carousel": 0.208,
+   "single": 0.614
   },
   "engagementByFormat": {
-   "reel": 0.0092,
-   "carousel": 0.0182,
-   "single": 0.0438
+   "reel": 0.0087,
+   "carousel": 0.0186,
+   "single": 0.043
   },
   "bestHoursMx": [
    {
@@ -634,8 +680,8 @@
    },
    {
     "hour": 13,
-    "engagement": 0.0326,
-    "posts": 21
+    "engagement": 0.0286,
+    "posts": 29
    },
    {
     "hour": 12,
@@ -644,6 +690,6 @@
    }
   ],
   "medianHashtags": 0,
-  "medianCaptionLen": 54
+  "medianCaptionLen": 135.5
  }
 }
