@@ -173,7 +173,7 @@ export function BgPanel({
             />
             <span className="text-xs muted">
               올리면 4:5로 잘라 1080×1350 JPEG로 줄여서 저장해요. 같은 칸에 다시 올리면 바뀌어요.
-              그룹마다 마지막 &quot;새 칸&quot;에 올리면 배경이 한 장 늘어나요(Flow 실사풍 이미지 또는 직접 찍은 사진).
+              그룹마다 마지막 &quot;새 칸&quot;에 올리면 배경이 한 장 늘어나요(Flow·Higgsfield 실사풍 이미지 또는 직접 찍은 사진).
             </span>
           </label>
         ) : null}
