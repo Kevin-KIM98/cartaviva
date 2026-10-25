@@ -174,6 +174,7 @@ cartaviva/
 - 수동 실행 입력: `mode` = `run`(생성) | `models`(키로 쓸 수 있는 모델 목록만, 생성 없음), `limit` = 이번 장수(시험 1), `dry_run`. 기록 커밋은 main 실행에서만
 - 쓸 수 있는 모델 확인 `python3 tools/bg_generate.py models`
 - **앱 업로드 "새 칸"**: 배경 관리에서 그룹마다 비어 있는 첫 자동 칸(6번~)을 "새 칸"으로 보여 준다. Google Flow·Higgsfield 무료 모델 등에서 영주가 직접 만든 이미지를 올리면 배경이 한 장 늘어난다(Flow 자동 조작은 하지 않음). 자동 생성은 채워진 칸을 건너뛴다
+- **받은편지함 `bg-inbox/`**(2026-10-25): 앱 업로드가 어려울 때 영주가 채팅으로 이미지를 보내면 Claude가 검사(글자·사람·워터마크·로고)하고 4:5 가운데 크롭 1080×1350 JPEG로 맞춰 `bg-inbox/<id>.jpg`(직접 찍은 사진은 `<id>~photo.jpg`)로 main 에 넣는다. `.github/workflows/bg-inbox.yml`이 `scripts/bg/inbox.mjs`로 Blob 칸에 올리고(앱 업로드와 같은 이름 규칙) 받은편지함을 비운다. 칸 번호는 앱 "새 칸" 순서(프롬프트 번호)와 맞춘다
 - AI 레이블: 자동 배경도 AI 이미지 → 게시 시 `is_ai_generated=true`(5.7)
 
 ### 5.5 배치·출력
