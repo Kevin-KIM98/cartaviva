@@ -42,6 +42,7 @@ export const BG_PROMPTS: Record<BgGroup, string[]> = {
 export const MANUAL_SLOTS = 5;
 
 /**
+ * 글자가 비치기 쉬운 사물(손편지·펼친 책)은 빈 봉투·덮인 책으로 바꿨다(2026-10-25).
  * 6번부터 = 실사 사진풍 (SPEC 5.10 ②). 실제 장소·사물 사진처럼 보이게, 글자 들어갈 여백을 둔다.
  * 칸 n(≥6)은 PHOTO_PROMPTS[(n-6)%5] + PHOTO_VARIANTS[floor((n-6)/5)%길이]
  */
@@ -64,14 +65,14 @@ export const PHOTO_PROMPTS: Record<BgGroup, string[]> = {
     "real photograph of two coffee cups on a café table by a rainy window, warm tones",
     "real photograph of a bouquet of wildflowers on a linen tablecloth, soft window light",
     "real photograph of a colorful street in Oaxaca with bougainvillea on the walls, golden hour",
-    "real photograph of a handwritten letter and dried roses on a wooden desk, warm light",
+    "real photograph of a sealed blank envelope with a wax seal and dried roses on a wooden desk, warm light",
     "real photograph of city lights reflected on a wet street at night, warm red and amber bokeh",
   ],
   calm: [
     "real photograph of a misty forest path in the early morning, soft diffused light",
     "real photograph of a still lake at dusk reflecting a pastel sky, wooden pier",
     "real photograph of white curtains moving by an open window, soft morning light",
-    "real photograph of a cup of tea and an open book on a bed, overcast daylight",
+    "real photograph of a cup of tea and a closed book with a plain blank cover on a bed, overcast daylight",
     "real photograph of gentle sea waves at blue hour, long exposure, calm horizon",
   ],
 };
