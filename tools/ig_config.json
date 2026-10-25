@@ -3,7 +3,7 @@
  "phrases": "data/phrases.csv",
  "queue_dir": "tools/ig_queue",
  "out_dir": "out",
- "approval": "pr",
+ "approval": "auto",
  "daily_limit": 2,
  "max_tags": 5,
  "fixed_tags": [],
