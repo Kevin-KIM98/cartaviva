@@ -1,0 +1,35 @@
+name: BG inbox
+# SPEC 5.4.1. bg-inbox/<id>.jpg 가 main 에 들어오면 Vercel Blob 배경 칸으로 올리고 받은편지함을 비운다.
+# 영주가 채팅으로 보낸 배경(Flow·Higgsfield 무료·직접 촬영)을 Claude가 1080×1350 JPEG로 맞춰 넣을 때 쓴다.
+on:
+  push:
+    branches: [main]
+    paths: ["bg-inbox/*.jpg"]
+  workflow_dispatch:
+concurrency: {group: bg-inbox, cancel-in-progress: false}
+permissions: {contents: write, actions: read}
+jobs:
+  upload:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      BLOB_READ_WRITE_TOKEN: ${{ secrets.BLOB_READ_WRITE_TOKEN }}
+      NODE_OPTIONS: --experimental-strip-types --no-warnings
+      TZ: Asia/Seoul
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: {node-version: "22", cache: npm}
+      - name: upload
+        run: |
+          npm ci --no-audit --no-fund
+          [ -n "$BLOB_READ_WRITE_TOKEN" ] || { echo "BLOB_READ_WRITE_TOKEN 없음"; exit 1; }
+          node scripts/bg/inbox.mjs
+      - name: commit
+        if: always()
+        run: |
+          git config user.name "bg-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A bg-inbox
+          git commit -q -m "chore: 배경 받은편지함 업로드 $(date '+%m/%d %H:%M')" || exit 0
+          for i in 1 2 3; do git pull -q --rebase origin main && git push -q origin HEAD:main && exit 0; sleep 5; done; exit 1
