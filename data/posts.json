@@ -22,5 +22,31 @@
   "media_id": "17913596124473301",
   "published_at": "2026-10-25 14:39",
   "bg_used": "calm-6"
+ },
+ {
+  "id": "cv-20261026-a",
+  "kind": "carousel",
+  "lang": "es",
+  "sub_langs": [
+   "en",
+   "ko"
+  ],
+  "tag": "motivacion",
+  "phrase_ids": [
+   "007",
+   "006",
+   "011",
+   "010",
+   "008",
+   "009"
+  ],
+  "style": "auto",
+  "bg": "",
+  "caption": "Lo que hoy te cuesta, mañana será tu fuerza.\nWhat costs you today will be your strength tomorrow.\n오늘 버거운 일이 내일은 당신의 힘이 될 거예요.\n\n¿Cuál es la tuya? Cuéntanos en comentarios 👇\nDesliza, guarda la que más te llegue y compártela con quien la necesite 💛 Síguenos en @cartaviva_frases\nSwipe, save your favorite and share it with someone who needs it 💛 Follow @cartaviva_frases\n\nImagen generada con IA · Image generated with AI",
+  "hashtags": "#motivacion #frases #reflexiones #quotes #frasesquesuenan",
+  "ai_generated": true,
+  "post_after": "2026-10-26 11:30",
+  "status": "준비중",
+  "url": ""
  }
 ]
