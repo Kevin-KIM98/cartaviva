@@ -51,5 +51,44 @@
   "media_id": "18167166772421762",
   "published_at": "2026-10-26 14:31",
   "bg_used": "motivation-3"
+ },
+ {
+  "id": "manual-20261026-1",
+  "kind": "carousel",
+  "lang": "es",
+  "tag": "intro",
+  "phrase_ids": [],
+  "manual": true,
+  "note": "영주가 인스타 앱에서 직접 올린 게시물(자기소개 등). 24시간 2건 한도 계산에 포함",
+  "status": "발행완료",
+  "url": "https://www.instagram.com/p/De9PFpbE3l9/",
+  "media_id": "17910155391480591",
+  "published_at": "2026-10-26 21:02"
+ },
+ {
+  "id": "manual-20261026-2",
+  "kind": "carousel",
+  "lang": "es",
+  "tag": "intro",
+  "phrase_ids": [],
+  "manual": true,
+  "note": "영주가 인스타 앱에서 직접 올린 게시물(자기소개 등). 24시간 2건 한도 계산에 포함",
+  "status": "발행완료",
+  "url": "https://www.instagram.com/p/De9PQmPE1z1/",
+  "media_id": "17896945524674679",
+  "published_at": "2026-10-26 21:03"
+ },
+ {
+  "id": "manual-20261026-3",
+  "kind": "single",
+  "lang": "es",
+  "tag": "intro",
+  "phrase_ids": [],
+  "manual": true,
+  "note": "영주가 인스타 앱에서 직접 올린 게시물(자기소개 등). 24시간 2건 한도 계산에 포함",
+  "status": "발행완료",
+  "url": "https://www.instagram.com/p/De9P4IMTtgF/",
+  "media_id": "17970151452187805",
+  "published_at": "2026-10-26 21:08"
  }
 ]
