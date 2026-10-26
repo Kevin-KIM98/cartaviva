@@ -10,24 +10,24 @@ id,lang,text,author,tag,series,hash,status,created
 001,ko,"완벽한 순간을 기다리지 말고, 지금을 붙잡아 완벽하게 만들어요.",CARTAVIVA,동기부여,울리는 문장,b3c3f46a2c3b8fc19d22004358e8994c9c33b9b9,new,2026-10-25
 002,ko,음악은 마음이 삼킨 말을 대신 들려줘요.,CARTAVIVA,음악,울리는 문장,7da8edeae8fe49d95a000bc8f400d4e255b29d06,new,2026-10-25
 003,ko,오늘은 다시 시작하기 좋은 날이에요.,CARTAVIVA,동기부여,울리는 문장,4a651558b49085001d679a67949ad43099cf1c0c,new,2026-10-25
-006,es,No necesitas verlo todo claro para dar el primer paso.,CARTAVIVA,motivacion,Frases que suenan,c105ea3632a71e52e0df40356e223cc5c65c0cbf,new,2026-10-25
-006,en,You don't need to see it all clearly to take the first step.,CARTAVIVA,motivation,Words that sound,2ab2fc2cd2f0378d98fceb56bb191e631ef75c0e,new,2026-10-25
-006,ko,모든 게 선명하지 않아도 첫걸음은 내디딜 수 있어요.,CARTAVIVA,동기부여,울리는 문장,e889ee2d03392f9ad461b9777d7846229eea712f,new,2026-10-25
-007,es,"Lo que hoy te cuesta, mañana será tu fuerza.",CARTAVIVA,motivacion,Frases que suenan,a76f3e5f7377c751ca8761aa1c40e44a638e9a35,new,2026-10-25
-007,en,What costs you today will be your strength tomorrow.,CARTAVIVA,motivation,Words that sound,48412b2fc89ecbfd9ba6dac86fb08f64b426c106,new,2026-10-25
-007,ko,오늘 버거운 일이 내일은 당신의 힘이 될 거예요.,CARTAVIVA,동기부여,울리는 문장,4383f12d8b31f3cc2b0ee77cf988472d77281328,new,2026-10-25
-008,es,Avanza aunque sea despacio; quedarte quieto no te acerca a nada.,CARTAVIVA,motivacion,Frases que suenan,0a62a0518005be37a6918260c301b7b0b7c61692,new,2026-10-25
-008,en,"Keep going, even slowly; staying put brings you closer to nothing.",CARTAVIVA,motivation,Words that sound,857e3084751875599dc5009af93f60490b5ffb01,new,2026-10-25
-008,ko,느려도 괜찮아요. 멈춰 있으면 아무것에도 가까워지지 않아요.,CARTAVIVA,동기부여,울리는 문장,0b6064d8bf98d63fc787be88a2bd3e348b7b2852,new,2026-10-25
-009,es,"Tus sueños no tienen prisa, pero sí necesitan que empieces.",CARTAVIVA,motivacion,Frases que suenan,f2a2fd50ef7c68541e60195b1d73d536280e06cb,new,2026-10-25
-009,en,"Your dreams aren't in a hurry, but they do need you to begin.",CARTAVIVA,motivation,Words that sound,ce01aaf004b5b338e497d5fff25cb086f7f923ca,new,2026-10-25
-009,ko,"꿈은 서두르지 않지만, 당신이 시작하기를 기다려요.",CARTAVIVA,동기부여,울리는 문장,9e54975324997101bcbdf67a0bfb75f2d9bd725e,new,2026-10-25
-010,es,Cada día pequeño también construye una vida grande.,CARTAVIVA,motivacion,Frases que suenan,701e5cd870d01d9f7a47852ceea60a48c9e2bba0,new,2026-10-25
-010,en,Every small day also builds a big life.,CARTAVIVA,motivation,Words that sound,45c66bdb5618fe35db9a4a249f1aec4c499eb72f,new,2026-10-25
-010,ko,작은 하루하루도 큰 삶을 쌓아 가요.,CARTAVIVA,동기부여,울리는 문장,5d6893ec22f29df6090ed66acd678a2e60a4c488,new,2026-10-25
-011,es,"Hoy no tienes que poder con todo, solo con lo siguiente.",CARTAVIVA,motivacion,Frases que suenan,95f92dfaadb548a2429b5e690fa28cf5202fcffa,new,2026-10-25
-011,en,"Today you don't have to handle everything, just the next thing.",CARTAVIVA,motivation,Words that sound,4c4ae471db0744fcb2e300e689a706855423f983,new,2026-10-25
-011,ko,오늘은 전부가 아니라 다음 한 가지만 해내면 돼요.,CARTAVIVA,동기부여,울리는 문장,95e0f0d85584981b3271d7a5a18799cde91a9b21,new,2026-10-25
+006,es,No necesitas verlo todo claro para dar el primer paso.,CARTAVIVA,motivacion,Frases que suenan,c105ea3632a71e52e0df40356e223cc5c65c0cbf,used,2026-10-25
+006,en,You don't need to see it all clearly to take the first step.,CARTAVIVA,motivation,Words that sound,2ab2fc2cd2f0378d98fceb56bb191e631ef75c0e,used,2026-10-25
+006,ko,모든 게 선명하지 않아도 첫걸음은 내디딜 수 있어요.,CARTAVIVA,동기부여,울리는 문장,e889ee2d03392f9ad461b9777d7846229eea712f,used,2026-10-25
+007,es,"Lo que hoy te cuesta, mañana será tu fuerza.",CARTAVIVA,motivacion,Frases que suenan,a76f3e5f7377c751ca8761aa1c40e44a638e9a35,used,2026-10-25
+007,en,What costs you today will be your strength tomorrow.,CARTAVIVA,motivation,Words that sound,48412b2fc89ecbfd9ba6dac86fb08f64b426c106,used,2026-10-25
+007,ko,오늘 버거운 일이 내일은 당신의 힘이 될 거예요.,CARTAVIVA,동기부여,울리는 문장,4383f12d8b31f3cc2b0ee77cf988472d77281328,used,2026-10-25
+008,es,Avanza aunque sea despacio; quedarte quieto no te acerca a nada.,CARTAVIVA,motivacion,Frases que suenan,0a62a0518005be37a6918260c301b7b0b7c61692,used,2026-10-25
+008,en,"Keep going, even slowly; staying put brings you closer to nothing.",CARTAVIVA,motivation,Words that sound,857e3084751875599dc5009af93f60490b5ffb01,used,2026-10-25
+008,ko,느려도 괜찮아요. 멈춰 있으면 아무것에도 가까워지지 않아요.,CARTAVIVA,동기부여,울리는 문장,0b6064d8bf98d63fc787be88a2bd3e348b7b2852,used,2026-10-25
+009,es,"Tus sueños no tienen prisa, pero sí necesitan que empieces.",CARTAVIVA,motivacion,Frases que suenan,f2a2fd50ef7c68541e60195b1d73d536280e06cb,used,2026-10-25
+009,en,"Your dreams aren't in a hurry, but they do need you to begin.",CARTAVIVA,motivation,Words that sound,ce01aaf004b5b338e497d5fff25cb086f7f923ca,used,2026-10-25
+009,ko,"꿈은 서두르지 않지만, 당신이 시작하기를 기다려요.",CARTAVIVA,동기부여,울리는 문장,9e54975324997101bcbdf67a0bfb75f2d9bd725e,used,2026-10-25
+010,es,Cada día pequeño también construye una vida grande.,CARTAVIVA,motivacion,Frases que suenan,701e5cd870d01d9f7a47852ceea60a48c9e2bba0,used,2026-10-25
+010,en,Every small day also builds a big life.,CARTAVIVA,motivation,Words that sound,45c66bdb5618fe35db9a4a249f1aec4c499eb72f,used,2026-10-25
+010,ko,작은 하루하루도 큰 삶을 쌓아 가요.,CARTAVIVA,동기부여,울리는 문장,5d6893ec22f29df6090ed66acd678a2e60a4c488,used,2026-10-25
+011,es,"Hoy no tienes que poder con todo, solo con lo siguiente.",CARTAVIVA,motivacion,Frases que suenan,95f92dfaadb548a2429b5e690fa28cf5202fcffa,used,2026-10-25
+011,en,"Today you don't have to handle everything, just the next thing.",CARTAVIVA,motivation,Words that sound,4c4ae471db0744fcb2e300e689a706855423f983,used,2026-10-25
+011,ko,오늘은 전부가 아니라 다음 한 가지만 해내면 돼요.,CARTAVIVA,동기부여,울리는 문장,95e0f0d85584981b3271d7a5a18799cde91a9b21,used,2026-10-25
 012,es,La constancia hace en silencio lo que la prisa nunca logra.,CARTAVIVA,motivacion,Frases que suenan,0f24eb1279d5d5528a8fbf4f31119cb2d0670c08,new,2026-10-25
 012,en,Consistency quietly does what hurry never achieves.,CARTAVIVA,motivation,Words that sound,0c4aa807672cb09f39a5489ddde76b041a2cb45c,new,2026-10-25
 012,ko,꾸준함은 조급함이 끝내 못 하는 일을 조용히 해내요.,CARTAVIVA,동기부여,울리는 문장,7fd9228712bbcfbd7172d9f336e0e502ebd0bdac,new,2026-10-25
