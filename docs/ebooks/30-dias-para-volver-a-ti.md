@@ -1223,7 +1223,7 @@ Si te preguntan qué le gusta a tu mejor amiga, contestas rápido: los girasoles
 
 No es que no tengas gustos. Es que hace mucho nadie te pregunta. Ni tú.
 
-Hoy haces tu lista. Diez cosas chiquitas que te ponen contenta. Nada de "viajar a Japón". Cosas de un martes cualquiera: el olor a tierra mojada, la primera mordida de un mango, una cobija recién lavada. Esta lista es un mapa. Úsala los días grises.
+Hoy haces tu lista. Diez cosas chiquitas que te alegran. Nada de "viajar a Japón". Cosas de un martes cualquiera: el olor a tierra mojada, la primera mordida de un mango, una cobija recién lavada. Esta lista es un mapa. Úsala los días grises.
 
 *We know what our friends love, but go blank about ourselves. Today, list ten small, everyday things that make you happy. Keep it as a map for grey days.*
 
@@ -1305,7 +1305,7 @@ Antes de dormir, di en voz alta una cosa que hiciste bien hoy. Una. Luego escrí
 
 El primero de enero te prometiste el gimnasio diario, dejar el azúcar, leer un libro por semana y aprender francés. Para el quince ya ni te acordabas. Y lo peor no fue abandonar. Lo peor fue lo que te dijiste después.
 
-La confianza en ti misma se construye igual que con cualquier persona: cumpliendo. Y es más fácil cumplir lo pequeño.
+La confianza en ti se construye igual que con cualquier persona: cumpliendo. Y es más fácil cumplir lo pequeño.
 
 Hoy hazte una promesa tan chiquita que sea casi ridícula. Tomar un vaso de agua al despertar. Tender la cama. Apagar la pantalla diez minutos antes. Y cúmplela. Mañana otra vez. Así se arregla la confianza: de a poquito.
 
