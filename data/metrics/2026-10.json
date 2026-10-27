@@ -22,11 +22,11 @@
    }
   },
   "17970151452187805": {
-   "id": null,
+   "id": "manual-20261026-3",
    "permalink": "https://www.instagram.com/p/De9P4IMTtgF/",
    "posted": "2026-10-26 21:08",
    "kind": "single",
-   "tag": null,
+   "tag": "intro",
    "style": null,
    "sponsored": false,
    "views": 0,
@@ -38,15 +38,16 @@
    "save_rate": null,
    "share_rate": null,
    "history": {
-    "2026-10-26": 0
+    "2026-10-26": 0,
+    "2026-10-27": 0
    }
   },
   "17896945524674679": {
-   "id": null,
+   "id": "manual-20261026-2",
    "permalink": "https://www.instagram.com/p/De9PQmPE1z1/",
    "posted": "2026-10-26 21:03",
    "kind": "carousel",
-   "tag": null,
+   "tag": "intro",
    "style": null,
    "sponsored": false,
    "views": 0,
@@ -58,15 +59,16 @@
    "save_rate": null,
    "share_rate": null,
    "history": {
-    "2026-10-26": 0
+    "2026-10-26": 0,
+    "2026-10-27": 0
    }
   },
   "17910155391480591": {
-   "id": null,
+   "id": "manual-20261026-1",
    "permalink": "https://www.instagram.com/p/De9PFpbE3l9/",
    "posted": "2026-10-26 21:02",
    "kind": "carousel",
-   "tag": null,
+   "tag": "intro",
    "style": null,
    "sponsored": false,
    "views": 0,
@@ -78,7 +80,8 @@
    "save_rate": null,
    "share_rate": null,
    "history": {
-    "2026-10-26": 0
+    "2026-10-26": 0,
+    "2026-10-27": 0
    }
   },
   "18167166772421762": {
@@ -98,7 +101,8 @@
    "save_rate": 0.0,
    "share_rate": 0.0,
    "history": {
-    "2026-10-26": 1
+    "2026-10-26": 1,
+    "2026-10-27": 1
    }
   }
  },
@@ -113,5 +117,5 @@
   "progress": null,
   "status": "not_eligible"
  },
- "updated": "2026-10-26 23:31"
+ "updated": "2026-10-27 09:32"
 }
