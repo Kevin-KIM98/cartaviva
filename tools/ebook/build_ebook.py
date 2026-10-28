@@ -40,6 +40,8 @@ BOOKS = {
         "footer": "30 DÍAS PARA VOLVER A TI · CARTAVIVA",
         "kind": "diary",
         "dividers": ("Para llevar contigo",),
+        "page_starts": ("Carta de la mitad", "Tu punto de llegada", "Las cinco que se quedan", "El método en una página", "Hoja de 30 casillas para el refri", "Bonus 1 · Inicio rápido: 7 días",
+                        "Bonus 2 · 12 frases para imprimir", "Bonus 3 · Carta para ti, dentro de un año"),
         "bg": "#F6EFE6", "ink": "#2B2A33", "accent": "#D9735B", "line": "#E3D6C8",
         "head": "'Playfair Display'", "body": "'Inter'",
         "cover": {
@@ -56,6 +58,7 @@ BOOKS = {
         "name": "la-tienda-de-las-frases-perdidas",
         "footer": "LA TIENDA DE LAS FRASES PERDIDAS · CARTAVIVA",
         "kind": "story",
+        "page_starts": ("Doce frases para recortar", "Tu sobre"),
         "bg": "#F1E7D6", "ink": "#2F4A3E", "accent": "#B08D57", "line": "#DCCDB3",
         "head": "'Playfair Display'", "body": "'Noto Serif'",
         "cover": {
@@ -178,6 +181,9 @@ def body_html(book, review):
     story = book["kind"] == "story"
     parts, i, first = [], 0, True
     in_ko = False
+    after_div = False   # 구분 쪽 다음 제목은 같은 쪽에
+    sobre_open = False  # 소설 장 끝 카드 묶음이 열려 있음
+    chap_open = False   # 소설 장 <section> 이 열려 있음
 
     def nxt_nonblank(k):
         while k < len(lines) and not lines[k].strip():
@@ -221,6 +227,9 @@ def body_html(book, review):
             if q and q[0].startswith("### "):
                 en = " ".join(x for x in q[1:] if x)
                 parts.append(f'<div class="phrase"><div class="es">{inline(q[0][4:])}</div><div class="en">{inline(en)}</div></div>')
+                if sobre_open:
+                    parts.append("</div>")
+                    sobre_open = False
             else:
                 parts.append("<blockquote>" + "<br>".join(inline(x) for x in q if x) + "</blockquote>")
             i = j
@@ -232,27 +241,42 @@ def body_html(book, review):
         if s.startswith("#"):
             level = len(s) - len(s.lstrip("#"))
             text = s.lstrip("#").strip()
-            pb = "" if first else " pb"
+            plain = re.sub(r"^Divisor · ", "", text)
+            is_div = text.startswith("Divisor") or text in book.get("dividers", ())
+            # 새 쪽: 첫 절, 날짜(Día N), 장(Cajón N), page_starts 에 적은 절. 구분 쪽 바로 뒤 절은 같은 쪽에 이어 붙인다
+            wants = first or re.match(r"Día \d+$", text) or re.match(r"Cajón \d+ · ", text) or plain in book.get("page_starts", ()) or is_div
+            pb = " pb" if (wants and not first and not after_div) else ""
             first = False
-            if not story:
+            after_div = False
+            if is_div:
+                if chap_open:
+                    parts.append("</section>")
+                    chap_open = False
+                parts.append(f'<div class="part{pb}"><div class="k">{inline(plain)}</div></div>')
+                after_div = True
+            elif not story:
                 if level == 2 and re.match(r"Día \d+$", text):
                     parts.append(f'<div class="daystart{pb}"></div>')
-                    first = False
                 elif level == 2:
-                    cls = "divider" if text in book.get("dividers", ()) else "sec"
-                    parts.append(f'<h2 class="{cls}{pb}">{inline(text)}</h2>')
+                    parts.append(f'<h2 class="sec{pb}">{inline(text)}</h2>')
                 else:
                     parts.append(f"<h3>{inline(text)}</h3>")
             else:
                 m = re.match(r"Cajón (\d+) · (.+)", text)
                 if level == 3 and m:
-                    parts.append(f'<div class="chap{pb}"><div class="k">Cajón {m.group(1)}</div><h2>{inline(m.group(2))}</h2></div>')
+                    if chap_open:
+                        parts.append("</section>")
+                    parts.append(f'<section class="chapsec" data-n="{m.group(1)}"><div class="chap{pb}"><div class="k">Cajón {m.group(1)}</div><h2>{inline(m.group(2))}</h2></div>')
+                    chap_open = True
                 elif level == 4 and text.startswith("El sobre del cajón"):
-                    parts.append(f'<div class="sobre-k pb">{inline(text)}</div>')
+                    # 장 끝 카드: 새 쪽으로 넘기지 않고 본문 뒤에 붙인다
+                    parts.append(f'<div class="sobre"><div class="sobre-k">{inline(text)}</div>')
+                    sobre_open = True
                 elif level == 3:
-                    t = re.sub(r"^Divisor · ", "", text)
-                    cls = "divider" if text.startswith("Divisor") else "sec"
-                    parts.append(f'<h2 class="{cls}{pb}">{inline(t)}</h2>')
+                    if chap_open:
+                        parts.append("</section>")
+                        chap_open = False
+                    parts.append(f'<h2 class="sec{pb}">{inline(plain)}</h2>')
                 else:
                     parts.append(f"<h3>{inline(text)}</h3>")
             i += 1
@@ -289,10 +313,14 @@ def body_html(book, review):
             para.append(lines[j].strip())
             j += 1
         cls = ' class="notebook"' if story and re.match(r"^\*Clientes? |^\*Clientas? ", para[0]) else ""
+        if after_div and len(para) == 1 and para[0].startswith("*"):
+            cls = ' class="tagline"'
         if story and len(para) == 1 and para[0] == "*Frases que suenan.*":
             cls = ' class="sign"'
         parts.append(f"<p{cls}>" + "<br>".join(inline(x) for x in para) + "</p>")
         i = j
+    if chap_open:
+        parts.append("</section>")
     return "\n".join(parts)
 
 
@@ -332,6 +360,11 @@ def toc_html(ents, pages):
 
 
 # ---------- HTML ----------
+def chapter_fs_css(book):
+    """장별 본문 글자 크기 덮어쓰기(빈 쪽 튜닝 결과)"""
+    return " ".join(f'.chapsec[data-n="{n}"] p {{ font-size:{fs}pt; }}' for n, fs in book.get("chapter_fs", {}).items())
+
+
 def css(book, fonts_css):
     return f"""
 @import url("{fonts_css.as_uri()}");
@@ -366,18 +399,25 @@ table.grid td {{ white-space:nowrap; padding:1.4mm 0.8mm; font-size:7.6pt; }} ta
 .phrase .es {{ font-size:16.5pt; line-height:1.22; font-weight:700; }}
 .phrase .en {{ font-size:9pt; font-style:italic; margin-top:1.8mm; color:#6f6a64; }}
 /* 소설 */
-.chap {{ padding-top:22mm; margin-bottom:8mm; }}
+.chap {{ padding-top:14mm; margin-bottom:7mm; }}
 .chap .k {{ font-size:8pt; letter-spacing:3px; text-transform:uppercase; color:var(--accent); }}
 .chap h2 {{ font-size:21pt; line-height:1.15; margin:2mm 0 0; }}
 .chap h2::after {{ content:""; display:block; width:14mm; height:1.2pt; background:var(--accent); margin-top:4mm; }}
-.story p {{ text-align:justify; text-indent:0; font-size:10pt; line-height:1.55; }}
+.story p {{ text-align:justify; text-indent:0; font-size:{book.get('story_fs', '9.8pt')}; line-height:{book.get('story_lh', '1.5')}; }}
+{chapter_fs_css(book)}
 .scene {{ text-align:center; color:var(--accent); letter-spacing:4px; margin:4mm 0; }}
 .notebook {{ font-family:'Inter', sans-serif; font-size:8.6pt !important; background:rgba(176,141,87,.10); border-left:1.5pt solid var(--accent); padding:2.5mm 3.5mm; text-align:left !important; margin-top:5mm; }}
-.sobre-k {{ text-align:center; font-size:8pt; letter-spacing:3px; text-transform:uppercase; color:var(--accent); margin-top:40mm; }}
-.sobre-k + .phrase {{ margin:6mm 4mm 0; padding:14mm 8mm; border:0.8pt solid var(--accent); outline:0.5pt solid var(--accent); outline-offset:1.2mm; text-align:center; }}
-.sobre-k + .phrase .es {{ font-size:18pt; }}
-h2.divider {{ font-size:22pt; margin-top:55mm; text-align:center; }}
-h2.divider + p {{ text-align:center; font-style:italic; }}
+.sobre {{ break-inside:avoid; margin:8mm 6mm 0; }}
+.sobre-k {{ text-align:center; font-size:7.5pt; letter-spacing:3px; text-transform:uppercase; color:var(--accent); }}
+.sobre .phrase {{ margin:3mm 0 0; padding:9mm 7mm; border:0.8pt solid var(--accent); outline:0.5pt solid var(--accent); outline-offset:1.2mm; text-align:center; }}
+.sobre .phrase .es {{ font-size:15pt; }}
+.part {{ margin:0 0 5mm; }}
+.part .k {{ font-family:{book['head']}, serif; font-style:italic; font-size:11pt; color:var(--accent); }}
+.part .k::after {{ content:""; display:block; width:100%; height:0.5pt; background:var(--line); margin-top:2mm; }}
+.tagline {{ font-style:italic; color:#6f6a64; margin-bottom:5mm; }}
+p {{ orphans:3; widows:3; }}
+h2, h3, .dayhead, .kicker, .chap {{ break-after:avoid; }}
+.daystart {{ break-after:avoid; }}
 .sign {{ font-style:italic; text-align:center !important; margin-top:6mm; }}
 .cards {{ display:grid; grid-template-columns:1fr 1fr; gap:4mm; margin-top:4mm; }}
 .card {{ box-sizing:border-box; height:76mm; border:0.8pt dashed var(--accent); padding:6mm 5mm; display:flex; flex-direction:column; justify-content:center; text-align:center; break-inside:avoid; }}
@@ -456,16 +496,23 @@ def norm(t):
     return " ".join(t.replace("\u201c", '"').replace("\u201d", '"').split()).casefold()
 
 
-def find_pages(pdf, ents):
-    found = {}
+def page_lines(pdf):
     with pdfplumber.open(pdf) as doc:
-        tops = [(pg.extract_text() or "")[:260] for pg in doc.pages]
+        return [[" ".join(l.split()) for l in (pg.extract_text() or "").split("\n") if l.strip()] for pg in doc.pages]
+
+
+def find_pages(pdf, ents):
+    """목차 항목이 제목 줄로 처음 나오는 쪽(목차 쪽 제외). 절이 쪽 중간에서 시작해도 찾는다."""
+    pages = page_lines(pdf)
+    found = {}
     for lbl, marker in ents:
-        for k, t in enumerate(tops[1:], start=1):
-            if norm(marker) in norm(t):
+        mk = norm(marker)
+        for k, lines in enumerate(pages[1:], start=1):
+            # 제목이 두 줄로 꺾여도 찾도록 줄 시작 → 쪽 전체 순으로 본다
+            if any(norm(l).startswith(mk) for l in lines) or mk in norm(" ".join(lines)):
                 found[lbl] = k + 1
                 break
-    return found, tops
+    return found, pages
 
 
 def build(key, review):
@@ -473,12 +520,26 @@ def build(key, review):
     fonts_css = ensure_fonts()
     OUT.mkdir(parents=True, exist_ok=True)
     suffix = "-revision-ko" if review else ""
-    body = body_html(book, review)
     ents = toc_entries(book)
     tmp = BUILD / f"{book['name']}{suffix}-pass1.pdf"
     BUILD.mkdir(exist_ok=True)
+    body = body_html(book, review)
     render(page_html(book, fonts_css, body, toc_html(ents, {})), tmp, book["footer"])
-    pages, _ = find_pages(tmp, ents)
+    pages, tops = find_pages(tmp, ents)
+    # 소설: 장 끝 카드만 혼자 남은 쪽이 있으면 그 장의 본문 글자를 0.2pt 씩 줄여 앞 쪽에 들어가게 한다(최대 4번)
+    if book["kind"] == "story" and not review:
+        for _ in range(4):
+            orphans = [int(m.group(1)) for lines in tops[1:] if lines and (m := re.match(r"el sobre del cajón (\d+)", lines[0].casefold())) and len(" ".join(lines)) < 300]
+            if not orphans:
+                break
+            fs = book.setdefault("chapter_fs", {})
+            for n in orphans:
+                fs[str(n)] = round(fs.get(str(n), 9.8) - 0.2, 1)
+            body = body_html(book, review)
+            render(page_html(book, fonts_css, body, toc_html(ents, {})), tmp, book["footer"])
+            pages, tops = find_pages(tmp, ents)
+        if book.get("chapter_fs"):
+            print(json.dumps({"chapter_fs": book["chapter_fs"]}, ensure_ascii=False))
     body_pdf = BUILD / f"{book['name']}{suffix}-body.pdf"
     render(page_html(book, fonts_css, body, toc_html(ents, pages)), body_pdf, book["footer"])
     pages2, tops = find_pages(body_pdf, ents)
@@ -500,16 +561,22 @@ def build(key, review):
         "toc_missing": [l for l, _ in ents if l not in pages2],
         "toc_moved": [l for l in pages if pages.get(l) != pages2.get(l)],
     }
+    # 쪽 채움 검사: 글자 수가 적은 쪽(표지·카드 쪽 제외)과, 다이어리는 하루가 1쪽을 넘는지
+    short = []
+    for k, lines in enumerate(tops[1:], start=1):
+        text = " ".join(lines)
+        if len(text) < 300 and "@cartaviva_frases" not in text.casefold():
+            short.append({"page": k + 2, "chars": len(text), "head": (lines[0] if lines else "")[:40]})
+    report["short_pages"] = short
     if book["kind"] == "diary" and not review:
         starts = {}
-        for k, t in enumerate(tops):
-            m = re.search(r"día (\d+) de 30", t.casefold())
-            if m and int(m.group(1)) not in starts:
-                starts[int(m.group(1))] = k
+        for k, lines in enumerate(tops):
+            for l in lines:
+                m = re.match(r"día (\d+) de 30$", l.casefold())
+                if m and int(m.group(1)) not in starts:
+                    starts[int(m.group(1))] = k
         report["days_found"] = len(starts)
-        markers = [m.casefold() for _, m in ents] + ["índice"]
-        heads = {k for k, t in enumerate(tops) if any(m in " ".join(t.split()).casefold() for m in markers) or "de 30" in t.casefold()}
-        report["continuation_pages"] = [k + 2 for k in range(1, len(tops)) if k not in heads and "@cartaviva_frases" not in tops[k].casefold()]
+        report["days_over_one_page"] = [d for d in range(1, 30) if d != 15 and d in starts and d + 1 in starts and starts[d + 1] - starts[d] != 1]
     print(json.dumps(report, ensure_ascii=False))
     return report
 

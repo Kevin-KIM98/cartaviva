@@ -1,6 +1,6 @@
 # 30 días para volver a ti — 설계 + 견본 (승인 대기)
 
-> 상태: 원고 완성(2026-10-27). 설계·1일차 견본 승인 후 작성. PDF 제작 전.
+> 상태: 원고 완성 + 독자 검토 반영(2026-10-28). PDF는 docs/ebooks/pdf/, 빌더 tools/ebook/build_ebook.py (SPEC 5.22).
 > `> **한국어 (검토용)**` 블록은 책에 넣지 않는다(영주 해석용).
 > 문구는 모두 자체 작성, `check-phrases.mjs` 통과(실패 0·경고 0).
 
@@ -16,7 +16,7 @@
 | 언어 | 스페인어 본문 + 영어 작은 글씨 (2개 언어). 한국어판은 따로 뽑을 수 있게 원고만 보관 |
 | 독자 | 지치고 흐트러진 18~35세 스페인어권 독자. 월초·월요일 밤에 산다 |
 | 가격 | $9 |
-| 분량(예상) | 약 48쪽 |
+| 분량 | 46쪽(판매용 PDF, 6×9in) |
 
 ### 구조
 
@@ -92,13 +92,13 @@ Quienes estudian los hábitos suelen encontrar lo mismo: una acción corta, repe
 
 Por eso cada día de este diario tiene tres cosas: una frase para recordar, una regla con nombre para que no se te olvide, y un paso de cinco minutos que puedes hacer hoy, no algún día.
 
-Lo que este diario **no** es: no es terapia, no es un tratamiento y no sustituye a una profesional o un profesional de la salud. Es un acompañante. Si lo que cargas es muy pesado, al final de esta sección encontrarás a quién llamar, y llamar es de valientes.
+Lo que este diario **no** es: no es terapia, no es un tratamiento y no sustituye a una profesional o un profesional de la salud. Es un acompañante. Si lo que cargas es muy pesado, unas páginas más adelante, en "Hazlo tuyo", encontrarás a quién llamar, y llamar es de valientes.
 
 > **한국어 (검토용)**
 > 큰 변화는 거의 크게 시작하지 않아요. 변화라고 부르기 민망할 만큼 작은 것에서 시작해요. 물 한 잔, 정리된 서랍 하나, 답하지 않은 메시지 하나.
 > 습관을 연구하는 사람들은 대체로 같은 것을 발견해요. 하루 중 정해진 때에 반복하는 짧은 행동이 거대한 계획보다 더 오래 간다는 것. 그리고 느끼는 것을 몇 줄이라도 적는 일은, 많은 사람이 마음속에 품은 것을 더 또렷하게 보도록 도와줘요.
 > 그래서 이 다이어리의 하루에는 세 가지가 있어요. 기억할 문장 하나, 잊지 않도록 이름 붙인 규칙 하나, 언젠가가 아니라 오늘 할 수 있는 5분짜리 한 걸음.
-> 이 다이어리가 **아닌** 것: 상담이 아니고, 치료가 아니며, 의료·정신건강 전문가를 대신하지 않아요. 곁에 있어 주는 동반자예요. 짊어진 게 너무 무겁다면, 이 장 끝(Hazlo tuyo)에 연락할 곳이 있어요. 연락하는 건 용기 있는 일이에요.
+> 이 다이어리가 **아닌** 것: 상담이 아니고, 치료가 아니며, 의료·정신건강 전문가를 대신하지 않아요. 곁에 있어 주는 동반자예요. 짊어진 게 너무 무겁다면, 몇 쪽 뒤 "Hazlo tuyo"에 연락할 곳이 있어요. 연락하는 건 용기 있는 일이에요.
 
 ---
 
@@ -110,7 +110,7 @@ Antes de empezar, date una calificación honesta. Nadie la va a ver. Del 1 al 10
 |---|---|---|
 | Energía | ___ /10 | ___ /10 |
 | Calma | ___ /10 | ___ /10 |
-| Qué tan amable soy conmigo | ___ /10 | ___ /10 |
+| Cariño conmigo | ___ /10 | ___ /10 |
 
 **Una línea para mí, dentro de 30 días:**
 _______________________________________________
@@ -124,7 +124,7 @@ Fecha de hoy: ____ / ____ / ______
 > | | 1일차 | 30일차 |
 > | 에너지 | ___/10 | ___/10 |
 > | 마음의 평온 | ___/10 | ___/10 |
-> | 나를 대하는 다정함 | ___/10 | ___/10 |
+> | 나를 향한 다정함 | ___/10 | ___/10 |
 > **30일 뒤의 나에게 한 줄:** ____
 > 오늘 날짜: __/__/____
 > *30일차 칸은 마지막에 채워요. 미리 채우기 없기.*
@@ -135,7 +135,7 @@ Fecha de hoy: ____ / ____ / ______
 
 **Semana 1 · Soltar.** Se siente ligero, casi fácil. Disfrútalo.
 
-**Semana 2 · Cuidarte.** Aquí viene el tambaleo. Es normal que a mitad de la semana te dé flojera, que pienses que esto no sirve o que un día se te pase. Lo sabemos y ya está planeado. No es una señal de que vas mal; es la señal de que vas a la mitad.
+**Semana 2 · Cuidarte.** Aquí viene el tambaleo. Es normal que a mitad de la semana te dé flojera, que pienses que esto no sirve o que un día se te pase. Lo sabemos y ya está planeado. No es señal de que vas mal. Es señal de que vas a la mitad.
 
 **Semana 3 · Atreverte.** Los pasos se ponen un poco más valientes. Vas a sentir nervios. Los nervios también son energía.
 
@@ -250,7 +250,7 @@ Hay cosas que repasas en la noche como si pudieras cambiarlas: lo que dijo tu je
 
 Pero apretar no es lo mismo que sostener. Lo que no dependía de ti no se arregla con más fuerza. Se suelta abriendo la mano.
 
-La regla del puño abierto: si no lo podías controlar, deja de pagar por ello con tu sueño.
+La regla del puño abierto: si no lo podías controlar, deja de pagarlo con tu sueño.
 
 *Some things you replay at night as if you could change them. Squeezing isn't the same as holding. What wasn't up to you doesn't get fixed with more force. Open your hand.*
 
@@ -336,9 +336,9 @@ La regla del chat archivado: lo que te quita la paz puede esperar un día en una
 
 #### El paso de hoy (5 minutos)
 
-Elige un chat que te pese. Archívalo o siléncialo por 24 horas. Escribe aquí cómo te sentiste antes de hacerlo y cómo te sientes una hora después.
+Elige un chat que te pese. Archívalo o siléncialo por 24 horas. Escribe aquí cómo te sentiste antes de hacerlo y cómo te sientes más tarde, cuando te acuerdes.
 
-| Antes | Una hora después |
+| Antes | Más tarde |
 |---|---|
 | ____________ | ____________ |
 
@@ -353,8 +353,8 @@ Elige un chat que te pese. Archívalo o siléncialo por 24 horas. Escribe aquí 
 > 열 때마다 가슴이 조여 오는 채팅방이 있어요. 모두가 내 인생에 한마디씩 하는 단톡방일 수도 있고, 부탁하거나 따질 때만 연락하는 사람일 수도 있어요. 아무도 안 썼는데도 하루에 열 번씩 확인해요.
 > 누구를 차단하거나 소란을 피울 필요는 없어요. 잠시 볼륨만 낮추면 돼요.
 > 보관한 채팅방의 규칙: 내 평온을 빼앗는 건 하루쯤 폴더 안에서 기다려도 된다.
-> **오늘의 한 걸음 (5분):** 무겁게 느껴지는 채팅방 하나를 골라요. 24시간 동안 보관하거나 알림을 꺼요. 하기 전 기분과 한 시간 뒤 기분을 여기 적어요.
-> 표: 전 / 한 시간 뒤 · ▢ 완료 · 오늘 느낀 것: ____
+> **오늘의 한 걸음 (5분):** 무겁게 느껴지는 채팅방 하나를 골라요. 24시간 동안 보관하거나 알림을 꺼요. 하기 전 기분과, 나중에 생각났을 때의 기분을 여기 적어요.
+> 표: 전 / 나중에 · ▢ 완료 · 오늘 느낀 것: ____
 
 ---
 
@@ -501,7 +501,7 @@ La regla del primer vaso: antes del celular, tú.
 
 #### El paso de hoy (5 minutos)
 
-Mañana, al despertar, deja el celular donde está. Sírvete un vaso de agua, siéntate y tómalo despacio, mirando por la ventana o a la pared, da igual. Si hoy ya pasó la mañana, hazlo ahora y deja el vaso listo junto a la cama para mañana.
+Si todavía no te has tomado el primer vaso de hoy, hazlo ahora: deja el celular donde está, sírvete un vaso de agua, siéntate y tómalo despacio, mirando por la ventana o a la pared, da igual. Luego deja el vaso listo junto a la cama para mañana.
 
 ▢ **Hecho** · *Done*
 
@@ -514,7 +514,7 @@ Mañana, al despertar, deja el celular donde está. Sírvete un vaso de agua, si
 > 내려놓았으니, 이제 남은 걸 돌볼 차례예요. 그건 가장 기본적인 것부터 시작해요. 많은 아침이 똑같이 시작돼요. 눈을 뜨고, 휴대폰을 집고, 1분 만에 남의 삶과 뉴스와 할 일 속에 들어가 있어요.
 > 하루의 첫 몸짓이 나를 위한 거라면 어떨까요? 핑계가 없을 만큼 단순한 것. 앉아서, 화면 없이, 물 한 잔.
 > 첫 잔의 규칙: 휴대폰보다 먼저, 나.
-> **오늘의 한 걸음 (5분):** 내일 일어나면 휴대폰은 그대로 둬요. 물을 한 잔 따라 앉아서 천천히 마셔요. 창밖을 보든 벽을 보든 상관없어요. 오늘 아침이 이미 지났다면 지금 하고, 내일을 위해 침대 옆에 컵을 준비해 둬요.
+> **오늘의 한 걸음 (5분):** 오늘 첫 잔을 아직 안 마셨다면 지금 해요. 휴대폰은 그대로 두고, 물을 한 잔 따라 앉아서 천천히 마셔요. 창밖을 보든 벽을 보든 상관없어요. 그리고 내일을 위해 침대 옆에 컵을 준비해 둬요.
 > ▢ 완료 · 오늘 느낀 것: ____
 
 ---
@@ -539,7 +539,7 @@ La regla de la casa: el cuerpo donde vives no es un proyecto, es tu casa. A la c
 
 #### El paso de hoy (5 minutos)
 
-Estírate cinco minutos como te salga: brazos arriba, cuello de lado a lado, espalda hacia adelante. Mientras, elige tres partes de tu cuerpo y dale las gracias a cada una por algo concreto.
+Estírate cinco minutos como te salga: brazos arriba, cuello de lado a lado, espalda hacia adelante. Mientras, elige tres partes de tu cuerpo y dales las gracias a cada una por algo concreto.
 
 Gracias, ____________, por ________________________
 Gracias, ____________, por ________________________
@@ -581,7 +581,7 @@ La regla de la puerta cerrada: tu cama es para ti, no para tus notificaciones.
 
 #### El paso de hoy (5 minutos)
 
-Esta noche, treinta minutos antes de dormir, deja el celular cargando fuera de tu cuarto (o lo más lejos posible de tu cama). Si lo usas como despertador, pon la alarma y voltéalo boca abajo. Mañana anota a qué hora te dormiste.
+Esta noche, treinta minutos antes de dormir, deja el celular cargando fuera de tu cuarto (o lo más lejos posible de tu cama). Si lo usas como despertador, pon la alarma y voltéalo boca abajo. Mañana anota más o menos a qué hora te dormiste.
 
 Hora en que dejé el celular: ______ · Hora en que me dormí: ______
 
@@ -596,7 +596,7 @@ Hora en que dejé el celular: ______ · Hora en que me dormí: ______
 > "영상 하나만." 그러다 갑자기 새벽 1시, 눈은 따갑고, 알지도 못하는 사람의 일상을 줄줄 외우고 있어요. 다음 날 알람은 벌처럼 울려요.
 > 밤도 당신 것이에요. 하지만 되찾아야만 그래요. 초와 차가 있는 완벽한 루틴은 필요 없어요. 휴대폰이 다른 방에서 자기만 하면 돼요.
 > 닫힌 문의 규칙: 내 침대는 나를 위한 곳이지, 알림을 위한 곳이 아니다.
-> **오늘의 한 걸음 (5분):** 오늘 밤 자기 30분 전에 휴대폰을 방 밖에서(아니면 침대에서 최대한 멀리) 충전해요. 알람으로 쓴다면 알람을 맞추고 화면을 뒤집어 둬요. 내일 몇 시에 잠들었는지 적어요.
+> **오늘의 한 걸음 (5분):** 오늘 밤 자기 30분 전에 휴대폰을 방 밖에서(아니면 침대에서 최대한 멀리) 충전해요. 알람으로 쓴다면 알람을 맞추고 화면을 뒤집어 둬요. 내일 대략 몇 시에 잠들었는지 적어요.
 > 휴대폰을 둔 시각: ____ · 잠든 시각: ____ · ▢ 완료 · 오늘 느낀 것: ____
 
 ---
@@ -692,7 +692,7 @@ Qué comí: ________________________ · Un sabor que noté: ____________________
 
 #### La regla de la mano levantada
 
-Te enseñaron que pedir es molestar. Que la gente fuerte puede sola. Así que cargas el súper, la tarea, la mudanza y el mal día sin decirle a nadie.
+Te enseñaron que pedir es molestar. Que la gente fuerte puede con todo. Así que cargas el súper, la tarea, la mudanza y el mal día sin decirle a nadie.
 
 Pero pedir no es rendirte. Es tratar a los demás como tú tratas a quien quieres: dejándolos ayudarte. A la mayoría de la gente le gusta que la necesiten, aunque sea para algo pequeño.
 
@@ -811,7 +811,7 @@ Aquí es donde casi todo el mundo deja los diarios, los planes, los propósitos 
 
 Si te saltaste días, no importa. Si algún paso te pareció tonto, tampoco. Lo único que cuenta ahora es que estás aquí, leyendo esto, y no en otro lado.
 
-Revisa la casilla del Día 1. Mira la letra con la que escribiste. Ya no eres exactamente esa persona. Estás quince días más cerca.
+Revisa la página del Día 1. Mira la letra con la que escribiste. Ya no eres exactamente esa persona. Estás quince días más cerca.
 
 Lo que viene pide un poquito más de valor. Vas a poder.
 
@@ -822,7 +822,7 @@ CARTAVIVA
 > 절반까지 왔어요. 그리고 또박또박 말하고 싶은 게 있어요. **바로 지금 이 순간이 승부처예요.**
 > 거의 모든 사람이 다이어리도, 계획도, 새해 결심도 여기서 놓아요. 쓸모없어서가 아니라, 처음의 설렘은 사라졌는데 결과는 아직 다 보이지 않아서예요. 길에서 가장 조용한 구간이에요.
 > 며칠 건너뛰었어도 괜찮아요. 어떤 한 걸음이 우스워 보였어도 괜찮아요. 지금 중요한 건 단 하나, 당신이 다른 데가 아니라 여기서 이걸 읽고 있다는 거예요.
-> 1일차 칸을 다시 봐요. 그때 쓴 글씨를 봐요. 당신은 이제 정확히 그 사람이 아니에요. 15일 더 가까워졌어요.
+> 1일차 쪽을 다시 봐요. 그때 쓴 글씨를 봐요. 당신은 이제 정확히 그 사람이 아니에요. 15일 더 가까워졌어요.
 > 다음은 조금 더 용기가 필요해요. 할 수 있어요.
 > CARTAVIVA
 
@@ -842,9 +842,11 @@ CARTAVIVA
 
 #### La regla de la frase en la mesa
 
-¿Te ha pasado? Estás en la comida familiar, en la junta, en el grupo de amigas, y tienes algo que decir. Lo piensas, lo acomodas, esperas el momento. Y el momento se va. Alguien más habla. Tú te quedas con la frase en la boca, como un dulce que no te comiste.
+¿Te ha pasado? Estás en la comida familiar, en la junta, en el grupo de amigos, y tienes algo que decir. Lo piensas, lo acomodas, esperas el momento. Y el momento se va. Alguien más habla. Tú te quedas con la frase en la boca, como un dulce que no te comiste.
 
-Esta semana vamos a atrevernos, pero en chiquito. Nada de discursos. Hoy solo vas a levantar la mano, aunque sea por dentro, y decir una opinión en voz alta. Una sola. No tiene que ser brillante. Tiene que ser tuya.
+Esta semana vamos a atrevernos, pero en chiquito. Nada de discursos. Hoy solo vas a decir una opinión en voz alta, en la mesa que te toque. Una sola. No tiene que ser brillante. Tiene que ser tuya.
+
+La regla de la frase en la mesa: la frase que te guardas no vale menos que la que dicen los demás. Dila.
 
 *This week is about small courage. Today, say one opinion out loud in a conversation. It doesn't need to be brilliant. It needs to be yours.*
 
@@ -865,7 +867,8 @@ Antes de terminar el día, di en voz alta una opinión que normalmente te guarda
 > **문구:** 네 목소리는 방해가 아니야. 그것도 대화의 일부야.
 > **식탁 위 한마디의 규칙**
 > 이런 적 있죠? 가족 식사 자리, 회의, 친구 모임에서 하고 싶은 말이 생겨요. 생각하고, 다듬고, 타이밍을 기다려요. 그리고 타이밍이 지나가요. 다른 사람이 말해요. 당신은 먹지 못한 사탕처럼 말을 입에 문 채 남아요.
-> 이번 주에는 용기를 내 볼 거예요. 하지만 아주 작게요. 연설은 없어요. 오늘은 마음속으로라도 손을 들고, 의견 하나를 소리 내어 말해요. 딱 하나. 대단할 필요는 없어요. 당신 것이면 돼요.
+> 이번 주에는 용기를 내 볼 거예요. 하지만 아주 작게요. 연설은 없어요. 오늘은 당신이 앉은 식탁에서 의견 하나를 소리 내어 말해요. 딱 하나. 대단할 필요는 없어요. 당신 것이면 돼요.
+> 식탁 위 한마디의 규칙: 내가 삼킨 말은 남들이 하는 말보다 가치가 덜하지 않다. 말해라.
 > **오늘의 한 걸음 (5분):** 오늘이 끝나기 전에 평소라면 삼켰을 의견 하나를 소리 내어 말해요. 보고 싶은 영화, 어떤 아이디어에 대한 생각, 먹고 싶은 곳. 그리고 기분이 어땠는지 적어요. (표: 내가 한 말 / 어디서 / 기분)
 > 체크칸 · 오늘 느낀 것: ____
 
@@ -887,7 +890,7 @@ Hoy vas a pedir algo exactamente como lo quieres. Algo pequeño. El café con po
 
 La regla del pedido exacto: si te preguntan qué quieres, contesta lo que quieres. Para eso te preguntaron.
 
-*We say "whatever" so we don't get in the way, and then we go without. Today, ask for one small thing exactly the way you want it, without apologising.*
+*We say "whatever" so we don't get in the way, and then we go without. Today, ask for one small thing exactly the way you want it, without apologizing.*
 
 #### El paso de hoy (5 minutos)
 
@@ -925,9 +928,11 @@ La próxima vez que alguien te pregunte qué quieres, contesta con algo concreto
 
 Piensa en la primera vez que manejaste, que cocinaste arroz, que entraste a un trabajo nuevo. Seguro te temblaban las manos. Y mírate ahora: el arroz ya ni lo piensas (bueno, casi).
 
-El miedo a lo nuevo no avisa que algo está mal. Avisa que algo es nuevo. Nada más. La primera vez es la cara; la segunda ya es conocida.
+El miedo a lo nuevo no avisa que algo está mal. Avisa que algo es nuevo. Nada más. La primera vez es la desconocida; la segunda ya es conocida.
 
 Hoy haz una cosa que nunca hayas hecho. Chiquita, segura y de cinco minutos. Una ruta distinta a casa, una fruta que nunca probaste, una palabra en otro idioma, un saludo al vecino que solo conoces de vista.
+
+La regla del primer intento: la primera vez solo tiene que pasar, no salir bien.
 
 *Fear of something new doesn't mean something is wrong. It just means it's new. Today, do one small, safe thing you've never done before.*
 
@@ -950,6 +955,7 @@ Elige tu primer intento de hoy y escríbelo antes de hacerlo. Después marca cu�
 > 처음 운전했을 때, 처음 밥을 지었을 때, 새 직장에 처음 들어갔을 때를 떠올려 봐요. 분명 손이 떨렸을 거예요. 그런데 지금을 봐요. 밥은 이제 생각도 안 하잖아요(뭐, 거의요).
 > 새로운 것에 대한 두려움은 뭔가 잘못됐다는 신호가 아니에요. 뭔가 새롭다는 신호예요. 그뿐이에요. 첫 번째는 낯설고, 두 번째는 이미 아는 얼굴이에요.
 > 오늘은 한 번도 해 본 적 없는 일을 하나 해요. 작고, 안전하고, 5분짜리로요. 집에 가는 다른 길, 처음 먹어 보는 과일, 다른 언어 단어 하나, 얼굴만 아는 이웃에게 건네는 인사.
+> 첫 시도의 규칙: 첫 번째는 일어나기만 하면 된다. 잘될 필요는 없다.
 > **오늘의 한 걸음 (5분):** 오늘의 첫 시도를 정하고, 하기 전에 적어요. 그리고 하기 전과 후에 두려움이 몇 점이었는지 표시해요. (표: 나의 첫 시도 / 하기 전 두려움 0~10 / 한 뒤 두려움 0~10)
 > 체크칸 · 오늘 느낀 것: ____
 
@@ -971,6 +977,8 @@ El silencio también manda señales, solo que no las que tú quieres. A veces di
 
 Hoy manda un mensaje pendiente. No el más difícil de todos. Uno bueno, de los que acercan. Escríbelo sencillo. Mándalo. Y suelta el celular un rato.
 
+La regla del mensaje pendiente: un mensaje sencillo enviado vale más que uno perfecto en borradores.
+
 *Silence sends signals too, just not the ones you mean. Today, send one message you've been putting off. Not the hardest one. A kind one that brings someone closer.*
 
 #### El paso de hoy (5 minutos)
@@ -990,6 +998,7 @@ Escribe para quién es y la primera línea. Mándalo antes de que termine el dí
 > 누구에게나 하나쯤 있어요. 임시 저장함에 있거나, 머릿속에 있어요. "그때 고마웠어." "어머니는 좀 어떠셔?" "있잖아, 네가 한 말이 아팠어. 얘기하고 싶어." 쓰고, 지우고, 다시 써요. 그리고 몇 주가 지나가요.
 > 침묵도 신호를 보내요. 다만 당신이 원하는 신호는 아니에요. 사실은 아주 많이 신경 쓰는데, "상관없어"라고 말할 때가 있어요.
 > 오늘은 미뤄 둔 메시지 하나를 보내요. 제일 어려운 것 말고요. 사람을 가깝게 만드는 좋은 메시지로요. 간단하게 써요. 보내요. 그리고 잠깐 휴대폰을 내려놓아요.
+> 미뤄 둔 메시지의 규칙: 보낸 간단한 메시지가 임시 저장함의 완벽한 메시지보다 낫다.
 > **오늘의 한 걸음 (5분):** 누구에게 보낼지와 첫 줄을 적어요. 오늘이 끝나기 전에 보내요. 답장을 기다리지 않아도 체크해도 돼요. (받는 사람: ____ / 첫 줄: ____)
 > 체크칸 · 오늘 느낀 것: ____
 
@@ -1005,13 +1014,15 @@ Escribe para quién es y la primera línea. Mándalo antes de que termine el dí
 
 #### La regla de la pregunta en voz alta
 
-Hay preguntas que cargamos por semanas. La duda del trabajo que nadie te explicó. Lo que no le preguntaste al doctor porque había fila. El "¿estás bien?" que no le hiciste a alguien que quieres porque no sabías qué hacer con la respuesta.
+Esa duda del trabajo que nadie te explicó. Lo que no le preguntaste al doctor porque había fila. El "¿estás bien?" que no le hiciste a alguien que quieres porque no sabías qué hacer con la respuesta.
 
 Callarlas no las desaparece. Se quedan dando vueltas, como una mosca en la cocina.
 
 Hoy vas a hacer una pregunta que te estabas guardando. Una sola. En voz alta o por mensaje, sin pedir perdón por preguntar. Preguntar no te hace ver menos. Te hace saber más.
 
-*Some questions ride with us for weeks. Today, ask one you've been holding back, out loud or by message, without apologising for asking.*
+La regla de la pregunta en voz alta: una pregunta hecha pesa cinco segundos; una guardada pesa semanas.
+
+*Some questions ride with us for weeks. Today, ask one you've been holding back, out loud or by message, without apologizing for asking.*
 
 #### El paso de hoy (5 minutos)
 
@@ -1027,9 +1038,10 @@ Hoy vas a hacer una pregunta que te estabas guardando. Una sola. En voz alta o p
 > **20일차 · 3주 용기 내기**
 > **문구:** 묻지 않은 질문도 너와 함께 남아.
 > **소리 내어 묻는 규칙**
-> 몇 주씩 들고 다니는 질문이 있어요. 아무도 설명해 주지 않은 회사 일. 줄이 길어서 의사에게 못 물어본 것. 대답을 들으면 어떻게 해야 할지 몰라서 아끼는 사람에게 못 건넨 "괜찮아?".
+> 아무도 설명해 주지 않은 그 회사 일. 줄이 길어서 의사에게 못 물어본 것. 대답을 들으면 어떻게 해야 할지 몰라서 아끼는 사람에게 못 건넨 "괜찮아?".
 > 삼킨다고 질문이 사라지지 않아요. 부엌의 파리처럼 계속 맴돌아요.
 > 오늘은 아껴 두던 질문 하나를 해요. 딱 하나. 소리 내어서든 메시지로든, 묻는 걸 미안해하지 말고요. 질문한다고 모자라 보이지 않아요. 더 알게 될 뿐이에요.
+> 소리 내어 묻는 규칙: 한 질문은 5초 무겁고, 삼킨 질문은 몇 주 무겁다.
 > **오늘의 한 걸음 (5분):** (표: 내 질문 / 누구에게 / 알게 된 것)
 > 체크칸 · 오늘 느낀 것: ____
 
@@ -1045,17 +1057,19 @@ Hoy vas a hacer una pregunta que te estabas guardando. Una sola. En voz alta o p
 
 #### La regla del error chiquito
 
-¿Cuántas cosas has dejado de hacer porque no te iban a salir perfectas? El dibujo, el baile en la boda, la canción en el karaoke, el pastel para el cumpleaños. "No, yo no sé." Y te quedas mirando cómo otros se divierten.
+El dibujo. El baile en la boda. La canción en el karaoke. El pastel para el cumpleaños. "No, yo no sé." Cuántas cosas dejaste de hacer porque no te iban a salir perfectas, y te quedaste mirando cómo otros se divierten.
 
 Hoy vamos a hacer algo mal a propósito. Bueno, no a propósito. Pero sin miedo a que salga mal. Dibuja un gato que parezca papa. Canta en la regadera desafinando. Escribe un poema malísimo. Nadie lo va a calificar.
 
 Lo perfecto casi nunca llega. Lo tuyo, en cambio, llega hoy.
 
+La regla del error chiquito: lo que haces mal pero tuyo vale más que lo que no haces.
+
 *How many things have you skipped because they wouldn't be perfect? Today, do something just for fun, without caring if it turns out badly. Perfect rarely shows up. Yours shows up today.*
 
 #### El paso de hoy (5 minutos)
 
-Elige una cosa creativa que "no sabes hacer" y hazla durante cinco minutos. Si es dibujo, pégalo aquí. Si es canción, escribe cuál inventaste.
+Elige una cosa creativa que "no sabes hacer" y hazla durante cinco minutos. Si es dibujo, tómale foto o hazlo en el margen. Si es canción, escribe cuál inventaste.
 
 **Mi error chiquito de hoy:** ______________________________________
 
@@ -1067,10 +1081,11 @@ Elige una cosa creativa que "no sabes hacer" y hazla durante cinco minutos. Si e
 > **21일차 · 3주 용기 내기**
 > **문구:** 서툴러도 좋아. 대신 너답게 해.
 > **작은 실수의 규칙**
-> 완벽하게 못 할 것 같아서 안 해 버린 게 몇 개나 돼요? 그림, 결혼식 춤, 노래방 노래, 생일 케이크. "아니, 난 못 해." 그리고 다른 사람들이 즐기는 걸 바라만 봐요.
+> 그림. 결혼식 춤. 노래방 노래. 생일 케이크. "아니, 난 못 해." 완벽하게 못 할 것 같아서 안 해 버린 게 얼마나 많았는지, 그리고 다른 사람들이 즐기는 걸 바라만 봤는지.
 > 오늘은 일부러 서툴게 해 볼 거예요. 음, 일부러는 아니고요. 잘 안 될까 봐 겁내지 않고요. 감자처럼 생긴 고양이를 그려요. 샤워하면서 음이탈로 노래해요. 엄청 못 쓴 시를 써요. 아무도 점수 매기지 않아요.
 > 완벽한 건 거의 오지 않아요. 대신 당신다운 건 오늘 와요.
-> **오늘의 한 걸음 (5분):** "할 줄 모르는" 창작 하나를 골라 5분 동안 해요. 그림이면 여기에 붙이고, 노래면 무슨 노래를 지었는지 적어요. (오늘의 작은 실수: ____)
+> 작은 실수의 규칙: 서툴러도 내 것인 일이, 하지 않은 일보다 값지다.
+> **오늘의 한 걸음 (5분):** "할 줄 모르는" 창작 하나를 골라 5분 동안 해요. 그림이면 사진을 찍거나 여백에 그리고, 노래면 무슨 노래를 지었는지 적어요. (오늘의 작은 실수: ____)
 > 체크칸 · 오늘 느낀 것: ____
 
 ---
@@ -1139,7 +1154,9 @@ Escribe cinco veces en tu vida en que fuiste valiente. Grandes o chiquitas. Toda
 
 Hoy tienes una cita. Contigo. Cinco minutos en un lugar que te guste: una banca del parque, la ventana de la cocina, la azotea, la parada del camión antes de que llegue. Sin celular en la mano. Sin plan.
 
-Al principio se siente raro. Las manos buscan la pantalla. La cabeza busca ruido. Déjala buscar. Mira, escucha, respira. Eres buena compañía. Tal vez nunca te habías dado la oportunidad de comprobarlo.
+Mira, escucha, respira. Eres buena compañía. Tal vez nunca te habías dado la oportunidad de comprobarlo.
+
+La regla de la cita contigo: a esta cita no se llega tarde ni se cancela.
 
 *Final week. Today, take yourself on a five-minute date somewhere you like, with your phone put away. You might find you're good company.*
 
@@ -1161,7 +1178,8 @@ Elige el lugar y la hora. Guarda el celular. Quédate cinco minutos. Después es
 > **나와의 약속 규칙**
 > 마지막 주예요. 이미 내려놓았고, 나를 돌봤고, 용기도 냈어요. 이제 가장 간단하면서, 때로는 가장 어려운 일이 남았어요. 도망치지 않고 나와 함께 있기.
 > 오늘은 약속이 있어요. 나와의 약속. 좋아하는 곳에서 5분. 공원 벤치, 부엌 창가, 옥상, 버스가 오기 전 정류장. 손에 휴대폰 없이. 계획 없이.
-> 처음엔 어색해요. 손은 화면을 찾고, 머리는 소음을 찾아요. 찾게 내버려 둬요. 보고, 듣고, 숨 쉬어요. 당신은 좋은 동행이에요. 어쩌면 그걸 확인할 기회를 한 번도 주지 않았을지도 몰라요.
+> 보고, 듣고, 숨 쉬어요. 당신은 좋은 동행이에요. 어쩌면 그걸 확인할 기회를 한 번도 주지 않았을지도 몰라요.
+> 나와의 약속 규칙: 이 약속에는 늦지도, 취소하지도 않는다.
 > **오늘의 한 걸음 (5분):** 장소와 시간을 정해요. 휴대폰은 넣어 둬요. 5분 동안 머물러요. 그리고 보고, 듣고, 느낀 것 세 가지를 적어요. (내 장소: ____)
 > 체크칸 · 오늘 느낀 것: ____
 
@@ -1182,6 +1200,8 @@ Casi siempre caminamos para llegar: al metro, a la oficina, a la tienda. Caminam
 Hoy no. Hoy sales a caminar cinco minutos sin ir a ningún lado. Puede ser alrededor de la cuadra, en el pasillo del trabajo, en el patio. Sin música. Sin meta.
 
 Mira hacia arriba. Busca tres cosas que nunca habías notado: una ventana pintada de azul, un árbol que se asoma por una barda, un perro que siempre está en la misma esquina. Tu calle tenía secretos. Tú también.
+
+La regla de la caminata sin destino: a veces el camino es el lugar.
 
 *We usually walk to get somewhere. Today, walk five minutes with no destination and no music. Look up and find three things you never noticed before.*
 
@@ -1204,6 +1224,7 @@ Mira hacia arriba. Busca tres cosas que nunca habías notado: una ventana pintad
 > 우리는 거의 언제나 도착하려고 걸어요. 지하철로, 사무실로, 가게로. 서두르면서, 이어폰을 끼고, 다음 일을 생각하면서요. 길은 여기와 저기 사이에 있는 방해물일 뿐이죠.
 > 오늘은 아니에요. 오늘은 아무 데도 가지 않고 5분 동안 걸어요. 동네 한 바퀴든, 회사 복도든, 마당이든요. 음악 없이. 목표 없이.
 > 고개를 들어 봐요. 한 번도 못 본 것 세 가지를 찾아요. 파란색으로 칠한 창문, 담 너머로 고개를 내민 나무, 늘 같은 모퉁이에 있는 개. 당신의 거리에는 비밀이 있었어요. 당신에게도요.
+> 목적지 없는 산책의 규칙: 때로는 길 자체가 목적지다.
 > **오늘의 한 걸음 (5분):** (표: 한 번도 못 봤던 것 세 가지)
 > 체크칸 · 오늘 느낀 것: ____
 
@@ -1219,17 +1240,19 @@ Mira hacia arriba. Busca tres cosas que nunca habías notado: una ventana pintad
 
 #### La regla de las diez cosas chiquitas
 
-Si te preguntan qué le gusta a tu mejor amiga, contestas rápido: los girasoles, el pan de elote, las películas de miedo aunque luego no duerma. Pero si te preguntan qué te gusta a ti, a veces te quedas en blanco.
+Si te preguntan qué le gusta a tu persona favorita, contestas rápido: los girasoles, el pan de elote, las películas de miedo aunque luego no duerma. Pero si te preguntan qué te gusta a ti, a veces te quedas en blanco.
 
 No es que no tengas gustos. Es que hace mucho nadie te pregunta. Ni tú.
 
 Hoy haces tu lista. Diez cosas chiquitas que te alegran. Nada de "viajar a Japón". Cosas de un martes cualquiera: el olor a tierra mojada, la primera mordida de un mango, una cobija recién lavada. Esta lista es un mapa. Úsala los días grises.
 
+La regla de las diez cosas chiquitas: lo que te alegra un martes cualquiera también cuenta como gusto.
+
 *We know what our friends love, but go blank about ourselves. Today, list ten small, everyday things that make you happy. Keep it as a map for grey days.*
 
 #### El paso de hoy (5 minutos)
 
-| Diez cosas chiquitas que me hacen sonreír | |
+| 1 a 5 | 6 a 10 |
 |---|---|
 | 1. ____________ | 6. ____________ |
 | 2. ____________ | 7. ____________ |
@@ -1245,10 +1268,11 @@ Hoy haces tu lista. Diez cosas chiquitas que te alegran. Nada de "viajar a Japó
 > **25일차 · 4주 나와 함께 있기**
 > **문구:** 나를 안다는 건, 나를 웃게 하는 게 뭔지 아는 거야.
 > **작은 것 열 가지의 규칙**
-> 친한 친구가 뭘 좋아하냐고 물으면 바로 대답해요. 해바라기, 옥수수빵, 보고 나면 잠 못 자도 공포 영화. 그런데 당신이 뭘 좋아하냐고 물으면, 가끔 머리가 하얘져요.
+> 제일 좋아하는 사람이 뭘 좋아하냐고 물으면 바로 대답해요. 해바라기, 옥수수빵, 보고 나면 잠 못 자도 공포 영화. 그런데 당신이 뭘 좋아하냐고 물으면, 가끔 머리가 하얘져요.
 > 취향이 없는 게 아니에요. 오랫동안 아무도 묻지 않았을 뿐이에요. 당신 자신도요.
 > 오늘은 나만의 목록을 만들어요. 나를 기분 좋게 하는 작은 것 열 가지. "일본 여행" 같은 건 빼고요. 평범한 화요일의 것들이요. 비 온 뒤 흙냄새, 망고 첫입, 막 빨래한 담요. 이 목록은 지도예요. 흐린 날에 써요.
-> **오늘의 한 걸음 (5분):** (표: 나를 웃게 하는 작은 것 열 가지, 1~10)
+> 작은 것 열 가지의 규칙: 평범한 화요일에 나를 기쁘게 하는 것도 취향이다.
+> **오늘의 한 걸음 (5분):** (표: 1~5 / 6~10, 나를 웃게 하는 작은 것 열 가지)
 > 체크칸 · 오늘 느낀 것: ____
 
 ---
@@ -1307,7 +1331,9 @@ El primero de enero te prometiste el gimnasio diario, dejar el azúcar, leer un 
 
 La confianza en ti se construye igual que con cualquier persona: cumpliendo. Y es más fácil cumplir lo pequeño.
 
-Hoy hazte una promesa tan chiquita que sea casi ridícula. Tomar un vaso de agua al despertar. Tender la cama. Apagar la pantalla diez minutos antes. Y cúmplela. Mañana otra vez. Así se arregla la confianza: de a poquito.
+Hoy hazte una promesa tan chiquita que sea casi ridícula. Tender la cama. Regar la planta. Guardar los tenis en su lugar. Y cúmplela. Mañana otra vez. Así se arregla la confianza: de a poquito.
+
+La regla de la promesa pequeña: prométete solo lo que puedes cumplir hoy, y cúmplelo.
 
 *Self-trust is built like trust with anyone: by keeping your word. Today, make yourself a promise so small it's almost silly, and keep it.*
 
@@ -1326,7 +1352,8 @@ Hoy hazte una promesa tan chiquita que sea casi ridícula. Tomar un vaso de agua
 > **작은 약속의 규칙**
 > 1월 1일에 매일 헬스, 설탕 끊기, 일주일에 책 한 권, 프랑스어 배우기를 약속했어요. 15일쯤엔 기억도 안 났죠. 그리고 제일 나쁜 건 그만둔 게 아니었어요. 그 뒤에 나에게 한 말이었어요.
 > 나에 대한 믿음은 다른 사람과의 믿음과 똑같이 쌓여요. 지키면서요. 그리고 작은 건 지키기 쉬워요.
-> 오늘은 거의 우스울 만큼 작은 약속을 해요. 일어나서 물 한 잔 마시기. 이불 개기. 자기 10분 전에 화면 끄기. 그리고 지켜요. 내일도 또. 믿음은 이렇게 고쳐져요. 조금씩.
+> 오늘은 거의 우스울 만큼 작은 약속을 해요. 이불 개기. 화분에 물 주기. 운동화 제자리에 두기. 그리고 지켜요. 내일도 또. 믿음은 이렇게 고쳐져요. 조금씩.
+> 작은 약속의 규칙: 오늘 지킬 수 있는 것만 약속하고, 지킨다.
 > **오늘의 한 걸음 (5분):** 나의 작은 약속: ____ / 오늘 지켰나? 예 · 아직
 > 체크칸 · 오늘 느낀 것: ____
 
@@ -1348,6 +1375,8 @@ Hoy buscas una canción que suene a ti ahora. A esta versión que soltó, que se
 
 Escúchala completa. Sin hacer nada más. Sin saltarte el final. Cinco minutos para ti, con tu propia banda sonora.
 
+La regla de la canción de hoy: tu banda sonora también se actualiza.
+
 *Some songs take you straight back to fifteen. Today, find one that sounds like who you are now. Listen to the whole thing, doing nothing else.*
 
 #### El paso de hoy (5 minutos)
@@ -1366,6 +1395,7 @@ Escúchala completa. Sin hacer nada más. Sin saltarte el final. Cinco minutos p
 > 3초 만에 열다섯 살로 데려가는 노래가 있어요. 사촌 파티에서 듣던 노래, 첫사랑의 노래, 학교 가는 버스에서 흘러나오던 노래. 가끔 찾아가는 것도 좋아요. 하지만 오늘은 예전의 나를 찾는 게 아니에요.
 > 오늘은 지금의 당신처럼 들리는 노래를 찾아요. 내려놓고, 나를 돌보고, 용기를 낸 이 버전의 당신이요. 잔잔한 노래도 좋고, 부엌에서 뛸 수 있는 노래도 좋아요.
 > 끝까지 들어요. 다른 건 아무것도 하지 말고요. 끝부분도 건너뛰지 말고요. 나만의 배경 음악과 함께하는, 나를 위한 5분이에요.
+> 오늘의 노래 규칙: 내 배경 음악도 새로 바뀐다.
 > **오늘의 한 걸음 (5분):** 오늘의 노래: ____ / 왜 나 같은지: ____
 > 체크칸 · 오늘 느낀 것: ____
 
@@ -1383,9 +1413,11 @@ Escúchala completa. Sin hacer nada más. Sin saltarte el final. Cinco minutos p
 
 Tomamos fotos en las bodas, en las vacaciones, en los cumpleaños. Los días normales no tienen fotos. Como si no contaran. Pero casi toda tu vida pasa en días normales.
 
-Hoy vas a tomar una foto que no sea para nadie. No para subirla. No para quedar bien. Una foto de algo que diga "así estoy ahora": tu taza de café con la marca de labial, la planta que sobrevivió, tus tenis gastados en la banqueta, la luz de la tarde en tu cuarto.
+Hoy vas a tomar una foto que no sea para nadie. No para subirla. No para quedar bien. Una foto de algo que diga "así estoy ahora": tu taza de café con la huella de la mañana, la planta que sobrevivió, tus tenis gastados en la banqueta, la luz de la tarde en tu cuarto.
 
-Dentro de un año la vas a ver y vas a decir: ah, sí. Ahí empezó algo.
+Es la pareja de la foto vieja del Día 5. Esta la tomas tú, hoy. Dentro de un año la vas a ver y vas a decir: ah, sí. Ahí empezó algo.
+
+La regla de la foto sin pose: un día normal también merece quedar en la cámara.
 
 *Normal days never get photos, but most of life happens in them. Today, take one photo just for you of something that says "this is me now." Don't post it.*
 
@@ -1404,8 +1436,9 @@ Toma la foto. Guárdala en un álbum llamado "30 días". Escribe aquí qué foto
 > **문구:** 오늘도 추억이 될 자격이 있어.
 > **포즈 없는 사진의 규칙**
 > 우리는 결혼식, 휴가, 생일에 사진을 찍어요. 평범한 날에는 사진이 없어요. 마치 그날은 치지 않는 것처럼요. 하지만 인생의 거의 전부는 평범한 날에 일어나요.
-> 오늘은 누구를 위한 것도 아닌 사진을 한 장 찍어요. 올리려고도, 잘 보이려고도 아니에요. "지금 나는 이래"라고 말해 주는 무언가의 사진이요. 립스틱 자국이 남은 커피잔, 살아남은 화분, 길 위의 낡은 운동화, 방에 들어온 오후 햇살.
-> 1년 뒤에 이 사진을 보고 말할 거예요. 아, 맞아. 여기서 뭔가 시작됐지.
+> 오늘은 누구를 위한 것도 아닌 사진을 한 장 찍어요. 올리려고도, 잘 보이려고도 아니에요. "지금 나는 이래"라고 말해 주는 무언가의 사진이요. 아침의 흔적이 남은 커피잔, 살아남은 화분, 길 위의 낡은 운동화, 방에 들어온 오후 햇살.
+> 5일차의 옛날 사진과 짝이 되는 사진이에요. 이건 오늘, 당신이 찍어요. 1년 뒤에 이 사진을 보고 말할 거예요. 아, 맞아. 여기서 뭔가 시작됐지.
+> 포즈 없는 사진의 규칙: 평범한 하루도 카메라에 남을 자격이 있다.
 > **오늘의 한 걸음 (5분):** 사진을 찍어요. "30일"이라는 앨범에 저장해요. 무엇을 왜 찍었는지 여기에 적어요. (오늘의 사진: ____)
 > 체크칸 · 오늘 느낀 것: ____
 
@@ -1425,9 +1458,9 @@ Treinta días. Tal vez marcaste todas las casillas. Tal vez marcaste la mitad. L
 
 Regresa un momento al Día 1. A la mochila, a las piedras que no eran tuyas. Esa persona que abrió este diario no sabía si iba a llegar. Llegaste.
 
-Hoy le escribes a ella. A la de la primera página. Cuéntale qué soltaste, qué te atreviste a hacer, qué descubriste de ti. No le prometas nada. Solo cuéntale. Y luego dale las gracias por haber empezado. Sin ella, no estarías aquí.
+Hoy le escribes a esa persona. A la de la primera página. Cuéntale qué soltaste, qué te atreviste a hacer, qué descubriste de ti. No le prometas nada. Solo cuéntale. Y luego dale las gracias por haber empezado. Sin esa persona, no estarías aquí.
 
-*Thirty days. Whether you ticked every box or half of them, you're here. Today, write a short letter to the person who opened this journal on Day 1. Tell her what changed. Thank her for starting.*
+*Thirty days. Whether you ticked every box or half of them, you're here. Today, write a short letter to the person who opened this journal on Day 1. Tell them what changed. Thank them for starting.*
 
 #### El paso de hoy (5 minutos)
 
@@ -1462,11 +1495,11 @@ Hace treinta días te calificaste en tres cosas. Ahora hazlo otra vez, sin mirar
 
 | | Día 1 | Día 30 | Diferencia |
 |---|---|---|---|
-| Energía (0 a 10) | ____ | ____ | ____ |
-| Calma (0 a 10) | ____ | ____ | ____ |
-| Cariño conmigo (0 a 10) | ____ | ____ | ____ |
+| Energía (1 a 10) | ____ | ____ | ____ |
+| Calma (1 a 10) | ____ | ____ | ____ |
+| Cariño conmigo (1 a 10) | ____ | ____ | ____ |
 
-**Lo que le escribí a mi yo del futuro el Día 1:** _______________________________
+**Lo que escribí el Día 1 en "Una línea para mí, dentro de 30 días":** _______________
 **¿Se cumplió?** _______________________________
 
 Si un número subió, aunque sea uno, míralo bien. No es emoción del momento. No es suerte. Es lo que hiciste treinta veces. Eso no es entusiasmo, es evidencia.
@@ -1478,8 +1511,8 @@ Y si algún número no se movió, también está bien. Algunas cosas tardan más
 > **한국어 (검토용)**
 > **도착 지점**
 > 30일 전에 세 가지 점수를 매겼어요. 첫 쪽을 보지 말고 다시 매겨 봐요. 그다음 비교해요.
-> (표: 에너지 / 마음의 평온 / 나를 대하는 다정함 · 1일차 · 30일차 · 차이)
-> 1일차에 미래의 나에게 쓴 말: ____ / 이루어졌나? ____
+> (표: 에너지 / 마음의 평온 / 나를 향한 다정함(각 1~10) · 1일차 · 30일차 · 차이)
+> 1일차 "30일 뒤의 나에게 한 줄"에 쓴 말: ____ / 이루어졌나? ____
 > 숫자가 하나라도 올랐다면 잘 봐요. 순간의 감정이 아니에요. 운도 아니에요. 서른 번 해낸 일이에요. 그건 열정이 아니라 증거예요.
 > 그리고 어떤 숫자가 그대로여도 괜찮아요. 어떤 건 드러나는 데 더 오래 걸려요. 씨앗은 언제 싹트기 시작하는지 알려 주지 않아요.
 
@@ -1528,7 +1561,7 @@ El diario se acaba. Lo que funcionó, no. Repasa los treinta días y elige cinco
 **Las cuatro semanas:**
 - **Semana 1 · Soltar.** Mirar lo que cargas y dejar lo que no es tuyo.
 - **Semana 2 · Cuidarte.** Tratarte como a alguien que vale la pena cuidar.
-- **Semana 3 · Atreverte.** Pequeñas valentías: una opinión, un no, algo nuevo, una pregunta.
+- **Semana 3 · Atreverte.** Pequeñas valentías: una opinión, un pedido, algo nuevo, una pregunta.
 - **Semana 4 · Quedarte contigo.** Estar contigo sin escapar, y descubrir que eres buena compañía.
 
 **La única regla si fallas:** no empiezas de nuevo, no repones días. Solo haces la página de hoy.
@@ -1538,7 +1571,7 @@ El diario se acaba. Lo que funcionó, no. Repasa los treinta días y elige cinco
 > **한국어 (검토용)**
 > **한 쪽으로 보는 방법**
 > 매일: ① 문구를 읽는다 ② 규칙을 읽는다 ③ 5분짜리 한 걸음을 한다 ④ 체크한다 ⑤ "오늘 느낀 것"에 한 줄 쓴다.
-> 4주: 1주 내려놓기(짊어진 것을 보고 내 것이 아닌 걸 내려놓기) · 2주 나를 돌보기(돌볼 가치가 있는 사람처럼 나를 대하기) · 3주 용기 내기(작은 용기: 의견 하나, 거절 하나, 새로운 것, 질문 하나) · 4주 나와 함께 있기(도망치지 않고 나와 있으며, 내가 좋은 동행임을 알아 가기).
+> 4주: 1주 내려놓기(짊어진 것을 보고 내 것이 아닌 걸 내려놓기) · 2주 나를 돌보기(돌볼 가치가 있는 사람처럼 나를 대하기) · 3주 용기 내기(작은 용기: 의견 하나, 부탁 하나, 새로운 것, 질문 하나) · 4주 나와 함께 있기(도망치지 않고 나와 있으며, 내가 좋은 동행임을 알아 가기).
 > 빠뜨렸을 때 단 하나의 규칙: 다시 시작하지 않고, 밀린 날을 채우지 않는다. 오늘 쪽만 한다.
 
 ---
@@ -1569,7 +1602,7 @@ El diario se acaba. Lo que funcionó, no. Repasa los treinta días y elige cinco
 
 ## Bonus 1 · Inicio rápido: 7 días
 
-*¿No tienes cabeza para treinta días? Empieza con siete. Uno de cada tema, más dos para cerrar.*
+*¿No tienes cabeza para treinta días? Empieza con siete. Siete pasos sacados del diario, uno al día.*
 
 | Día | Paso | De la semana |
 |---|---|---|
@@ -1579,14 +1612,14 @@ El diario se acaba. Lo que funcionó, no. Repasa los treinta días y elige cinco
 | 4 | Pide algo pequeño exactamente como lo quieres. | Atreverte |
 | 5 | Ten una cita de cinco minutos contigo, sin celular. | Quedarte contigo |
 | 6 | Antes de dormir, di en voz alta una cosa que hiciste bien hoy. | Quedarte contigo |
-| 7 | Escribe cinco veces en que fuiste valiente y una promesa pequeña para mañana. | Cierre |
+| 7 | Escribe cinco veces en que fuiste valiente. | Cierre |
 
 *Seven days, one step each. When you finish, if you want more, open the full journal on Day 1.*
 
 > **한국어 (검토용)**
 > **보너스 1 · 빠른 시작: 7일**
-> 30일은 엄두가 안 나요? 7일로 시작해요. 주제마다 하나씩, 그리고 마무리 둘.
-> 1일 짊어진 것 세 가지를 적고 내 것이 아닌 것 하나 지우기(내려놓기) · 2일 휴대폰 보기 전에 첫 물 한 잔 천천히 마시기(나를 돌보기) · 3일 평소 삼키던 의견 하나 소리 내 말하기(용기) · 4일 작은 것 하나를 원하는 그대로 정확히 부탁하기(용기) · 5일 휴대폰 없이 나와 5분 약속(나와 함께) · 6일 자기 전에 오늘 잘한 일 하나 소리 내 말하기(나와 함께) · 7일 용감했던 다섯 번과 내일을 위한 작은 약속 하나 적기(마무리)
+> 30일은 엄두가 안 나요? 7일로 시작해요. 다이어리에서 고른 일곱 걸음, 하루에 하나씩.
+> 1일 짊어진 것 세 가지를 적고 내 것이 아닌 것 하나 지우기(내려놓기) · 2일 휴대폰 보기 전에 첫 물 한 잔 천천히 마시기(나를 돌보기) · 3일 평소 삼키던 의견 하나 소리 내 말하기(용기) · 4일 작은 것 하나를 원하는 그대로 정확히 부탁하기(용기) · 5일 휴대폰 없이 나와 5분 약속(나와 함께) · 6일 자기 전에 오늘 잘한 일 하나 소리 내 말하기(나와 함께) · 7일 용감했던 다섯 번 적기(마무리)
 > 7일, 하루 한 걸음. 끝나고 더 하고 싶으면 본편 1일차를 펼쳐요.
 
 ---

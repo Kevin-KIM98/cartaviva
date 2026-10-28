@@ -1,6 +1,6 @@
 # La tienda de las frases perdidas — 설계 + 견본 (승인 대기)
 
-> 상태: 원고 완성(2026-10-27). 설계·1장 견본 승인 후 작성. PDF 제작 전.
+> 상태: 원고 완성 + 독자 검토 반영(2026-10-28). PDF는 docs/ebooks/pdf/, 빌더 tools/ebook/build_ebook.py (SPEC 5.22).
 > `한국어 번역 (검토용)` 부분은 책에 넣지 않는다(영주 해석용).
 > 인물·사건 모두 창작. 장 끝 문구는 자체 작성, `check-phrases.mjs` 통과(실패 0·경고 0).
 
@@ -17,7 +17,7 @@
 | 톤 | 따뜻하고 살짝 웃김. 유머는 이야기 속에서만, 카드 문구는 감성 톤 |
 | 독자 | 감성 문구를 저장·공유하는 스페인어권 독자, 선물용 |
 | 가격 | $7 |
-| 분량(예상) | 장당 약 900~1,400단어(승인된 1장 길이 기준), 약 60쪽 |
+| 분량 | 장당 약 900~1,400단어, 61쪽(판매용 PDF, 6×9in) |
 
 ### 세계관과 인물
 - **가게**: 코요아칸의 좁은 골목, 간판 없이 문에 "Se buscan frases perdidas"(잃어버린 문장 찾아 드림)만 적힌 가게. 벽 가득 서랍, 서랍마다 봉투(sobre)
@@ -54,7 +54,7 @@
 
 ### Cajón 1 · El señor que quemó los tamales
 
-La tienda no tenía letrero. Solo un papel pegado en la puerta, escrito a mano con tinta verde: *Se buscan frases perdidas*. Bruno pensaba que eso era lo más triste que había visto en su vida, y llevaba apenas tres días ahí.
+La tienda no tenía letrero. Solo un papel pegado en la puerta, escrito a mano con tinta verde: *Se buscan frases perdidas*, y abajo, más chiquito, una línea que Bruno nunca se había molestado en leer. Bruno pensaba que eso era lo más triste que había visto en su vida, y llevaba apenas tres días ahí.
 
 —Abuela, nadie va a entrar —dijo, con los pies sobre una caja—. Está lloviendo. Y además, nadie pierde frases. La gente pierde llaves.
 
@@ -156,7 +156,7 @@ Don Aurelio dejó sobre el mostrador un paquete envuelto en una servilleta de te
 
 —Esta vez él no tenía tele —dijo Ernesto.
 
-Se fueron peleando hasta la esquina. Bruno los vio por la ventana: uno le acomodaba al otro la bufanda, el otro lo dejaba.
+Se fueron peleando hasta la esquina. Bruno los vio por la ventana: uno le acomodaba al otro el cuello de la camisa, el otro lo dejaba.
 
 Coma ya se había subido al mostrador y olfateaba la servilleta con mucho interés.
 
@@ -179,7 +179,7 @@ Bruno abrió su cuaderno, tachó *Esto no tiene sentido* y escribió debajo: *Bu
 
 **서랍 1 · 타말레를 태운 할아버지**
 
-가게에는 간판이 없었다. 문에 초록 잉크로 손수 쓴 종이 한 장만 붙어 있었다. *잃어버린 문장 찾아 드림.* 브루노는 그게 살면서 본 것 중 제일 슬픈 것이라고 생각했다. 가게에 나온 지 겨우 사흘째였는데도.
+가게에는 간판이 없었다. 문에 초록 잉크로 손수 쓴 종이 한 장만 붙어 있었다. *잃어버린 문장 찾아 드림.* 그 아래에는 더 작은 글씨로 한 줄이 더 있었는데, 브루노는 한 번도 읽어 볼 생각을 하지 않았다. 브루노는 그게 살면서 본 것 중 제일 슬픈 것이라고 생각했다. 가게에 나온 지 겨우 사흘째였는데도.
 
 "할머니, 아무도 안 들어올 거예요." 브루노가 상자 위에 발을 올린 채 말했다. "비 오잖아요. 그리고 문장을 잃어버리는 사람은 없어요. 사람들은 열쇠를 잃어버리죠."
 
@@ -281,7 +281,7 @@ Bruno abrió su cuaderno, tachó *Esto no tiene sentido* y escribió debajo: *Bu
 
 "이번엔 얘네 집에 텔레비전이 없었거든." 에르네스토 할아버지가 말했다.
 
-두 사람은 모퉁이까지 티격태격하며 걸어갔다. 브루노는 창문으로 그들을 지켜봤다. 한 사람이 다른 사람의 목도리를 고쳐 매 주었고, 다른 사람은 가만히 맡겨 두었다.
+두 사람은 모퉁이까지 티격태격하며 걸어갔다. 브루노는 창문으로 그들을 지켜봤다. 한 사람이 다른 사람의 셔츠 깃을 바로잡아 주었고, 다른 사람은 가만히 맡겨 두었다.
 
 코마는 벌써 계산대 위에 올라가 냅킨 냄새를 아주 열심히 맡고 있었다.
 
@@ -328,6 +328,8 @@ La campanita sonó a las cuatro y diez. Entró una muchacha con uniforme de prep
 Bruno salió de debajo del mostrador con polvo en el pelo. Valeria lo vio y se puso todavía más roja. Bruno, por solidaridad, también se puso rojo, y no supo por qué.
 
 Valeria no quería sentarse. Quería, según explicó muy rápido y sin respirar, una frase. Una sola. Tres palabras, en realidad, que ya conocía, que todo el mundo conocía, que salían en todas las canciones y en todas las películas, y que ella no podía decir.
+
+El celular de Bruno vibró sobre el mostrador. En la pantalla decía *Ma*. Él lo volteó boca abajo sin contestar. Valeria lo vio hacerlo y no dijo nada.
 
 —"Te quiero" —dijo Bruno, porque alguien tenía que decirlo.
 
@@ -407,7 +409,7 @@ A la mañana siguiente, cuando Bruno abrió la cortina de metal, había un papel
 
 Doblado dentro de la hoja estaba el sobre azul, cerrado.
 
-Doña Remedios lo tomó, lo miró un momento y, sin abrirlo, lo devolvió al cajón de la manija de vidrio. Esta vez lo alcanzó sola, de puntitas.
+Doña Remedios lo tomó, lo miró un momento y, sin abrirlo, lo devolvió al cajón de la manija de vidrio. Esta vez subió ella la escalera, despacio, y no dejó que Bruno la ayudara.
 
 Bruno arrugó la hoja. Luego la alisó contra el mostrador, con cuidado, y la guardó entre las páginas de su cuaderno. Abrió el cuaderno en la página siguiente.
 
@@ -451,6 +453,8 @@ Abajo, en una esquina, con letra más chiquita, escribió *llamar a ma*, y luego
 브루노가 머리에 먼지를 뒤집어쓴 채 계산대 밑에서 나왔다. 발레리아는 브루노를 보더니 더 빨개졌다. 브루노도 연대감에서인지 같이 빨개졌는데, 이유는 몰랐다.
 
 발레리아는 앉고 싶어 하지 않았다. 아이가 숨도 안 쉬고 아주 빠르게 설명한 바로는, 문장 하나가 필요했다. 딱 하나. 사실은 세 단어였다(스페인어로는 두 단어). 이미 알고 있고, 세상 사람 모두가 알고 있고, 모든 노래와 모든 영화에 나오는데, 자기는 말하지 못하는 말.
+
+브루노의 휴대폰이 계산대 위에서 진동했다. 화면에 *엄마*라고 떠 있었다. 브루노는 받지 않고 휴대폰을 뒤집어 놓았다. 발레리아는 그걸 보고도 아무 말 하지 않았다.
 
 "'사랑해.'" 브루노가 말했다. 누군가는 말해야 했으니까.
 
@@ -530,7 +534,7 @@ Abajo, en una esquina, con letra más chiquita, escribió *llamar a ma*, y luego
 
 종이 안에 하늘색 봉투가 봉해진 채로 접혀 들어 있었다.
 
-레메디오스 할머니는 봉투를 집어 잠시 바라보더니, 열지 않고 유리 손잡이 서랍에 다시 넣었다. 이번에는 혼자서, 까치발로 닿았다.
+레메디오스 할머니는 봉투를 집어 잠시 바라보더니, 열지 않고 유리 손잡이 서랍에 다시 넣었다. 이번에는 할머니가 직접 사다리에 올라갔다. 천천히, 브루노가 도와주지 못하게 하면서.
 
 브루노는 종이를 구겼다. 그러고는 계산대 위에 대고 조심스럽게 펴서, 공책 사이에 끼워 넣었다. 그리고 다음 장을 폈다.
 
@@ -546,7 +550,7 @@ Abajo, en una esquina, con letra más chiquita, escribió *llamar a ma*, y luego
 
 ### Cajón 3 · El hombre que llegó tarde a despedirse
 
-Ese jueves Bruno descubrió el cajón número cuarenta y uno, y se dio cuenta de que eso era exactamente lo que faltaba para que se acabara el verano: cuarenta y un días. Lo apuntó en la esquina de su cuaderno, *faltan 41*, y lo rodeó con un círculo. Luego pensó que rodearlo con un círculo lo hacía parecer emocionado, y lo tachó.
+Ese jueves Bruno descubrió el cajón número cincuenta y uno, y se dio cuenta de que eso era exactamente lo que faltaba para que se acabara el verano: cincuenta y un días. Lo apuntó en la esquina de su cuaderno, *faltan 51*, y lo rodeó con un círculo. Luego pensó que rodearlo con un círculo lo hacía parecer emocionado, y lo tachó.
 
 —¿Qué tanto escribes? —preguntó su abuela, que estaba pegando con cinta una etiqueta que decía *34* en un cajón que antes decía *43*.
 
@@ -600,7 +604,7 @@ Nadie dijo nada. Afuera, el afilador pasó otra vez, silbando.
 
 —Gracias —dijo Doña Remedios—. Eso pesa mucho. Se lo agradezco.
 
-Fue a los cajones del lado de la ventana, los que les daba el sol en la tarde y tenían la madera más clara. Abrió uno a la altura de su pecho. Sacó un sobre blanco, sencillo, con una estampilla vieja pegada al revés.
+Fue a los cajones del lado de la ventana, a los que les daba el sol en la tarde y tenían la madera más clara. Abrió uno a la altura de su pecho. Sacó un sobre blanco, sencillo, con una estampilla vieja pegada al revés.
 
 —Este se lee en el rosario, en voz alta, delante de todos. No antes. Y luego dígales lo que me dijo a mí.
 
@@ -644,7 +648,7 @@ Bruno abrió su cuaderno.
 
 *Cliente 3. Héctor, chofer de camión. Pagó con: 25 minutos en la calle de atrás. Se llevó un sobre blanco. Regresó con una camiseta chica y DEJÓ un sobre. ¿La gente también trae sobres? Preguntar. (Ya pregunté. Contestó horóscopo.)*
 
-Más abajo vio el *faltan 41* tachado. Lo miró un rato. Luego escribió al lado, muy chiquito: *ojalá fueran más*. Y cerró el cuaderno de golpe, como si eso lo hubiera escrito otra persona.
+Más abajo vio el *faltan 51* tachado. Lo miró un rato. Luego escribió al lado, muy chiquito: *ojalá fueran más*. Y cerró el cuaderno de golpe, como si eso lo hubiera escrito otra persona.
 
 #### El sobre del cajón 3
 
@@ -655,7 +659,7 @@ Más abajo vio el *faltan 41* tachado. Lo miró un rato. Luego escribió al lado
 
 ### 서랍 3 · 작별 인사에 늦은 남자
 
-그 목요일, 브루노는 마흔한 번째 서랍을 발견했고, 그게 여름이 끝나기까지 남은 날수와 정확히 같다는 걸 깨달았다. 마흔하루. 공책 구석에 *41일 남음*이라고 적고 동그라미를 쳤다. 그러다 동그라미를 치니까 신난 것처럼 보인다는 생각이 들어서 줄을 그어 지웠다.
+그 목요일, 브루노는 쉰한 번째 서랍을 발견했고, 그게 여름이 끝나기까지 남은 날수와 정확히 같다는 걸 깨달았다. 쉰하루. 공책 구석에 *51일 남음*이라고 적고 동그라미를 쳤다. 그러다 동그라미를 치니까 신난 것처럼 보인다는 생각이 들어서 줄을 그어 지웠다.
 
 "뭘 그렇게 적니?" 할머니가 물었다. 예전엔 *43*이라고 쓰여 있던 서랍에 *34*라고 쓴 라벨을 테이프로 붙이고 있었다.
 
@@ -753,7 +757,7 @@ Más abajo vio el *faltan 41* tachado. Lo miró un rato. Luego escribió al lado
 
 *손님 3. 엑토르, 트럭 기사. 계산: 뒷골목에서 보낸 25분. 흰 봉투를 가져감. 작은 티셔츠를 입고 다시 와서 봉투를 두고 감. 사람들이 봉투를 가져오기도 함? 물어보기. (물어봄. 대답: 별자리 운세.)*
 
-그 아래로 줄 그어 지운 *41일 남음*이 보였다. 브루노는 그걸 한참 바라봤다. 그러고는 옆에 아주 작게 적었다. *더 많았으면 좋겠다.* 그리고 다른 사람이 쓰기라도 한 것처럼 공책을 탁 덮었다.
+그 아래로 줄 그어 지운 *51일 남음*이 보였다. 브루노는 그걸 한참 바라봤다. 그러고는 옆에 아주 작게 적었다. *더 많았으면 좋겠다.* 그리고 다른 사람이 쓰기라도 한 것처럼 공책을 탁 덮었다.
 
 #### 서랍 3의 봉투
 
@@ -765,11 +769,11 @@ Más abajo vio el *faltan 41* tachado. Lo miró un rato. Luego escribió al lado
 
 Lupita entró a la tienda como entra una tormenta: primero el ruido, luego el viento, y al final uno se da cuenta de que ya está todo mojado.
 
-El ruido eran tres niños. El viento era Lupita, con dos bolsas del mercado en cada mano, un manojo de cilantro asomándose de una y una piña entera en la otra. Lo mojado fue el niño más chico, que traía un vaso de tejate y lo derramó en el primer escalón.
+El ruido eran tres niños. El viento era Lupita, con dos bolsas del mercado en cada mano, un manojo de cilantro asomándose de una y una piña entera en la otra. Lo mojado fue el niño más chico, que traía un vaso de agua de horchata y lo derramó en el primer escalón.
 
-—¡Santiago! —dijo Lupita—. Perdón, señora, perdón. Ahorita lo limpio. ¿Tiene un trapo? Yo lo limpio. Mía, no toques eso. Emilio, suelta a la gata.
+—¡Tadeo! —dijo Lupita—. Perdón, señora, perdón. Ahorita lo limpio. ¿Tiene un trapo? Yo lo limpio. Mía, no toques eso. Leo, suelta a la gata.
 
-Emilio soltó a la gata. Coma subió al cajón más alto que pudo alcanzar de un salto y desde ahí miró a la familia con el desprecio de una reina en el exilio.
+Leo soltó a la gata. Coma subió al cajón más alto que pudo alcanzar de un salto y desde ahí miró a la familia con el desprecio de una reina en el exilio.
 
 Bruno trajo el trapo. Lupita ya estaba de rodillas limpiando antes de que él llegara. Tendría treinta y tantos años, el pelo recogido en una cola con una liga de las que se usan para los billetes, y la cara de alguien que había dormido en pedazos.
 
@@ -779,15 +783,15 @@ Bruno trajo el trapo. Lupita ya estaba de rodillas limpiando antes de que él ll
 
 —No, si ya me voy. Nada más vine porque… —Lupita se quedó callada, con el trapo en la mano—. No sé por qué vine. Pasé muchas veces por aquí. Hoy entré.
 
-Mientras tanto, la niña, Mía, había descubierto los cajones. Abría uno, lo cerraba, abría otro. Bruno la siguió para que no rompiera nada. Mía llegó detrás del mostrador, a un cajón que Bruno no había notado nunca: más oscuro que los demás, sin número, con una manija de fierro que tenía forma de hoja.
+Mientras tanto, la niña, Mía, había descubierto los cajones. Abría uno, lo cerraba, abría otro. Bruno la siguió para que no rompiera nada. Mía llegó detrás del mostrador, a un cajón que Bruno no había notado nunca: más oscuro que los demás, sin número y sin manija: solo un agujerito redondo para meter el dedo.
 
-—Ese tiene llave —dijo Mía, jalando.
+—Ese no tiene agarradera —dijo Mía, metiendo el dedo.
 
-—A ver, déjame —dijo Bruno, y puso la mano en la manija. Sintió curiosidad, de pronto, una curiosidad enorme. Jaló un poquito.
+—A ver, déjame —dijo Bruno, y metió el dedo en el agujerito. Sintió curiosidad, de pronto, una curiosidad enorme. Jaló un poquito.
 
 —Bruno. Ese no.
 
-La voz de su abuela no fue fuerte. Fue otra cosa. Fue una voz que Bruno no le había oído nunca, dura y quieta como una piedra en el río. Soltó la manija como si quemara.
+La voz de su abuela no fue fuerte. Fue otra cosa. Fue una voz que Bruno no le había oído nunca, dura y quieta como una piedra en el río. Sacó el dedo como si quemara.
 
 —Perdón —dijo.
 
@@ -795,7 +799,7 @@ Doña Remedios cerró los ojos un segundo. Cuando los abrió, ya era otra vez el
 
 —Ese es mío —dijo, más suave—. Ven, Mía, aquí hay unos botones que nadie usa. Puedes ordenarlos por colores.
 
-Mía se sentó en el suelo con la caja de botones. Santiago se durmió de golpe sobre una de las bolsas del mercado, con la cara pegada a la piña. Emilio se puso a ver los videos del celular de su mamá. Por primera vez desde que entraron, hubo silencio.
+Mía se sentó en el suelo con la caja de botones. Tadeo se durmió de golpe sobre una de las bolsas del mercado, con la cara pegada a la piña. Leo se puso a ver los videos del celular de su mamá. Por primera vez desde que entraron, hubo silencio.
 
 Lupita miró ese silencio como si fuera un plato que no había pedido.
 
@@ -811,15 +815,15 @@ Lupita se rio, una risa cansada.
 
 Bruno, que estaba recogiendo los botones que Mía tiraba fuera de la caja, se quedó quieto.
 
-—Y lo verdadero —dijo Lupita, más bajo, mirando a Santiago dormido— es que a veces, cuando voy al mercado, me quedo en el carro en el estacionamiento. Diez minutos. Pongo el celular en la oreja para que parezca que estoy hablando con alguien, por si pasa un conocido. Y no hablo con nadie. Nada más me quedo ahí. Y un día, uno solo, pensé en arrancar y no regresar. Nada más un ratito. Llegar a la carretera y ver qué se sentía. No lo hice. Pero lo pensé. Y desde ese día me da miedo decir "estoy cansada", porque siento que si lo digo voy a decir lo otro también.
+—Y lo verdadero —dijo Lupita, más bajo, mirando a Tadeo dormido— es que a veces, cuando voy al mercado, me quedo en el carro en el estacionamiento. Diez minutos. Pongo el celular en la oreja para que parezca que estoy hablando con alguien, por si pasa un conocido. Y no hablo con nadie. Nada más me quedo ahí. Y un día, uno solo, pensé en arrancar y no regresar. Nada más un ratito. Llegar a la carretera y ver qué se sentía. No lo hice. Pero lo pensé. Y desde ese día me da miedo decir "estoy cansada", porque siento que si lo digo voy a decir lo otro también.
 
-Bruno sintió algo en el estómago, como cuando el elevador baja de repente. Pensó en una cocina en Guadalajara, en una puerta que se cerraba muy despacio para no hacer ruido, en su mamá sentada en el carro afuera de la casa con el motor apagado, una noche que él no debía haber visto desde la ventana. Bajó la vista a los botones. Los separó por colores, rápido, todos los rojos juntos.
+Bruno sintió algo en el estómago, como cuando el elevador baja de repente. Pensó en un coche con el motor apagado afuera de una casa en Guadalajara, y dejó de pensar. Bajó la vista a los botones. Los separó por colores, rápido, todos los rojos juntos.
 
 Coma bajó del cajón alto. Cruzó por encima de Bruno, saltó al mostrador y se acostó frente a Lupita, panza arriba, cosa que nunca hacía con nadie.
 
 —Gracias, mija —dijo Doña Remedios—. Esto se lo agradezco mucho. Y le digo una cosa gratis, que no se cobra: pensarlo no es hacerlo. Pensarlo es avisar.
 
-Lupita se limpió la cara con el mismo trapo con que había limpiado el tejate, y luego se dio cuenta, y se rio de verdad.
+Lupita se limpió la cara con el mismo trapo con que había limpiado la horchata, y luego se dio cuenta, y se rio de verdad.
 
 La abuela fue a los cajones de abajo, los que estaban junto al piso, y abrió uno pequeño, con olor a canela. Sacó un sobre amarillo, gordito.
 
@@ -839,7 +843,7 @@ El domingo siguiente, la abuela le dijo a Bruno que se pusiera una camisa con bo
 
 La fonda de Lupita tenía mesas de plástico rojo y manteles de cuadritos, y un letrero nuevo en la puerta, escrito con plumón grueso: *DOMINGOS: LA SEÑORA DESCANSA. COCINA EL SEÑOR. PACIENCIA.*
 
-Adentro olía a frijoles y un poco a quemado. El esposo de Lupita, un hombre enorme con un mandil de flores que claramente no era suyo, iba de la cocina a las mesas con una cara de concentración total. Emilio tomaba las órdenes en una libreta. Mía repartía servilletas, una por persona, muy seria. Santiago estaba sentado en el mostrador comiéndose una tortilla sin nada.
+Adentro olía a frijoles y un poco a quemado. El esposo de Lupita, un hombre enorme con un mandil de flores que claramente no era suyo, iba de la cocina a las mesas con una cara de concentración total. Leo tomaba las órdenes en una libreta. Mía repartía servilletas, una por persona, muy seria. Tadeo estaba sentado en el mostrador comiéndose una tortilla sin nada.
 
 Lupita estaba en una mesa del fondo, sola, con un café de olla y una revista. Tenía los pies sobre otra silla. Cuando los vio, levantó la mano y sonrió, y no era la sonrisa de premio. Era una sonrisa más chiquita y más de verdad.
 
@@ -870,11 +874,11 @@ Y abajo, después de pensarlo mucho: *¿ma también se queda en el carro?* Esa l
 
 루피타는 폭풍이 들이닥치듯 가게에 들어왔다. 먼저 소리, 그다음엔 바람, 그리고 마지막엔 이미 모든 게 젖어 버렸다는 걸 깨닫게 되는 식으로.
 
-소리는 아이 셋이었다. 바람은 루피타였다. 양손에 시장 봉지를 두 개씩 들었는데, 한 봉지에서는 고수 한 다발이 삐져나와 있었고 다른 봉지에는 파인애플이 통째로 들어 있었다. 젖은 건 막내 때문이었다. 테하테(옥수수·카카오 음료) 한 컵을 들고 와서 첫 계단에 쏟았다.
+소리는 아이 셋이었다. 바람은 루피타였다. 양손에 시장 봉지를 두 개씩 들었는데, 한 봉지에서는 고수 한 다발이 삐져나와 있었고 다른 봉지에는 파인애플이 통째로 들어 있었다. 젖은 건 막내 때문이었다. 오르차타 한 컵을 들고 와서 첫 계단에 쏟았다.
 
-"산티아고!" 루피타가 말했다. "죄송해요, 할머니, 죄송해요. 금방 닦을게요. 걸레 있으세요? 제가 닦을게요. 미아, 그거 만지지 마. 에밀리오, 고양이 놔줘."
+"타데오!" 루피타가 말했다. "죄송해요, 할머니, 죄송해요. 금방 닦을게요. 걸레 있으세요? 제가 닦을게요. 미아, 그거 만지지 마. 레오, 고양이 놔줘."
 
-에밀리오가 고양이를 놓아주었다. 코마는 한 번에 뛰어오를 수 있는 가장 높은 서랍 위로 올라가, 거기서 망명 중인 여왕 같은 경멸의 눈빛으로 가족을 내려다보았다.
+레오가 고양이를 놓아주었다. 코마는 한 번에 뛰어오를 수 있는 가장 높은 서랍 위로 올라가, 거기서 망명 중인 여왕 같은 경멸의 눈빛으로 가족을 내려다보았다.
 
 브루노가 걸레를 가져왔다. 브루노가 닿기도 전에 루피타는 벌써 무릎을 꿇고 닦고 있었다. 서른 몇 살쯤 돼 보였고, 지폐 묶을 때 쓰는 고무줄로 머리를 하나로 묶었으며, 잠을 토막토막 잔 사람의 얼굴이었다.
 
@@ -884,15 +888,15 @@ Y abajo, después de pensarlo mucho: *¿ma también se queda en el carro?* Esa l
 
 "아니에요, 이제 가야죠. 그냥 온 건데…" 루피타가 걸레를 손에 든 채 말을 멈췄다. "왜 왔는지 모르겠어요. 여기 앞을 여러 번 지나갔어요. 오늘은 들어왔네요."
 
-그동안 딸 미아가 서랍들을 발견했다. 하나를 열고, 닫고, 다른 걸 열었다. 브루노는 아이가 아무것도 깨뜨리지 않게 따라다녔다. 미아는 계산대 뒤로 들어가 브루노가 한 번도 눈여겨본 적 없는 서랍 앞에 섰다. 다른 서랍들보다 색이 어둡고, 번호가 없고, 나뭇잎 모양의 쇠 손잡이가 달린 서랍이었다.
+그동안 딸 미아가 서랍들을 발견했다. 하나를 열고, 닫고, 다른 걸 열었다. 브루노는 아이가 아무것도 깨뜨리지 않게 따라다녔다. 미아는 계산대 뒤로 들어가 브루노가 한 번도 눈여겨본 적 없는 서랍 앞에 섰다. 다른 서랍들보다 색이 어둡고, 번호도 손잡이도 없이, 손가락을 넣는 동그란 구멍 하나만 뚫린 서랍이었다.
 
-"이건 잠겨 있어." 미아가 손잡이를 당기며 말했다.
+"이건 손잡이가 없어." 미아가 손가락을 넣으며 말했다.
 
-"어디 봐, 비켜 봐." 브루노가 말하고 손잡이에 손을 올렸다. 갑자기 호기심이 생겼다. 어마어마한 호기심이. 브루노는 살짝 당겼다.
+"어디 봐, 비켜 봐." 브루노가 말하고 구멍에 손가락을 넣었다. 갑자기 호기심이 생겼다. 어마어마한 호기심이. 브루노는 살짝 당겼다.
 
 "브루노. 그건 안 돼."
 
-할머니의 목소리는 크지 않았다. 다른 무엇이었다. 브루노가 한 번도 들어 본 적 없는 목소리였다. 강물 속 돌처럼 단단하고 고요한 목소리. 브루노는 데기라도 한 것처럼 손잡이를 놓았다.
+할머니의 목소리는 크지 않았다. 다른 무엇이었다. 브루노가 한 번도 들어 본 적 없는 목소리였다. 강물 속 돌처럼 단단하고 고요한 목소리. 브루노는 데기라도 한 것처럼 손가락을 뺐다.
 
 "죄송해요." 브루노가 말했다.
 
@@ -900,7 +904,7 @@ Y abajo, después de pensarlo mucho: *¿ma también se queda en el carro?* Esa l
 
 "그건 내 거야." 할머니가 더 부드럽게 말했다. "이리 오렴, 미아. 여기 아무도 안 쓰는 단추들이 있단다. 색깔별로 정리해도 돼."
 
-미아는 단추 상자를 들고 바닥에 앉았다. 산티아고는 시장 봉지 하나에 기대 파인애플에 얼굴을 붙인 채 갑자기 잠들어 버렸다. 에밀리오는 엄마 휴대폰으로 영상을 보기 시작했다. 들어온 뒤 처음으로 조용해졌다.
+미아는 단추 상자를 들고 바닥에 앉았다. 타데오는 시장 봉지 하나에 기대 파인애플에 얼굴을 붙인 채 갑자기 잠들어 버렸다. 레오는 엄마 휴대폰으로 영상을 보기 시작했다. 들어온 뒤 처음으로 조용해졌다.
 
 루피타는 그 조용함을 주문하지도 않은 음식을 보듯 바라봤다.
 
@@ -916,15 +920,15 @@ Y abajo, después de pensarlo mucho: *¿ma también se queda en el carro?* Esa l
 
 미아가 상자 밖으로 던지는 단추를 줍고 있던 브루노가 그대로 멈췄다.
 
-"그리고 진짜인 건요." 루피타가 잠든 산티아고를 바라보며 더 낮게 말했다. "가끔 시장에 가면 주차장에서 차 안에 그냥 있어요. 10분 동안. 아는 사람이 지나갈까 봐 누구랑 통화하는 것처럼 휴대폰을 귀에 대고요. 아무하고도 통화 안 해요. 그냥 거기 있어요. 그리고 어느 날, 딱 하루, 시동 걸고 안 돌아가면 어떨까 생각했어요. 잠깐만요. 고속도로까지 가서 어떤 기분인지 보고 싶었어요. 안 했어요. 그래도 생각은 했어요. 그날부터 '나 지쳤어'라고 말하는 게 무서워요. 그 말을 하면 그 다른 말까지 해 버릴 것 같아서요."
+"그리고 진짜인 건요." 루피타가 잠든 타데오를 바라보며 더 낮게 말했다. "가끔 시장에 가면 주차장에서 차 안에 그냥 있어요. 10분 동안. 아는 사람이 지나갈까 봐 누구랑 통화하는 것처럼 휴대폰을 귀에 대고요. 아무하고도 통화 안 해요. 그냥 거기 있어요. 그리고 어느 날, 딱 하루, 시동 걸고 안 돌아가면 어떨까 생각했어요. 잠깐만요. 고속도로까지 가서 어떤 기분인지 보고 싶었어요. 안 했어요. 그래도 생각은 했어요. 그날부터 '나 지쳤어'라고 말하는 게 무서워요. 그 말을 하면 그 다른 말까지 해 버릴 것 같아서요."
 
-브루노는 엘리베이터가 갑자기 내려갈 때처럼 배 속에서 뭔가가 쑥 꺼지는 걸 느꼈다. 과달라하라의 부엌이 떠올랐다. 소리가 나지 않게 아주 천천히 닫히던 문이, 그리고 시동을 끈 채 집 앞에 세운 차 안에 앉아 있던 엄마가 떠올랐다. 창문으로 봐서는 안 됐던 어느 밤이었다. 브루노는 단추로 눈을 내렸다. 빠르게 색깔별로 나눴다. 빨간 것들을 전부 한데 모았다.
+브루노는 엘리베이터가 갑자기 내려갈 때처럼 배 속에서 뭔가가 쑥 꺼지는 걸 느꼈다. 과달라하라의 어느 집 앞에 시동을 끈 채 서 있던 차가 떠올랐다. 그리고 생각을 멈췄다. 브루노는 단추로 눈을 내렸다. 빠르게 색깔별로 나눴다. 빨간 것들을 전부 한데 모았다.
 
 코마가 높은 서랍에서 내려왔다. 브루노 위를 건너 계산대로 뛰어올라, 루피타 앞에 배를 드러내고 누웠다. 누구에게도 하지 않던 짓이었다.
 
 "고마워요, 새댁." 레메디오스 할머니가 말했다. "정말 고맙게 받을게요. 그리고 값 안 받는 거 하나 공짜로 알려 줄게요. 생각하는 건 하는 게 아니에요. 생각하는 건 알리는 거예요."
 
-루피타는 테하테를 닦았던 바로 그 걸레로 얼굴을 닦다가, 그걸 깨닫고는 진짜로 웃었다.
+루피타는 오르차타를 닦았던 바로 그 걸레로 얼굴을 닦다가, 그걸 깨닫고는 진짜로 웃었다.
 
 할머니는 바닥 가까이 있는 아래쪽 서랍들로 가서, 계피 냄새가 나는 작은 서랍 하나를 열었다. 통통한 노란 봉투를 꺼냈다.
 
@@ -944,7 +948,7 @@ Y abajo, después de pensarlo mucho: *¿ma también se queda en el carro?* Esa l
 
 루피타의 식당에는 빨간 플라스틱 테이블과 체크무늬 식탁보가 있었고, 문에는 굵은 마커로 쓴 새 안내문이 붙어 있었다. *일요일: 사모님은 쉽니다. 요리는 사장님이 합니다. 인내심을 가져 주세요.*
 
-안에서는 콩 냄새와 약간 탄 냄새가 났다. 루피타의 남편은 몸집이 아주 큰 남자였는데, 누가 봐도 자기 것이 아닌 꽃무늬 앞치마를 두르고 완전히 집중한 얼굴로 부엌과 테이블 사이를 오가고 있었다. 에밀리오는 수첩에 주문을 받았다. 미아는 아주 진지하게 한 사람당 하나씩 냅킨을 나눠 주었다. 산티아고는 계산대에 앉아 아무것도 안 올린 토르티야를 먹고 있었다.
+안에서는 콩 냄새와 약간 탄 냄새가 났다. 루피타의 남편은 몸집이 아주 큰 남자였는데, 누가 봐도 자기 것이 아닌 꽃무늬 앞치마를 두르고 완전히 집중한 얼굴로 부엌과 테이블 사이를 오가고 있었다. 레오는 수첩에 주문을 받았다. 미아는 아주 진지하게 한 사람당 하나씩 냅킨을 나눠 주었다. 타데오는 계산대에 앉아 아무것도 안 올린 토르티야를 먹고 있었다.
 
 루피타는 안쪽 테이블에 혼자 앉아 카페 데 오야(계피 커피)와 잡지를 앞에 두고 있었다. 두 발은 다른 의자 위에 올려 두었다. 두 사람을 보자 손을 들고 웃었는데, 그건 상 받을 만한 웃음이 아니었다. 더 작고 더 진짜인 웃음이었다.
 
@@ -976,7 +980,7 @@ Primero se oyó el guitarrón. Venía de la calle, grave y redondo, como si algu
 
 El señor tocó tres notas más, frente a la puerta, como quien toca el timbre. Luego entró.
 
-—Buenas tardes —dijo—. Salvador Ortega, para servirle. Me dicen Chava. Toqué treinta y nueve años en Garibaldi y once en restaurantes de Insurgentes, que es casi lo mismo pero con aire acondicionado.
+—Buenas tardes —dijo—. Salvador Medina, para servirle. Me dicen Chava. Toqué treinta y nueve años en Garibaldi y once en restaurantes de Insurgentes, que es casi lo mismo pero con aire acondicionado.
 
 —Pásele, don Chava —dijo Doña Remedios, que por alguna razón no parecía sorprendida de que un mariachi entrara tocando—. Bruno, la silla buena.
 
@@ -986,7 +990,7 @@ El señor tocó tres notas más, frente a la puerta, como quien toca el timbre. 
 
 Bruno encontró la silla que no tenía clavos. Don Chava se sentó con el guitarrón entre las rodillas, abrazado, como se abraza a un perro grande. Coma, que odiaba los ruidos fuertes, en lugar de esconderse se subió al mostrador y se sentó muy derecha, con las orejas para adelante.
 
-—Me retiro en tres semanas —dijo don Chava—. El sábado veintidós, en el Jardín Centenario, aquí junto a los coyotes. Los compañeros me van a hacer una despedida. Me pidieron que cierre yo. Que la última canción la escoja yo.
+—Me retiro en tres semanas —dijo don Chava—. El sábado, en tres semanas, en el Jardín Centenario, aquí junto a la fuente de los coyotes. Los compañeros me van a hacer una despedida. Me pidieron que cierre yo. Que la última canción la escoja yo.
 
 —Qué honor —dijo la abuela.
 
@@ -1025,7 +1029,7 @@ Coma se acostó en el mostrador. Se estiró hacia el guitarrón, todo lo que pud
 
 La abuela se rio. Fue a un cajón alto, cerca de una ventana con un vidrio roto que alguien había arreglado con cinta canela. No tuvo que llamar a Bruno ni pedir la escalera; el cajón estaba justo a la altura de su mano, como si la hubiera estado esperando. Sacó un sobre verde, de papel grueso, con el sello de un hotel que ya no existía.
 
-—No lo abra hasta el sábado veintidós —dijo—. Ábralo en el kiosco, antes de la última estrofa.
+—No lo abra hasta ese sábado —dijo—. Ábralo frente a la fuente, antes de la última estrofa.
 
 —¿Y si no rima?
 
@@ -1033,7 +1037,7 @@ La abuela se rio. Fue a un cajón alto, cerca de una ventana con un vidrio roto 
 
 ---
 
-El sábado veintidós llovió, porque claro que llovió. Bruno y su abuela llegaron al Jardín Centenario con un paraguas para dos y una bolsa de churros que la abuela dijo que eran "para el ánimo". Había gente bajo los árboles, bajo los toldos de los puestos, bajo el kiosco. Doce mariachis de trajes grises, negros y blancos estaban de pie en semicírculo, y en medio, don Chava con su guitarrón.
+El sábado de la despedida llovió, porque claro que llovió. Bruno y su abuela llegaron al Jardín Centenario con un paraguas para dos y una bolsa de churros que la abuela dijo que eran "para el ánimo". Había gente bajo los árboles, bajo los toldos de los puestos, alrededor de la fuente. Doce mariachis de trajes grises, negros y blancos estaban de pie en semicírculo, y en medio, don Chava con su guitarrón.
 
 Tocaron dos horas. Tocaron canciones que Bruno conocía sin saber que las conocía, de esas que se oyen en las fiestas de los tíos. La gente cantaba con los ojos cerrados. Un señor bailaba solo con su sombrilla.
 
@@ -1070,7 +1074,7 @@ Y abajo: *mandarle el video a ma*. Luego lo tachó. Luego, debajo de lo tachado,
 
 할아버지는 초인종을 누르듯 문 앞에서 세 음을 더 연주했다. 그러고는 들어왔다.
 
-"안녕하세요." 할아버지가 말했다. "살바도르 오르테가라고 합니다. 다들 차바라고 불러요. 가리발디 광장에서 39년, 인수르헨테스 거리 식당들에서 11년 연주했어요. 거의 같은 건데 에어컨이 있다는 게 다르죠."
+"안녕하세요." 할아버지가 말했다. "살바도르 메디나라고 합니다. 다들 차바라고 불러요. 가리발디 광장에서 39년, 인수르헨테스 거리 식당들에서 11년 연주했어요. 거의 같은 건데 에어컨이 있다는 게 다르죠."
 
 "들어오세요, 차바 씨." 레메디오스 할머니가 말했다. 어째서인지 마리아치가 연주하며 들어오는 데 전혀 놀라지 않는 눈치였다. "브루노, 좋은 의자."
 
@@ -1080,7 +1084,7 @@ Y abajo: *mandarle el video a ma*. Luego lo tachó. Luego, debajo de lo tachado,
 
 브루노는 못이 안 튀어나온 의자를 찾아냈다. 차바 할아버지는 기타론을 무릎 사이에 끼고, 큰 개를 안듯 끌어안고 앉았다. 큰 소리를 싫어하는 코마는 숨는 대신 계산대 위로 올라가 귀를 앞으로 세우고 아주 꼿꼿하게 앉았다.
 
-"3주 뒤에 은퇴해요." 차바 할아버지가 말했다. "22일 토요일, 여기 코요테 동상 옆 센테나리오 정원에서요. 동료들이 송별회를 열어 준대요. 마지막 무대는 나보고 닫으래요. 마지막 곡은 내가 고르래요."
+"3주 뒤에 은퇴해요." 차바 할아버지가 말했다. "3주 뒤 토요일, 여기 코요테 분수 옆 센테나리오 정원에서요. 동료들이 송별회를 열어 준대요. 마지막 무대는 나보고 닫으래요. 마지막 곡은 내가 고르래요."
 
 "영광이네요." 할머니가 말했다.
 
@@ -1119,7 +1123,7 @@ Y abajo: *mandarle el video a ma*. Luego lo tachó. Luego, debajo de lo tachado,
 
 할머니가 웃었다. 할머니는 누군가 갈색 박스테이프로 고쳐 놓은 깨진 유리창 근처의 높은 서랍으로 갔다. 브루노를 부르지도, 사다리를 찾지도 않았다. 서랍은 꼭 할머니 손을 기다리고 있었다는 듯 손 닿는 높이에 있었다. 할머니는 이제는 없어진 호텔의 로고가 찍힌, 두꺼운 종이로 된 초록색 봉투를 꺼냈다.
 
-"22일 토요일까지 열지 마세요." 할머니가 말했다. "정자 무대에서, 마지막 절 직전에 여세요."
+"그 토요일까지 열지 마세요." 할머니가 말했다. "분수 앞에서, 마지막 절 직전에 여세요."
 
 "운이 안 맞으면요?"
 
@@ -1127,7 +1131,7 @@ Y abajo: *mandarle el video a ma*. Luego lo tachó. Luego, debajo de lo tachado,
 
 ---
 
-22일 토요일에는 비가 왔다. 당연히 비가 왔다. 브루노와 할머니는 둘이 쓰는 우산 하나와, 할머니 말로는 "기운 내라고" 산 추로스 한 봉지를 들고 센테나리오 정원에 도착했다. 나무 아래에도, 노점 차양 아래에도, 정자 아래에도 사람들이 있었다. 회색, 검정, 흰색 정장을 입은 마리아치 열두 명이 반원으로 서 있었고, 가운데에 차바 할아버지가 기타론을 들고 있었다.
+송별회 토요일에는 비가 왔다. 당연히 비가 왔다. 브루노와 할머니는 둘이 쓰는 우산 하나와, 할머니 말로는 "기운 내라고" 산 추로스 한 봉지를 들고 센테나리오 정원에 도착했다. 나무 아래에도, 노점 차양 아래에도, 분수 둘레에도 사람들이 있었다. 회색, 검정, 흰색 정장을 입은 마리아치 열두 명이 반원으로 서 있었고, 가운데에 차바 할아버지가 기타론을 들고 있었다.
 
 두 시간을 연주했다. 브루노가 아는 줄도 몰랐던 노래들, 삼촌들 파티에서 들리던 그런 노래들이었다. 사람들은 눈을 감고 따라 불렀다. 한 아저씨는 우산을 상대로 혼자 춤을 추었다.
 
@@ -1159,7 +1163,7 @@ Y abajo: *mandarle el video a ma*. Luego lo tachó. Luego, debajo de lo tachado,
 
 ### Cajón 6 · Dos hermanas y un "gracias" de veinte años
 
-La primera hermana llegó a las once y cuarto, con lentes oscuros aunque estaba nublado y una bolsa de piel que costaba, calculó Bruno, más o menos lo mismo que su bicicleta en Guadalajara. Se llamaba Carmen. Tenía cincuenta y cinco años, era arquitecta en Puebla y lo dijo así, todo junto, como quien enseña una credencial.
+La primera hermana llegó a las once y cuarto, con lentes oscuros aunque estaba nublado y una bolsa de piel que costaba, calculó Bruno, más o menos lo mismo que su bicicleta en Guadalajara. Se llamaba Carmen. Tenía cincuenta y dos años, era arquitecta en Puebla y lo dijo así, todo junto, como quien enseña una credencial.
 
 —Necesito decirle gracias a mi hermana —anunció—. Y cada vez que lo intento, terminamos peleando por quién paga la cuenta.
 
@@ -1303,7 +1307,7 @@ Y en la última línea, sin pensarlo mucho, escribió: *"Arreglando cosas" es lo
 
 ### 서랍 6 · 두 자매와 20년 묵은 "고마워"
 
-첫째 자매는 11시 15분에 왔다. 날이 흐린데도 선글라스를 끼고, 브루노가 계산해 보기로는 과달라하라에 있는 자기 자전거와 값이 비슷할 가죽 가방을 들고 있었다. 이름은 카르멘이었다. 쉰다섯 살이고 푸에블라에서 건축가로 일한다고, 신분증을 내보이듯 한 번에 다 말했다.
+첫째 자매는 11시 15분에 왔다. 날이 흐린데도 선글라스를 끼고, 브루노가 계산해 보기로는 과달라하라에 있는 자기 자전거와 값이 비슷할 가죽 가방을 들고 있었다. 이름은 카르멘이었다. 쉰두 살이고 푸에블라에서 건축가로 일한다고, 신분증을 내보이듯 한 번에 다 말했다.
 
 "언니한테 고맙다고 말해야 해요." 카르멘이 선언했다. "그런데 말하려고 할 때마다 누가 계산할지를 두고 싸우게 돼요."
 
@@ -1468,9 +1472,9 @@ La campanita sonó antes de que ella pudiera discutir eso. Entró un niño. No u
 
 —Conozco el mercado. ¿Y qué frase perdiste, Santiago?
 
-El niño se quedó pensando, con mucha seriedad. Coma, la gata, bajó del estante de los frascos y se acostó sobre el mostrador, justo frente a él, con la panza al aire. Santiago le rascó la panza sin pedir permiso. Coma, que no dejaba que nadie le tocara la panza, lo dejó.
+El niño se quedó pensando, con mucha seriedad. Coma, la gata, bajó del estante de los frascos y se acostó sobre el mostrador, justo frente a él, con la panza al aire. Santiago le rascó la panza sin pedir permiso. Coma lo dejó, sin más.
 
-—No la perdí —dijo él—. Es que nunca la tuve. El lunes entro a una escuela nueva. Y necesito una frase para que me quieran.
+—No la perdí —dijo él—. Es que nunca la tuve. El lunes entro al curso de verano de una escuela nueva, con los que van a ser mis compañeros. Y necesito una frase para que me quieran.
 
 Bruno, que había estado fingiendo que no escuchaba, dejó de fingir.
 
@@ -1520,7 +1524,7 @@ Santiago lo pensó.
 
 ---
 
-El viernes siguiente, la señora del delantal entró sola a la tienda. Traía una tlayuda envuelta en papel de estraza y un dibujo doblado en cuatro.
+El viernes de la semana siguiente, la señora del delantal entró sola a la tienda. Traía una tlayuda envuelta en papel de estraza y un dibujo doblado en cuatro.
 
 —Me dijo que se lo diera al muchacho —dijo, señalando a Bruno—. Y la tlayuda es para la señora, por no cobrarle.
 
@@ -1563,9 +1567,9 @@ Abrió su cuaderno:
 "산티아고요. 여덟 살 반이에요. 오악사카에서 왔어요. 엄마는 저 모퉁이 돌아서 있는 시장, 초록 지붕 시장에서 틀라유다를 팔아요."
 "그 시장 알지. 그래, 무슨 문장을 잃어버렸니, 산티아고?"
 
-아이는 아주 진지하게 생각에 잠겼다. 고양이 코마가 병 선반에서 내려와 계산대 위, 아이 바로 앞에 배를 드러내고 누웠다. 산티아고는 허락도 없이 코마의 배를 긁었다. 누구에게도 배를 허락하지 않던 코마가 가만히 있었다.
+아이는 아주 진지하게 생각에 잠겼다. 고양이 코마가 병 선반에서 내려와 계산대 위, 아이 바로 앞에 배를 드러내고 누웠다. 산티아고는 허락도 없이 코마의 배를 긁었다. 코마는 그냥 가만히 있었다.
 
-"잃어버린 게 아니에요." 아이가 말했다. "원래 없었어요. 월요일에 새 학교에 가요. 그래서 사람들이 나를 좋아하게 되는 문장이 필요해요."
+"잃어버린 게 아니에요." 아이가 말했다. "원래 없었어요. 월요일에 새 학교 여름 교실에 가요. 앞으로 같은 반이 될 애들이랑요. 그래서 사람들이 나를 좋아하게 되는 문장이 필요해요."
 
 안 듣는 척하던 브루노가 그만 척을 그만두었다.
 "좋아하게 되는 문장? 그런 건 없어, 꼬마야."
@@ -1628,7 +1632,7 @@ De ahí venía Lucía. Bruno lo supo porque todavía traía un alfiler prendido 
 
 —No pida perdón por entrar a una tienda, mija —dijo Doña Remedios—. Siéntese. Bruno, agua.
 
-Bruno trajo agua. También trajo, sin que nadie se lo pidiera, una galleta de nata de las que su abuela escondía en una lata de chiles. Lucía se rió un poco al verla, y eso pareció ayudar.
+Bruno trajo agua. También trajo, sin que nadie se lo pidiera, una galleta de nata de las que su abuela escondía en una lata de chiles. Lucía se rio un poco al verla, y eso pareció ayudar.
 
 Tenía veintinueve años. Estudiaba una maestría en restauración de pintura, de esas que se hacen con pinceles del grosor de una pestaña. Y se casaba en seis semanas con Mateo, que tenía una panadería en Tlalpan y que, según ella, era el mejor hombre del mundo.
 
@@ -1664,7 +1668,7 @@ La abuela caminó a la pared y abrió un cajón de los de arriba, de los que ten
 
 ---
 
-Pasaron tres semanas. Bruno ya casi se había olvidado de la novia del alfiler cuando, un martes en la tarde, entraron dos personas con una caja de cartón que olía a gloria.
+Pasaron dos semanas. Bruno ya casi se había olvidado de la novia del alfiler cuando, un martes en la tarde, entraron dos personas con una caja de cartón que olía a gloria.
 
 Era Lucía. Y era un muchacho grande, de manos enharinadas aunque no estuviera trabajando, con la cara de alguien que sonríe con todo el cuerpo.
 
@@ -1749,7 +1753,7 @@ Abrió su cuaderno:
 
 ---
 
-3주가 지났다. 브루노가 핀 꽂은 신부를 거의 잊어 갈 무렵, 어느 화요일 오후에 두 사람이 천국 냄새가 나는 종이 상자를 들고 들어왔다.
+2주가 지났다. 브루노가 핀 꽂은 신부를 거의 잊어 갈 무렵, 어느 화요일 오후에 두 사람이 천국 냄새가 나는 종이 상자를 들고 들어왔다.
 
 루시아였다. 그리고 덩치 큰 청년이었다. 일하는 중도 아닌데 손에 밀가루가 묻어 있었고, 온몸으로 웃는 사람의 얼굴이었다.
 "가게 주인 할머님이시죠." 그가 말했다. "저는 마테오예요. 콘차 가져왔어요. 바닐라요, 그게 맛있는 거예요."
@@ -1837,7 +1841,7 @@ Don Chuy guardó el sobre en la libreta, entre los buenos días, y se fue silban
 
 ---
 
-A la mañana siguiente, a las ocho y diez, Bruno ya estaba despierto. Se asomó por la ventana. Vio a don Chuy tocar en la puerta del edificio de enfrente, el de la señora del 4B. Vio que abría un sobre. Vio que lo volvía a cerrar. Vio que, cuando la señora bajó por su garrafón, él se quitó la gorra y dijo algo. No alcanzó a escuchar qué. La señora se rió, le dio la mano y le dijo otra cosa.
+A la mañana siguiente, a las ocho y diez, Bruno ya estaba despierto. Se asomó por la ventana. Vio a don Chuy tocar en la puerta del edificio de enfrente, el de la señora del 4B. Vio que abría un sobre. Vio que lo volvía a cerrar. Vio que, cuando la señora bajó por su garrafón, él se quitó la gorra y dijo algo. No alcanzó a escuchar qué. La señora se rio, le dio la mano y le dijo otra cosa.
 
 Al día siguiente, desde la tlapalería, alguien gritó:
 
@@ -1950,7 +1954,7 @@ Abrió su cuaderno:
 
 ### Cajón 10 · La mujer que se escribió a sí misma
 
-Llovía de lado, como llueve en Coyoacán en septiembre, cuando el agua no cae sino que se mete. Marisol entró sacudiéndose un impermeable azul de hospital y abrazando contra el pecho un sobre de papel manila, como si el sobre fuera lo único que no podía mojarse.
+Llovía de lado, como llueve en Coyoacán a finales de agosto, cuando el agua no cae sino que se mete. Marisol entró sacudiéndose un impermeable azul de hospital y abrazando contra el pecho un sobre de papel manila, como si el sobre fuera lo único que no podía mojarse.
 
 —Usted es la de las frases —dijo. No era pregunta.
 
@@ -2037,7 +2041,7 @@ Abrió su cuaderno:
 
 ### 서랍 10 · 자기 자신에게 편지를 쓴 여자
 
-비가 옆으로 내렸다. 9월의 코요아칸에서처럼, 물이 떨어지는 게 아니라 스며드는 비였다. 마리솔은 병원용 파란 우비를 털며 들어왔다. 가슴에 마닐라지 봉투를 꼭 안고 있었는데, 그 봉투만은 젖으면 안 된다는 듯했다.
+비가 옆으로 내렸다. 8월 말의 코요아칸에서처럼, 물이 떨어지는 게 아니라 스며드는 비였다. 마리솔은 병원용 파란 우비를 털며 들어왔다. 가슴에 마닐라지 봉투를 꼭 안고 있었는데, 그 봉투만은 젖으면 안 된다는 듯했다.
 
 "문장 파는 분이시죠." 그녀가 말했다. 질문이 아니었다.
 "그리고 당신은 야간 근무 끝나고 오는 길이고." 할머니가 말했다. "눈에 다 보여요. 앉아요. 브루노, 커피."
@@ -2100,11 +2104,11 @@ Abrió su cuaderno:
 
 ### Cajón 11 · Bruno compra una frase
 
-La tormenta empezó a las siete y a las ocho ya se había ido la luz en toda la calle. Doña Remedios prendió tres veladoras sobre el mostrador y dijo que así se veía la tienda como debía verse, y que la luz eléctrica era un invento sobrevalorado.
+La tormenta empezó a las siete y a las ocho ya se había ido la luz en toda la calle. Doña Remedios prendió tres veladoras sobre el mostrador y dijo que así se veía la tienda como debía verse, y que la luz eléctrica era un invento sobrevalorado. Luego se puso a cantar bajito, mal, *cuando se va la luz en la colonia*.
 
 Bruno estaba sentado en su caja, con el celular en la mano. La pantalla era lo único azul en todo el cuarto.
 
-Sonó. Mamá.
+Sonó. *Ma*.
 
 Esta vez contestó en el primer timbre, sin pensarlo, y se arrepintió en el segundo.
 
@@ -2182,7 +2186,7 @@ Y le dijo todo. Lo de la escalera en abril. Lo de los fines de semana. Lo de "po
 
 Del otro lado hubo un ruido que Bruno no había oído nunca. Tardó en entender que su mamá estaba llorando.
 
-—Ay, mi amor. No. No, no, no. Nunca fue por ti. Nunca. Fue por nosotros. Tú eres lo único que nos salió bien a los dos. ¿Me oyes? Lo único.
+—Ay, mi amor. No. No, no, no. Nunca fue por ti. Nunca. Fue por nosotros. Lo que se rompió entre tu papá y yo no se rompió por ti, ni se va a romper contigo. Tú no eres el problema. Tú eres lo que los dos queremos cuidar. ¿Me oyes? Por eso te dejé ese mensaje la semana pasada, el que no abriste: era para avisarte que tu papá y yo íbamos a hablar esta semana. Y aquí está.
 
 Luego se oyó otra voz, más grave, como si alguien hubiera agarrado el teléfono.
 
@@ -2225,10 +2229,10 @@ Bruno se quedó pensando en eso más tiempo del que esperaba. Luego abrió su cu
 
 ### 서랍 11 · 브루노, 문장을 사다
 
-폭풍은 일곱 시에 시작됐고, 여덟 시에는 온 동네가 정전이었다. 할머니는 계산대 위에 초 세 개를 켜고, 가게는 원래 이렇게 보여야 하고 전깃불은 과대평가된 발명품이라고 했다.
+폭풍은 일곱 시에 시작됐고, 여덟 시에는 온 동네가 정전이었다. 할머니는 계산대 위에 초 세 개를 켜고, 가게는 원래 이렇게 보여야 하고 전깃불은 과대평가된 발명품이라고 했다. 그러고는 작은 소리로, 음정도 틀리게, *동네에 불이 나가면*을 흥얼거렸다.
 
 브루노는 상자에 앉아 휴대폰을 들고 있었다. 방 안에서 파란 건 화면뿐이었다.
-울렸다. 엄마.
+울렸다. *엄마*.
 이번에는 생각도 없이 첫 번째 벨에 받았고, 두 번째 벨쯤에 후회했다.
 "여보세요. 응. 여기 있어. 응, 정전됐어. 아니, 괜찮아. 엄마… 엄마, 아빠 거기 있어? 아. 아니, 아무것도 아냐. 아니, 진짜 아무것도. 이따 전화할게. 안녕."
 끊었다. 31초. 휴대폰을 엎어 놓고, 돈이라도 빌려 간 것처럼 촛불을 노려보았다.
@@ -2278,7 +2282,7 @@ Bruno se quedó pensando en eso más tiempo del que esperaba. Luego abrió su cu
 그리고 다 말했다. 4월의 계단. 주말. "최소한 브루노 생각은 해." 그리고 마지막에, 갈라진 목소리로, 안 읽으면 안 나올 것 같아서 회색 종이를 보고 읽으며 봉투의 문장을 말했다.
 
 저쪽에서 브루노가 한 번도 들어 본 적 없는 소리가 났다. 엄마가 울고 있다는 걸 알아차리는 데 시간이 걸렸다.
-"아, 우리 아들. 아니야. 아니, 아니, 아니야. 절대 너 때문이 아니었어. 절대. 우리 때문이었어. 너는 우리 둘이 같이 해서 잘된 유일한 거야. 듣고 있어? 유일한 거."
+"아, 우리 아들. 아니야. 아니, 아니, 아니야. 절대 너 때문이 아니었어. 절대. 우리 때문이었어. 아빠와 나 사이에서 부서진 건 너 때문에 부서진 게 아니고, 너랑 같이 부서지지도 않을 거야. 너는 문제가 아니야. 너는 우리 둘 다 지키고 싶은 사람이야. 듣고 있어? 그래서 지난주에 그 음성 메시지를 남긴 거야, 네가 안 연 거. 아빠랑 내가 이번 주에 얘기하기로 했다고 알려 주려고. 그리고 지금 여기 있어."
 
 그러고는 더 낮은 목소리가 들렸다. 누가 전화기를 받아 든 것처럼.
 "브루노? 아빠야. 엄마랑 같이 있어. 얘기하러… 그래, 얘기하러 왔어. 둘 다 듣고 있었어. 말 안 해서 미안해. 우린 그게 널 지키는 건 줄 알았어."
@@ -2317,9 +2321,9 @@ Esa semana Bruno hizo algo que no había hecho en todo el verano: ordenar la bod
 
 Fue el martes cuando encontró la caja.
 
-Estaba hasta arriba, detrás de unas latas de pintura verde de la época en que alguien pintó la puerta. Era una caja de galletas danesas, de lámina azul, y adentro había sobres. Pero no sobres vacíos. Sobres llenos, cerrados, cada uno con una fecha y un nombre escritos con letras distintas. Muy distintas. Unas temblorosas, otras de niño, otras de alguien que escribe rápido en el trabajo.
+Estaba en la repisa de arriba, junto a unas latas de pintura verde. Era una caja de galletas danesas, de lámina azul, y adentro había sobres. Pero no sobres vacíos. Sobres llenos, cerrados, cada uno con una fecha y un nombre escritos con letras distintas. Muy distintas. Unas temblorosas, otras de niño, otras de alguien que escribe rápido en el trabajo.
 
-Y encima de todos, el más nuevo, un sobre crema con la orilla un poco doblada. Bruno reconoció la letra antes que el nombre, porque la había visto en una servilleta de tela: *Aurelio y Ernesto. Para el siguiente que lo necesite.*
+Y hasta arriba, uno con letra temblorosa de señor grande. Bruno no reconoció la letra, pero sí los nombres: *Aurelio y Ernesto. Para el siguiente que lo necesite.*
 
 Bruno bajó de la escalera con la caja en los brazos y la puso sobre el mostrador. Coma se acostó encima de inmediato.
 
@@ -2341,9 +2345,9 @@ Bruno se sentó en su caja, que ya no era la caja de un niño enojado sino casi 
 
 —Explícame. Y no me digas "porque no".
 
-Doña Remedios dobló el periódico con mucho cuidado, como si fuera a necesitarlo planchado.
+Doña Remedios dobló el periódico con mucho cuidado.
 
-—Yo no escribo las frases, mijo. Nunca las he escrito. La gente viene, paga con algo verdadero y se lleva un sobre. Y cuando por fin dice lo que tenía que decir, si quiere, regresa. Escribe en un sobre nuevo la frase que le funcionó, con sus propias palabras, y me la deja. Para el siguiente. Yo solo la guardo. Y cuando entra alguien, le veo la cara y sé más o menos qué cajón le toca. Eso sí lo sé hacer. Llevo cuarenta años viendo caras.
+—Yo no escribo las frases, mijo. Nunca las he escrito. La gente viene, paga con algo verdadero y se lleva un sobre. Y cuando por fin dice lo que tenía que decir, si quiere, regresa. Escribe en un sobre nuevo la frase que le funcionó, con sus propias palabras, y me la deja. Para el siguiente. Los que escogen cajón lo meten ellos; los que no, me lo dejan y yo lo guardo en esa caja hasta que le encuentro lugar. Los hermanos de los tamales vinieron un martes que tú andabas en el mercado. Yo solo la guardo. Y cuando entra alguien, le veo la cara y sé más o menos qué cajón le toca. Eso sí lo sé hacer. Llevo cuarenta años viendo caras.
 
 Bruno abrió la boca. La cerró.
 
@@ -2363,15 +2367,19 @@ Su abuela tardó en contestar. Miró hacia atrás de la caja registradora, donde
 
 —Tu abuelo.
 
+—¿El del sombrero de palma? ¿El de la foto de abajo del mostrador?
+
+—Ese. Se reía así todo el tiempo. Era insoportable.
+
 Bruno casi no se acordaba de su abuelo Joaquín. Se acordaba de un señor con bigote que le enseñó a silbar con dos dedos, y de un olor a tinta, y de que se murió cuando él tenía ocho años, en invierno.
 
-—Él abrió la tienda —dijo Doña Remedios—. Era impresor. Hacía invitaciones de boda, tarjetas, esquelas. Decía que llevaba treinta años imprimiendo las palabras de otros y que la gente no necesitaba más papel bonito; necesitaba alguien que le ayudara a encontrar qué decir. Pegó ese papel en la puerta un martes. Yo pensé que se había vuelto loco. Luego entró el primer cliente.
+—Él abrió la tienda —dijo Doña Remedios—. Era impresor. Hacía invitaciones de boda, tarjetas, esquelas. Decía que llevaba treinta años imprimiendo las palabras de otros y que la gente no necesitaba más papel bonito; necesitaba alguien que le ayudara a encontrar qué decir. Pegó ese papel en la puerta un martes. Lo volvía a escribir cada año, con la misma tinta. Ahora lo escribo yo. Yo pensé que se había vuelto loco. Luego entró el primer cliente.
 
 —¿Y el cajón sin número?
 
-Coma se bajó de la caja de galletas, cruzó el mostrador y se acostó, muy derecha, justo enfrente del cajón sin número. Como si alguien le hubiera avisado.
+Coma se bajó de la caja de galletas, cruzó el mostrador y se acostó, muy derecha, justo enfrente del cajón sin número.
 
-Doña Remedios se rió, una risa corta, casi un estornudo.
+Doña Remedios se rio, una risa corta, casi un estornudo.
 
 —Hasta la gata.
 
@@ -2397,11 +2405,11 @@ Doña Remedios soltó algo que era mitad risa y mitad llanto. Jaló el cajón.
 
 Adentro había un solo sobre. Amarillento, con la esquina comida por el tiempo, y en el frente, con letra de impresor, de las que no tiemblan: *Para Remedios. Cuando estés lista.*
 
-Ella no lo pudo abrir. Le temblaban las manos. Se lo pasó a Bruno sin decir nada, y Bruno lo abrió con cuidado, como había visto abrir sobres a veinte personas ese verano. Adentro había una tarjeta impresa en la imprenta de la tienda, con letras de plomo y tinta verde. Una sola línea.
+Ella no lo pudo abrir. Le temblaban las manos. Se lo pasó a Bruno sin decir nada, y Bruno lo abrió con cuidado, como había visto hacerlo a don Chava frente a la fuente, con los dedos un poco torpes. Adentro había una tarjeta impresa en la imprenta de la tienda, con letras de plomo y tinta verde. Una sola línea.
 
 Bruno la leyó en voz alta.
 
-Su abuela se sentó en el banquito de Bruno. Se quedó mucho rato con la tarjeta en las manos. No lloró, o lloró de una manera que no hacía ruido. Coma se le subió a las piernas, cosa que no había hecho nunca.
+Su abuela se sentó en el banquito de Bruno. Se quedó mucho rato con la tarjeta en las manos. No lloró, o lloró de una manera que no hacía ruido. Coma se le subió a las piernas.
 
 —No estaba enojado —dijo por fin.
 
@@ -2411,7 +2419,7 @@ Su abuela se sentó en el banquito de Bruno. Se quedó mucho rato con la tarjeta
 
 —Era impresor —dijo Bruno.
 
-—Era un exagerado —repitió ella, y sonrió como Bruno no la había visto sonreír en todo el verano. Como sonreía en la foto de la boda que estaba en la trastienda.
+—Era un exagerado —repitió ella, y sonrió como Bruno no la había visto sonreír en todo el verano. Como se reía el del sombrero de palma en la foto.
 
 ---
 
@@ -2423,7 +2431,7 @@ Se sentó en la bodega, escribió algo, lo dobló y lo cerró. En el frente puso
 
 —No leo el correo ajeno, abuela. Ni tú.
 
-Ella se rió tan fuerte que Coma se despertó.
+Ella se rio tan fuerte que Coma se despertó.
 
 El sábado, en la banqueta, con la maleta en el coche y sus papás esperando cada uno en su ventana, Bruno abrazó a su abuela más tiempo del que un niño de catorce años abraza a nadie delante de la gente.
 
@@ -2467,9 +2475,9 @@ Y sonó la campanita.
 그 주에 브루노는 여름 내내 안 하던 일을 했다. 창고 정리. 누가 시켜서가 아니었다. 뭔가 해 놓고 가고 싶었다.
 
 상자를 찾은 건 화요일이었다.
-맨 위 칸, 누가 문을 칠하던 시절의 초록 페인트 깡통들 뒤에 있었다. 파란 양철 덴마크 쿠키 상자였고, 안에 봉투들이 들어 있었다. 빈 봉투가 아니었다. 봉해진, 내용이 든 봉투들. 하나하나에 날짜와 이름이 적혀 있었는데 글씨가 다 달랐다. 아주 달랐다. 떨리는 글씨, 아이 글씨, 일하다 급히 쓰는 사람의 글씨.
+맨 위 선반, 초록 페인트 깡통들 옆에 있었다. 파란 양철 덴마크 쿠키 상자였고, 안에 봉투들이 들어 있었다. 빈 봉투가 아니었다. 봉해진, 내용이 든 봉투들. 하나하나에 날짜와 이름이 적혀 있었는데 글씨가 다 달랐다. 아주 달랐다. 떨리는 글씨, 아이 글씨, 일하다 급히 쓰는 사람의 글씨.
 
-그리고 그 맨 위, 제일 새것은 모서리가 조금 접힌 크림색 봉투였다. 브루노는 이름보다 글씨를 먼저 알아보았다. 천 냅킨에서 본 글씨였다. *아우렐리오와 에르네스토. 다음에 필요한 사람에게.*
+그리고 그 맨 위에, 나이 든 어른의 떨리는 글씨로 쓴 봉투가 있었다. 브루노는 글씨는 몰라봤지만 이름은 알아보았다. *아우렐리오와 에르네스토. 다음에 필요한 사람에게.*
 
 브루노는 상자를 안고 사다리에서 내려와 계산대 위에 올려놓았다. 코마가 곧장 그 위에 누웠다.
 "할머니."
@@ -2482,8 +2490,8 @@ Y sonó la campanita.
 
 브루노는 자기 상자에 앉았다. 이제 그건 화난 아이의 상자가 아니라 거의 자기 의자였다.
 "설명해 주세요. '그냥'이라고 하지 말고요."
-할머니는 다려서 다시 쓸 것처럼 아주 조심스럽게 신문을 접었다.
-"나는 문장을 안 써, 얘야. 한 번도 쓴 적 없어. 사람들이 와서 진짜인 걸로 값을 치르고 봉투를 가져가. 그리고 마침내 해야 할 말을 하고 나면, 원하면 다시 와. 자기한테 효과 있었던 문장을 자기 말로 새 봉투에 써서 두고 가. 다음 사람을 위해서. 나는 그걸 보관만 해. 그리고 누가 들어오면 얼굴을 보고 대충 어느 서랍인지 알아. 그건 할 줄 알지. 40년 동안 얼굴을 봐 왔으니까."
+할머니는 아주 조심스럽게 신문을 접었다.
+"나는 문장을 안 써, 얘야. 한 번도 쓴 적 없어. 사람들이 와서 진짜인 걸로 값을 치르고 봉투를 가져가. 그리고 마침내 해야 할 말을 하고 나면, 원하면 다시 와. 자기한테 효과 있었던 문장을 자기 말로 새 봉투에 써서 두고 가. 다음 사람을 위해서. 서랍을 고르는 사람은 자기가 직접 넣고, 안 고르는 사람은 나한테 맡기면 자리를 찾을 때까지 그 상자에 둬. 타말레 형제는 네가 시장에 간 어느 화요일에 왔었어. 나는 그걸 보관만 해. 그리고 누가 들어오면 얼굴을 보고 대충 어느 서랍인지 알아. 그건 할 줄 알지. 40년 동안 얼굴을 봐 왔으니까."
 
 브루노가 입을 열었다. 다시 닫았다.
 "그럼 '남의 편지는 안 읽어'라고 했던 거…"
@@ -2496,11 +2504,15 @@ Y sonó la campanita.
 할머니는 대답하는 데 시간이 걸렸다. 금전등록기 뒤, 번호 없는 서랍 쪽을 보았다.
 "네 할아버지."
 
+"야자잎 모자 쓴 사람? 계산대 밑에서 나온 사진 속 그 사람?"
+
+"그 사람. 맨날 그렇게 웃었어. 못 봐줄 정도였지."
+
 브루노는 호아킨 할아버지가 잘 기억나지 않았다. 손가락 두 개로 휘파람 부는 법을 가르쳐 준 콧수염 아저씨, 잉크 냄새, 그리고 자기가 여덟 살 때 겨울에 돌아가셨다는 것 정도.
-"할아버지가 이 가게를 열었어." 할머니가 말했다. "인쇄공이었지. 청첩장, 카드, 부고장을 찍었어. 30년 동안 남의 말을 찍어 왔는데, 사람들한테 필요한 건 예쁜 종이가 아니라 무슨 말을 해야 할지 찾게 도와주는 사람이라고 했어. 어느 화요일에 문에 그 종이를 붙였지. 나는 미쳤구나 했어. 그러다 첫 손님이 들어왔고."
+"할아버지가 이 가게를 열었어." 할머니가 말했다. "인쇄공이었지. 청첩장, 카드, 부고장을 찍었어. 30년 동안 남의 말을 찍어 왔는데, 사람들한테 필요한 건 예쁜 종이가 아니라 무슨 말을 해야 할지 찾게 도와주는 사람이라고 했어. 어느 화요일에 문에 그 종이를 붙였지. 해마다 같은 잉크로 다시 썼어. 지금은 내가 다시 써. 나는 미쳤구나 했어. 그러다 첫 손님이 들어왔고."
 "그럼 번호 없는 서랍은요?"
 
-코마가 쿠키 상자에서 내려와 계산대를 건너더니, 번호 없는 서랍 바로 앞에 아주 꼿꼿하게 누웠다. 누가 알려 주기라도 한 것처럼.
+코마가 쿠키 상자에서 내려와 계산대를 건너더니, 번호 없는 서랍 바로 앞에 아주 꼿꼿하게 누웠다.
 할머니가 웃었다. 짧게, 거의 재채기 같은 웃음이었다.
 "고양이까지."
 
@@ -2519,15 +2531,15 @@ Y sonó la campanita.
 
 안에는 봉투가 딱 하나 있었다. 누렇게 바랬고, 한 모서리가 세월에 갉아 먹혀 있었다. 앞면에는 떨리지 않는 인쇄공의 글씨로 적혀 있었다. *레메디오스에게. 준비되면.*
 
-할머니는 열지 못했다. 손이 떨렸다. 아무 말 없이 브루노에게 건넸고, 브루노는 그 여름에 스무 명이 봉투 여는 걸 본 대로 조심스럽게 열었다. 안에는 가게 인쇄기로 납 활자와 초록 잉크로 찍은 카드가 있었다. 딱 한 줄.
+할머니는 열지 못했다. 손이 떨렸다. 아무 말 없이 브루노에게 건넸고, 브루노는 분수 앞에서 차바 할아버지가 약간 서툰 손가락으로 열던 모습 그대로 조심스럽게 열었다. 안에는 가게 인쇄기로 납 활자와 초록 잉크로 찍은 카드가 있었다. 딱 한 줄.
 브루노가 소리 내 읽었다.
 
-할머니는 브루노의 작은 의자에 앉았다. 카드를 손에 들고 오래 있었다. 울지 않았다. 아니면 소리 없이 울었다. 코마가 할머니 무릎에 올라갔다. 한 번도 안 하던 일이었다.
+할머니는 브루노의 작은 의자에 앉았다. 카드를 손에 들고 오래 있었다. 울지 않았다. 아니면 소리 없이 울었다. 코마가 할머니 무릎에 올라갔다.
 "화나지 않았었네." 마침내 할머니가 말했다.
 "네."
 "네 할아버지는 과장쟁이였어. 이것 좀 봐. 납 활자라니. 한 줄 가지고."
 "인쇄공이었잖아요." 브루노가 말했다.
-"과장쟁이였어." 할머니가 다시 말하고는, 브루노가 그 여름 내내 본 적 없는 얼굴로 웃었다. 뒷방에 걸린 결혼사진 속 얼굴처럼.
+"과장쟁이였어." 할머니가 다시 말하고는, 브루노가 그 여름 내내 본 적 없는 얼굴로 웃었다. 사진 속 야자잎 모자 쓴 사람이 웃던 것처럼.
 
 ---
 
