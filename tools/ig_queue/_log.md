@@ -4,3 +4,4 @@
 - 2026-10-26 14:31 · cv-20261026-a · https://www.instagram.com/p/De8iUvoF0lG/
 - 2026-10-27 12:06 · cv-20261027-a · 24시간 한도로 다음 날로 미룸
 - 2026-10-27 21:37 · cv-20261027-a · https://www.instagram.com/p/De_35uZF8H1/
+- 2026-10-28 11:43 · cv-20261028-a · https://www.instagram.com/p/DfBYsALkeqs/

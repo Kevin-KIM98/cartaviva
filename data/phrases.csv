@@ -76,9 +76,9 @@ id,lang,text,author,tag,series,hash,status,created
 027,es,Algunos días se curan con una canción y una ventana abierta.,CARTAVIVA,musica,Frases que suenan,77e22ba3b7d8dd635323425ca635b66135cecb37,new,2026-10-25
 027,en,Some days heal with a song and an open window.,CARTAVIVA,music,Words that sound,2b129b314b96d80ef1999d5090c01adbae20b616,new,2026-10-25
 027,ko,어떤 날은 노래 한 곡과 열린 창문으로 나아져요.,CARTAVIVA,음악,울리는 문장,ae39aef225b95dac50246384822e4fa3ee7db742,new,2026-10-25
-028,es,La música llega a donde los consejos no.,CARTAVIVA,musica,Frases que suenan,72ddb2eb0969eed328e0f7fc9c245b6a5ae73fa3,new,2026-10-25
-028,en,Music reaches where advice can't.,CARTAVIVA,music,Words that sound,44c7a02e5aa6e582f8fab920c1dece5d061e59cb,new,2026-10-25
-028,ko,음악은 조언이 닿지 못하는 곳까지 가요.,CARTAVIVA,음악,울리는 문장,33cf2d8a5b00beaa720e76b9874fef6576ab3c00,new,2026-10-25
+028,es,La música llega a donde los consejos no.,CARTAVIVA,musica,Frases que suenan,72ddb2eb0969eed328e0f7fc9c245b6a5ae73fa3,used,2026-10-25
+028,en,Music reaches where advice can't.,CARTAVIVA,music,Words that sound,44c7a02e5aa6e582f8fab920c1dece5d061e59cb,used,2026-10-25
+028,ko,음악은 조언이 닿지 못하는 곳까지 가요.,CARTAVIVA,음악,울리는 문장,33cf2d8a5b00beaa720e76b9874fef6576ab3c00,used,2026-10-25
 029,es,"Si hoy pesa el silencio, déjalo sonar en una melodía.",CARTAVIVA,musica,Frases que suenan,b717f8545a3adbdc8c6ab70a7e732257335ba22f,new,2026-10-25
 029,en,"If silence weighs today, let it sound as a melody.",CARTAVIVA,music,Words that sound,65fd5366c94c7760806c1efc874f5e077bd12c9d,new,2026-10-25
 029,ko,오늘 침묵이 무겁다면 멜로디로 흘려보내요.,CARTAVIVA,음악,울리는 문장,a1101609bc5220d9f4e56c01520b3fd354914f77,new,2026-10-25
