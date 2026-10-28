@@ -43,3 +43,5 @@ next-env.d.ts
 # ig: /out/ (서버 렌더 결과)는 위 next.js 항목에서 이미 제외. 토큰 파일
 tools/.ig_env
 __pycache__/
+tools/ebook/.fonts/
+tools/ebook/.build/
