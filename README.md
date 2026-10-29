@@ -6,6 +6,7 @@
 - 스펙: [docs/SPEC.md](docs/SPEC.md)
 - 작업 규칙: [CLAUDE.md](CLAUDE.md)
 - 샘플 문구: [data/phrases.csv](data/phrases.csv)
+- 브랜드: [docs/BRAND.md](docs/BRAND.md)
 
 ## 개발 시작
 ```bash
