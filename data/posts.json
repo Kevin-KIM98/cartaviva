@@ -117,6 +117,31 @@
   "bg_used": "love-2"
  },
  {
+  "id": "cv-20261029-a",
+  "kind": "carousel",
+  "lang": "es",
+  "sub_langs": [
+   "en",
+   "ko"
+  ],
+  "tag": "motivacion",
+  "phrase_ids": [
+   "003",
+   "030",
+   "001",
+   "012",
+   "031"
+  ],
+  "style": "auto",
+  "bg": "",
+  "caption": "Hoy es un buen día para empezar de nuevo.\nToday is a good day to start over.\n오늘은 다시 시작하기 좋은 날이에요.\n\n¿Cuál es la tuya? Cuéntanos en comentarios 👇\nDesliza, guarda la que más te llegue y compártela con quien la necesite 💛 Síguenos en @cartaviva_frases\nSwipe, save your favorite and share it with someone who needs it 💛 Follow @cartaviva_frases\n\nImagen generada con IA · Image generated with AI",
+  "hashtags": "#motivacion #frases #reflexiones #quotes #frasesquesuenan",
+  "ai_generated": true,
+  "post_after": "2026-10-29 11:30",
+  "status": "준비중",
+  "url": ""
+ },
+ {
   "id": "cv-20261029-b",
   "kind": "carousel",
   "lang": "es",
