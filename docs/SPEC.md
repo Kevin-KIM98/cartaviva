@@ -398,6 +398,12 @@ cartaviva/
 - 24시간 2건 한도는 그대로. 같은 날 매일 기획 게시물이 한도에 걸리면 다음 날로 밀린다(정상, 한도를 풀지 않는다)
 - 반응 보기: 주간 리포트에서 소개 게시물(memo "전자책 소개")의 저장률·댓글을 일반 게시물과 비교. `sponsored` 아님
 
+### 5.23 브랜드 아이덴티티 (2026-10-29, 영주 지시)
+- 8단계 브랜드 프롬프트를 적용한 최소 실행 브랜드: [docs/BRAND.md](BRAND.md) (핵심 메시지·비주얼 키트·프로필 카피·체크리스트·2주 개선 계획)
+- 비주얼 키트: primary Noche `#17122A` · accent Cempasúchil `#F2A33A` · 글자 Hueso `#F5F1EA`, 폰트 Playfair Display + Inter(+ Noto Sans KR). 카드 렌더러에 이미 있는 폰트만
+- 로고: 워드마크 `carta`+`viva`(이탤릭)+금잔화 점, 프로필 사진 = 앱 아이콘 C + 점. `public/brand/`, 다시 만들기 `node scripts/make-brand.mjs`(next/og)
+- 카드 디자인·워터마크(`@cartaviva_frases`, 5.14)는 바꾸지 않는다. 프로필 사진·bio 교체는 영주가 인스타 앱에서 직접
+
 ---
 
 ## 6. Claude Code 프롬프트 (순서대로 붙여넣기)
