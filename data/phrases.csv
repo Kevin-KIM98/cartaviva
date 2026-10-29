@@ -1,15 +1,15 @@
 id,lang,text,author,tag,series,hash,status,created
-001,es,"No esperes el momento perfecto, toma el momento y hazlo perfecto.",CARTAVIVA,motivacion,Frases que suenan,8741e9540ee4eb019f5ad1a5bc0dbb04b62f9458,new,2026-10-21
+001,es,"No esperes el momento perfecto, toma el momento y hazlo perfecto.",CARTAVIVA,motivacion,Frases que suenan,8741e9540ee4eb019f5ad1a5bc0dbb04b62f9458,used,2026-10-21
 002,es,La música dice lo que el corazón calla.,CARTAVIVA,musica,Frases que suenan,bc4f870fe009d75f7e64d3095483d0cf76a4ff7b,new,2026-10-21
-003,es,Hoy es un buen día para empezar de nuevo.,CARTAVIVA,motivacion,Frases que suenan,633066dee8f0843d4c26d367206b8f2bff5adc27,new,2026-10-21
+003,es,Hoy es un buen día para empezar de nuevo.,CARTAVIVA,motivacion,Frases que suenan,633066dee8f0843d4c26d367206b8f2bff5adc27,used,2026-10-21
 004,en,Small steps every day still move you forward.,CARTAVIVA,motivation,Words that sound,08e86da05154496c8b6487fcea70e5f745f25697,new,2026-10-21
 005,ja,小さな一歩でも、毎日続ければ道になる。,CARTAVIVA,motivation,響く言葉,e8656855cab0da5fd075d30e2d1a162e5823b634,new,2026-10-21
-001,en,Don't wait for the perfect moment. Take the moment and make it perfect.,CARTAVIVA,motivation,Words that sound,e81a957ce71639356607474c45af069cad255136,new,2026-10-25
+001,en,Don't wait for the perfect moment. Take the moment and make it perfect.,CARTAVIVA,motivation,Words that sound,e81a957ce71639356607474c45af069cad255136,used,2026-10-25
 002,en,Music says what the heart keeps quiet.,CARTAVIVA,music,Words that sound,c8b0ae1189702e5dfb5b30639eba1179081c470c,new,2026-10-25
-003,en,Today is a good day to start over.,CARTAVIVA,motivation,Words that sound,775b3f64ec28c28822c128cea77fee3f828af294,new,2026-10-25
-001,ko,"완벽한 순간을 기다리지 말고, 지금을 붙잡아 완벽하게 만들어요.",CARTAVIVA,동기부여,울리는 문장,b3c3f46a2c3b8fc19d22004358e8994c9c33b9b9,new,2026-10-25
+003,en,Today is a good day to start over.,CARTAVIVA,motivation,Words that sound,775b3f64ec28c28822c128cea77fee3f828af294,used,2026-10-25
+001,ko,"완벽한 순간을 기다리지 말고, 지금을 붙잡아 완벽하게 만들어요.",CARTAVIVA,동기부여,울리는 문장,b3c3f46a2c3b8fc19d22004358e8994c9c33b9b9,used,2026-10-25
 002,ko,음악은 마음이 삼킨 말을 대신 들려줘요.,CARTAVIVA,음악,울리는 문장,7da8edeae8fe49d95a000bc8f400d4e255b29d06,new,2026-10-25
-003,ko,오늘은 다시 시작하기 좋은 날이에요.,CARTAVIVA,동기부여,울리는 문장,4a651558b49085001d679a67949ad43099cf1c0c,new,2026-10-25
+003,ko,오늘은 다시 시작하기 좋은 날이에요.,CARTAVIVA,동기부여,울리는 문장,4a651558b49085001d679a67949ad43099cf1c0c,used,2026-10-25
 006,es,No necesitas verlo todo claro para dar el primer paso.,CARTAVIVA,motivacion,Frases que suenan,c105ea3632a71e52e0df40356e223cc5c65c0cbf,used,2026-10-25
 006,en,You don't need to see it all clearly to take the first step.,CARTAVIVA,motivation,Words that sound,2ab2fc2cd2f0378d98fceb56bb191e631ef75c0e,used,2026-10-25
 006,ko,모든 게 선명하지 않아도 첫걸음은 내디딜 수 있어요.,CARTAVIVA,동기부여,울리는 문장,e889ee2d03392f9ad461b9777d7846229eea712f,used,2026-10-25
@@ -28,9 +28,9 @@ id,lang,text,author,tag,series,hash,status,created
 011,es,"Hoy no tienes que poder con todo, solo con lo siguiente.",CARTAVIVA,motivacion,Frases que suenan,95f92dfaadb548a2429b5e690fa28cf5202fcffa,used,2026-10-25
 011,en,"Today you don't have to handle everything, just the next thing.",CARTAVIVA,motivation,Words that sound,4c4ae471db0744fcb2e300e689a706855423f983,used,2026-10-25
 011,ko,오늘은 전부가 아니라 다음 한 가지만 해내면 돼요.,CARTAVIVA,동기부여,울리는 문장,95e0f0d85584981b3271d7a5a18799cde91a9b21,used,2026-10-25
-012,es,La constancia hace en silencio lo que la prisa nunca logra.,CARTAVIVA,motivacion,Frases que suenan,0f24eb1279d5d5528a8fbf4f31119cb2d0670c08,new,2026-10-25
-012,en,Consistency quietly does what hurry never achieves.,CARTAVIVA,motivation,Words that sound,0c4aa807672cb09f39a5489ddde76b041a2cb45c,new,2026-10-25
-012,ko,꾸준함은 조급함이 끝내 못 하는 일을 조용히 해내요.,CARTAVIVA,동기부여,울리는 문장,7fd9228712bbcfbd7172d9f336e0e502ebd0bdac,new,2026-10-25
+012,es,La constancia hace en silencio lo que la prisa nunca logra.,CARTAVIVA,motivacion,Frases que suenan,0f24eb1279d5d5528a8fbf4f31119cb2d0670c08,used,2026-10-25
+012,en,Consistency quietly does what hurry never achieves.,CARTAVIVA,motivation,Words that sound,0c4aa807672cb09f39a5489ddde76b041a2cb45c,used,2026-10-25
+012,ko,꾸준함은 조급함이 끝내 못 하는 일을 조용히 해내요.,CARTAVIVA,동기부여,울리는 문장,7fd9228712bbcfbd7172d9f336e0e502ebd0bdac,used,2026-10-25
 013,es,"Quédate con quien te haga sentir en casa, aunque estés lejos.",CARTAVIVA,amor,Frases que suenan,e81a9d223b1193c97fe76ac956e7129ccd1aefcc,new,2026-10-25
 013,en,"Stay with the one who makes you feel at home, even far away.",CARTAVIVA,love,Words that sound,1d9517efabb0f48d6c2fde0bed9c2234675e1f68,new,2026-10-25
 013,ko,멀리 있어도 집처럼 느끼게 해 주는 사람 곁에 머물러요.,CARTAVIVA,사랑,울리는 문장,7fa79fc41e238243921f73f16d6727006b5c82c5,new,2026-10-25
@@ -82,24 +82,24 @@ id,lang,text,author,tag,series,hash,status,created
 029,es,"Si hoy pesa el silencio, déjalo sonar en una melodía.",CARTAVIVA,musica,Frases que suenan,b717f8545a3adbdc8c6ab70a7e732257335ba22f,new,2026-10-25
 029,en,"If silence weighs today, let it sound as a melody.",CARTAVIVA,music,Words that sound,65fd5366c94c7760806c1efc874f5e077bd12c9d,new,2026-10-25
 029,ko,오늘 침묵이 무겁다면 멜로디로 흘려보내요.,CARTAVIVA,음악,울리는 문장,a1101609bc5220d9f4e56c01520b3fd354914f77,new,2026-10-25
-L01,es,No tienes que cargar hoy lo que ya pesaba ayer.,CARTAVIVA,calma,Frases que suenan,0ccb7d938a47530b4ebab0b2ddfce68db4e3f373,new,2026-10-28
-L01,en,You don't have to carry today what was already heavy yesterday.,CARTAVIVA,calm,Words that sound,8fc5f840f705058414e208fa082b3a3c80424e88,new,2026-10-28
-L01,ko,어제 이미 무거웠던 걸 오늘까지 들고 갈 필요는 없어.,CARTAVIVA,위로,울리는 문장,7248c15887f24f70747337b19b47098b5bae84f7,new,2026-10-28
-L02,es,Decir no también es una forma de decirte sí.,CARTAVIVA,calma,Frases que suenan,091841c34267a8bb9b9aa11913302c00492bc808,new,2026-10-28
-L02,en,Saying no is also a way of saying yes to yourself.,CARTAVIVA,calm,Words that sound,2f0a2acdaf9b3bba202f2f10fcc029f86155e399,new,2026-10-28
-L02,ko,"""아니""라고 말하는 것도 나에게 ""응""이라고 말하는 방법이야.",CARTAVIVA,위로,울리는 문장,df1eb4a10d57ad2847fca7f18cfc4449ae3993e7,new,2026-10-28
-L03,es,"Pedir ayuda no te quita fuerza, te quita peso.",CARTAVIVA,calma,Frases que suenan,6071503555e54927d8dd37cfa797090f974e4c62,new,2026-10-28
-L03,en,"Asking for help doesn't take away your strength, it takes away weight.",CARTAVIVA,calm,Words that sound,c8af2b58d70c3f33650a81bff5a11770dd2036c2,new,2026-10-28
-L03,ko,도움을 청한다고 힘이 빠지지 않아. 짐이 덜어질 뿐이야.,CARTAVIVA,위로,울리는 문장,82bfbc9c78ad718114a6b0e4c150706b1eeaef7b,new,2026-10-28
-L04,es,Lo nuevo da miedo solo hasta la segunda vez.,CARTAVIVA,calma,Frases que suenan,8167e23f8e4501ae8c432e63de3fe7d4125e93b9,new,2026-10-28
-L04,en,New things are scary only until the second time.,CARTAVIVA,calm,Words that sound,76926248111bc31de4f833d3ede73de071738515,new,2026-10-28
-L04,ko,새로운 건 두 번째까지만 무서워.,CARTAVIVA,위로,울리는 문장,eecdc044f4225564652169c07aea213dd2aeee23,new,2026-10-28
-L05,es,Ya fuiste valiente antes. Hoy solo te acuerdas.,CARTAVIVA,calma,Frases que suenan,22785059d8b9e43a18afa5b246a55bb29ca80511,new,2026-10-28
-L05,en,You've been brave before. Today you just remember.,CARTAVIVA,calm,Words that sound,013e188331e2008d5c61352f9edb14d4b6306387,new,2026-10-28
-L05,ko,넌 이미 용감했던 적이 있어. 오늘은 그걸 기억해 내기만 하면 돼.,CARTAVIVA,위로,울리는 문장,bae9cdde76147c6d2dae7eb3dccae964d9797eb4,new,2026-10-28
-L06,es,No volviste atrás. Volviste a ti.,CARTAVIVA,calma,Frases que suenan,d465a86e9813599236d1b10b5bfa59704d925438,new,2026-10-28
-L06,en,You didn't go back. You came back to yourself.,CARTAVIVA,calm,Words that sound,cac588586b456a8b90d6e2d42606dbbea171dbbd,new,2026-10-28
-L06,ko,넌 과거로 돌아간 게 아니야. 너에게 돌아온 거야.,CARTAVIVA,위로,울리는 문장,c02262939664b5b32f6ac67f9cc238306dcdfd62,new,2026-10-28
+L01,es,No tienes que cargar hoy lo que ya pesaba ayer.,CARTAVIVA,calma,Frases que suenan,0ccb7d938a47530b4ebab0b2ddfce68db4e3f373,used,2026-10-28
+L01,en,You don't have to carry today what was already heavy yesterday.,CARTAVIVA,calm,Words that sound,8fc5f840f705058414e208fa082b3a3c80424e88,used,2026-10-28
+L01,ko,어제 이미 무거웠던 걸 오늘까지 들고 갈 필요는 없어.,CARTAVIVA,위로,울리는 문장,7248c15887f24f70747337b19b47098b5bae84f7,used,2026-10-28
+L02,es,Decir no también es una forma de decirte sí.,CARTAVIVA,calma,Frases que suenan,091841c34267a8bb9b9aa11913302c00492bc808,used,2026-10-28
+L02,en,Saying no is also a way of saying yes to yourself.,CARTAVIVA,calm,Words that sound,2f0a2acdaf9b3bba202f2f10fcc029f86155e399,used,2026-10-28
+L02,ko,"""아니""라고 말하는 것도 나에게 ""응""이라고 말하는 방법이야.",CARTAVIVA,위로,울리는 문장,df1eb4a10d57ad2847fca7f18cfc4449ae3993e7,used,2026-10-28
+L03,es,"Pedir ayuda no te quita fuerza, te quita peso.",CARTAVIVA,calma,Frases que suenan,6071503555e54927d8dd37cfa797090f974e4c62,used,2026-10-28
+L03,en,"Asking for help doesn't take away your strength, it takes away weight.",CARTAVIVA,calm,Words that sound,c8af2b58d70c3f33650a81bff5a11770dd2036c2,used,2026-10-28
+L03,ko,도움을 청한다고 힘이 빠지지 않아. 짐이 덜어질 뿐이야.,CARTAVIVA,위로,울리는 문장,82bfbc9c78ad718114a6b0e4c150706b1eeaef7b,used,2026-10-28
+L04,es,Lo nuevo da miedo solo hasta la segunda vez.,CARTAVIVA,calma,Frases que suenan,8167e23f8e4501ae8c432e63de3fe7d4125e93b9,used,2026-10-28
+L04,en,New things are scary only until the second time.,CARTAVIVA,calm,Words that sound,76926248111bc31de4f833d3ede73de071738515,used,2026-10-28
+L04,ko,새로운 건 두 번째까지만 무서워.,CARTAVIVA,위로,울리는 문장,eecdc044f4225564652169c07aea213dd2aeee23,used,2026-10-28
+L05,es,Ya fuiste valiente antes. Hoy solo te acuerdas.,CARTAVIVA,calma,Frases que suenan,22785059d8b9e43a18afa5b246a55bb29ca80511,used,2026-10-28
+L05,en,You've been brave before. Today you just remember.,CARTAVIVA,calm,Words that sound,013e188331e2008d5c61352f9edb14d4b6306387,used,2026-10-28
+L05,ko,넌 이미 용감했던 적이 있어. 오늘은 그걸 기억해 내기만 하면 돼.,CARTAVIVA,위로,울리는 문장,bae9cdde76147c6d2dae7eb3dccae964d9797eb4,used,2026-10-28
+L06,es,No volviste atrás. Volviste a ti.,CARTAVIVA,calma,Frases que suenan,d465a86e9813599236d1b10b5bfa59704d925438,used,2026-10-28
+L06,en,You didn't go back. You came back to yourself.,CARTAVIVA,calm,Words that sound,cac588586b456a8b90d6e2d42606dbbea171dbbd,used,2026-10-28
+L06,ko,넌 과거로 돌아간 게 아니야. 너에게 돌아온 거야.,CARTAVIVA,위로,울리는 문장,c02262939664b5b32f6ac67f9cc238306dcdfd62,used,2026-10-28
 L07,es,Cuidarte no es un premio: es lo mínimo que mereces.,CARTAVIVA,calma,Frases que suenan,ca07826775f2c4e4b3673c5260ae6eb67e841f06,new,2026-10-28
 L07,en,Taking care of yourself isn't a prize: it's the least you deserve.,CARTAVIVA,calm,Words that sound,564d5ef72f3ecd2385bc0fdba7270c740ce1efd3,new,2026-10-28
 L07,ko,나를 돌보는 건 상이 아니야. 내가 받아야 할 최소한이야.,CARTAVIVA,위로,울리는 문장,b5fd90e7392908fb4bfdf9a8242398f25f4da64a,new,2026-10-28
@@ -124,9 +124,9 @@ L13,ko,지금도 너를 사랑해. 현재형으로.,CARTAVIVA,사랑,울리는 �
 L14,es,Una canción no se acaba mientras alguien la siga cantando.,CARTAVIVA,musica,Frases que suenan,bf740665d2877dee35a1fb667f65eb370c62f5b9,new,2026-10-28
 L14,en,A song isn't over while someone keeps singing it.,CARTAVIVA,music,Words that sound,55fcded422e1c2bf8e50a2f1f7cf936bab86e99c,new,2026-10-28
 L14,ko,노래는 누군가 계속 부르는 한 끝나지 않아.,CARTAVIVA,음악,울리는 문장,155740c55a8cfb35224e30b98defac56843035c6,new,2026-10-28
-030,es,"Empieza pequeño, pero empieza antes de sentirte listo.",CARTAVIVA,motivacion,Frases que suenan,50b8155257d833b609dd5d9187632e2238563ac3,new,2026-10-29
-030,en,"Start small, but start before you feel ready.",CARTAVIVA,motivation,Words that sound,e76d3ab05b36ff957a8c489a426daa0d1a8452e6,new,2026-10-29
-030,ko,"작게라도 시작해요, 준비됐다는 느낌이 들기 전에.",CARTAVIVA,동기부여,울리는 문장,e798a3ceb3ad1427f51b718d836aa6320efc4063,new,2026-10-29
-031,es,Nadie llega lejos esperando ganas; llegas dando el paso sin ellas.,CARTAVIVA,motivacion,Frases que suenan,2dc20b94117a386650ef691bcae85aeb1b142a4c,new,2026-10-29
-031,en,Nobody goes far waiting for motivation; you get there by stepping without it.,CARTAVIVA,motivation,Words that sound,20953212e130de49f32bca25fb43b6ebba7a540e,new,2026-10-29
-031,ko,의욕을 기다리는 사람은 멀리 못 가요. 의욕 없이도 내딛는 걸음이 데려다줘요.,CARTAVIVA,동기부여,울리는 문장,989fa61b24aa11710383798d270c556e9512f754,new,2026-10-29
+030,es,"Empieza pequeño, pero empieza antes de sentirte listo.",CARTAVIVA,motivacion,Frases que suenan,50b8155257d833b609dd5d9187632e2238563ac3,used,2026-10-29
+030,en,"Start small, but start before you feel ready.",CARTAVIVA,motivation,Words that sound,e76d3ab05b36ff957a8c489a426daa0d1a8452e6,used,2026-10-29
+030,ko,"작게라도 시작해요, 준비됐다는 느낌이 들기 전에.",CARTAVIVA,동기부여,울리는 문장,e798a3ceb3ad1427f51b718d836aa6320efc4063,used,2026-10-29
+031,es,Nadie llega lejos esperando ganas; llegas dando el paso sin ellas.,CARTAVIVA,motivacion,Frases que suenan,2dc20b94117a386650ef691bcae85aeb1b142a4c,used,2026-10-29
+031,en,Nobody goes far waiting for motivation; you get there by stepping without it.,CARTAVIVA,motivation,Words that sound,20953212e130de49f32bca25fb43b6ebba7a540e,used,2026-10-29
+031,ko,의욕을 기다리는 사람은 멀리 못 가요. 의욕 없이도 내딛는 걸음이 데려다줘요.,CARTAVIVA,동기부여,울리는 문장,989fa61b24aa11710383798d270c556e9512f754,used,2026-10-29
