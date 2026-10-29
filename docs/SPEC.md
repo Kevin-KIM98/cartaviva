@@ -403,6 +403,7 @@ cartaviva/
 - 비주얼 키트: primary Noche `#17122A` · accent Cempasúchil `#F2A33A` · 글자 Hueso `#F5F1EA`, 폰트 Playfair Display + Inter(+ Noto Sans KR). 카드 렌더러에 이미 있는 폰트만
 - 로고: 워드마크 `carta`+`viva`(이탤릭)+금잔화 점, 프로필 사진 = 앱 아이콘 C + 점. `public/brand/`, 다시 만들기 `node scripts/make-brand.mjs`(next/og)
 - 카드 디자인·워터마크(`@cartaviva_frases`, 5.14)는 바꾸지 않는다. 프로필 사진·bio 교체는 영주가 인스타 앱에서 직접
+- 같은 8단계를 다른 사이트·상품에 쓰는 스킬: `.claude/skills/brand-identity-8-steps/SKILL.md`(계정 스킬로도 등록 가능한 같은 파일)
 
 ---
 
