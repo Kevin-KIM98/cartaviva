@@ -241,7 +241,7 @@ cartaviva/
   | `media_id`, `published_at`, `memo` | | 게시 스크립트가 기록 |
   - `collab` 필드는 두지 않는다(콜라보 게시 금지)
 - **서버 렌더** (AUTOMATION.md 작업 1): `scripts/ig/render.mjs <id>` → `${CARTAVIVA_URL}/api/card` → `out/<id>/NN.png` + `meta.json`,
-  `tools/to_jpeg.py` → 품질 92 JPEG, `scripts/ig/blob.mjs stage|unstage <id>` → Vercel Blob `ig/<id>/NN.jpg`(public, 덮어쓰기). 토큰 없으면 dry-run
+  `tools/to_jpeg.py` → 품질 92 JPEG, `scripts/ig/blob.mjs stage|unstage <id>` → Vercel Blob `ig/<id>/NN-<랜덤>.jpg`(public, 실행마다 새 주소 — 같은 경로 재업로드 시 CDN 삭제 캐시로 인스타가 못 가져오는 문제 방지, 올린 뒤 HEAD 로 JPEG 확인). 토큰 없으면 dry-run
   - 쿼리 규칙은 `src/lib/card-query.ts` 하나(앱 배치와 공용)
   - `/api/card` 추가 쿼리: `bg` = `auto`(기본) | `gradient` | 배경 id(없는 id면 auto), `bgKey` = 자동 선택 기준(기본 문구, 캐러셀은 게시물 id → 전 장 같은 배경),
     `bgAvoid` = 피할 배경 id 쉼표 목록(직전 3개 게시물의 `bg_used`). 모두 피하면 남는 게 없을 때만 무시
