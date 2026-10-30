@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// 게시용 공개 URL 준비 (AUTOMATION.md 작업 3): Vercel Blob ig/<id>/NN.jpg
+// 게시용 공개 URL 준비 (AUTOMATION.md 작업 3): Vercel Blob ig/<id>/NN-<랜덤>.jpg
 //   node scripts/ig/blob.mjs stage <id>     out/<id>/NN.jpg 업로드 → 공개 URL 목록(JSON) 출력 + out/<id>/urls.json
 //   node scripts/ig/blob.mjs unstage <id>   ig/<id>/ 파일 삭제
 // BLOB_READ_WRITE_TOKEN 이 없으면 dry-run(올리지 않고 할 일만 출력).
@@ -17,6 +17,22 @@ function prefix(id) {
   return `ig/${id}/`;
 }
 
+/** 인스타가 가져가기 전에 공개 URL이 실제 JPEG로 열리는지 확인(최대 5번, 3초 간격) */
+async function assertPublic(url) {
+  let last = "";
+  for (let i = 0; i < 5; i++) {
+    try {
+      const res = await fetch(url, { method: "HEAD", cache: "no-store" });
+      last = `${res.status} ${res.headers.get("content-type") ?? ""}`;
+      if (res.ok && (res.headers.get("content-type") ?? "").startsWith("image/jpeg")) return;
+    } catch (err) {
+      last = err.message;
+    }
+    await new Promise((r) => setTimeout(r, 3000));
+  }
+  throw new Error(`공개 URL 확인 실패(${last}): ${url}`);
+}
+
 async function stage(id) {
   const dir = path.join(ROOT, "out", id);
   const files = existsSync(dir) ? readdirSync(dir).filter((f) => /^\d\d\.jpg$/.test(f)).sort() : [];
@@ -31,10 +47,11 @@ async function stage(id) {
     const blob = await put(pathname, readFileSync(path.join(dir, f)), {
       access: "public",
       contentType: "image/jpeg",
-      addRandomSuffix: false,
-      allowOverwrite: true,
+      // 실행마다 새 주소: 같은 경로를 지웠다 다시 올리면 CDN이 삭제 상태를 기억해 인스타가 못 가져온다(2026-10-30)
+      addRandomSuffix: true,
       cacheControlMaxAge: 60,
     });
+    await assertPublic(blob.url);
     urls.push(blob.url);
   }
   writeFileSync(path.join(dir, "urls.json"), JSON.stringify(urls, null, 1) + "\n");
