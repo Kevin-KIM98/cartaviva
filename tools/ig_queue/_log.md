@@ -10,3 +10,5 @@
 - 2026-10-30 11:43 · cv-20261030-a · 24시간 한도로 다음 날로 미룸
 - 2026-10-30 12:24 · cv-20261030-a · 실패 (tools/ig_queue/cv-20261030-a.error.txt)
 - 2026-10-30 12:30 · cv-20261030-a · https://www.instagram.com/p/DfGnp_TDcST/
+- 2026-10-31 11:45 · cv-20261031-b · https://www.instagram.com/p/DfJHS7hFxgZ/
+- 2026-10-31 11:45 · cv-20261031-a · 24시간 한도로 다음 날로 미룸
