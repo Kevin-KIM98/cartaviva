@@ -321,5 +321,26 @@
   "media_id": "18181646077438797",
   "published_at": "2026-10-30 12:29",
   "bg_used": "love-13"
+ },
+ {
+  "id": "cv-20261101-a",
+  "kind": "single",
+  "lang": "es",
+  "sub_langs": [
+   "en",
+   "ko"
+  ],
+  "tag": "motivacion",
+  "phrase_ids": [
+   "032"
+  ],
+  "style": "auto",
+  "bg": "",
+  "caption": "Empezar mal es mejor que no empezar nunca.\nStarting badly beats never starting.\n서툴게 시작하는 게 시작 안 하는 것보다 나아요.\n\n¿A quién se la dedicarías? Etiquétala 👇\nGuárdala y compártela con quien la necesite hoy 💛 Síguenos en @cartaviva_frases\nSave it and share it with someone who needs it today 💛 Follow @cartaviva_frases\n\nImagen generada con IA · Image generated with AI",
+  "hashtags": "#motivacion #frases #reflexiones #quotes #frasesquesuenan",
+  "ai_generated": true,
+  "post_after": "2026-11-01 11:30",
+  "status": "준비중",
+  "url": ""
  }
 ]
