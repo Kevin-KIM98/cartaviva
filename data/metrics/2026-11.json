@@ -18,7 +18,8 @@
    "save_rate": null,
    "share_rate": null,
    "history": {
-    "2026-11-01": 0
+    "2026-11-01": 0,
+    "2026-11-02": 0
    }
   },
   "18086798030321335": {
@@ -38,7 +39,8 @@
    "save_rate": null,
    "share_rate": null,
    "history": {
-    "2026-11-01": 0
+    "2026-11-01": 0,
+    "2026-11-02": 0
    }
   },
   "18181646077438797": {
@@ -58,7 +60,8 @@
    "save_rate": null,
    "share_rate": null,
    "history": {
-    "2026-11-01": 0
+    "2026-11-01": 0,
+    "2026-11-02": 0
    }
   },
   "17995270326117818": {
@@ -78,7 +81,8 @@
    "save_rate": null,
    "share_rate": null,
    "history": {
-    "2026-11-01": 0
+    "2026-11-01": 0,
+    "2026-11-02": 0
    }
   },
   "18117653585046309": {
@@ -98,7 +102,8 @@
    "save_rate": null,
    "share_rate": null,
    "history": {
-    "2026-11-01": 0
+    "2026-11-01": 0,
+    "2026-11-02": 0
    }
   },
   "18423707530155622": {
@@ -118,7 +123,8 @@
    "save_rate": null,
    "share_rate": null,
    "history": {
-    "2026-11-01": 0
+    "2026-11-01": 0,
+    "2026-11-02": 0
    }
   },
   "17973580584193169": {
@@ -138,7 +144,8 @@
    "save_rate": null,
    "share_rate": null,
    "history": {
-    "2026-11-01": 0
+    "2026-11-01": 0,
+    "2026-11-02": 0
    }
   },
   "17970151452187805": {
@@ -158,7 +165,8 @@
    "save_rate": null,
    "share_rate": null,
    "history": {
-    "2026-11-01": 0
+    "2026-11-01": 0,
+    "2026-11-02": 0
    }
   },
   "17896945524674679": {
@@ -178,7 +186,8 @@
    "save_rate": null,
    "share_rate": null,
    "history": {
-    "2026-11-01": 0
+    "2026-11-01": 0,
+    "2026-11-02": 0
    }
   },
   "17910155391480591": {
@@ -198,7 +207,8 @@
    "save_rate": null,
    "share_rate": null,
    "history": {
-    "2026-11-01": 0
+    "2026-11-01": 0,
+    "2026-11-02": 0
    }
   },
   "18167166772421762": {
@@ -218,13 +228,34 @@
    "save_rate": 0.0,
    "share_rate": 0.0,
    "history": {
-    "2026-11-01": 1
+    "2026-11-01": 1,
+    "2026-11-02": 1
+   }
+  },
+  "18047654642684633": {
+   "id": "cv-20261101-a",
+   "permalink": "https://www.instagram.com/p/DfLwozul43V/",
+   "posted": "2026-11-01 12:24",
+   "kind": "single",
+   "tag": "motivacion",
+   "style": "auto",
+   "sponsored": false,
+   "views": 0,
+   "reach": 0,
+   "saved": 0,
+   "shares": 0,
+   "likes": 0,
+   "comments": 0,
+   "save_rate": null,
+   "share_rate": null,
+   "history": {
+    "2026-11-02": 0
    }
   }
  },
  "account": {
-  "views_mtd": null,
-  "reach_mtd": null
+  "views_mtd": 0,
+  "reach_mtd": 0
  },
  "posts_views_mtd": 0,
  "bonus": {
@@ -233,5 +264,5 @@
   "progress": null,
   "status": "not_eligible"
  },
- "updated": "2026-11-01 09:11"
+ "updated": "2026-11-02 09:50"
 }
