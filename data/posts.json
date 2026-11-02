@@ -346,5 +346,31 @@
   "media_id": "18047654642684633",
   "published_at": "2026-11-01 12:24",
   "bg_used": "motivation-1"
+ },
+ {
+  "id": "cv-20261102-a",
+  "kind": "carousel",
+  "lang": "es",
+  "sub_langs": [
+   "en",
+   "ko"
+  ],
+  "tag": "calma",
+  "phrase_ids": [
+   "045",
+   "046",
+   "019",
+   "021",
+   "022",
+   "049"
+  ],
+  "style": "preset-classic",
+  "bg": "",
+  "caption": "No pasa nada si hoy solo logras respirar.\nSome days, simply getting through is already enough.\n오늘은 숨 쉬는 것만으로도 괜찮아요.\n\n¿Cuál es la tuya? Cuéntanos en comentarios 👇\nDesliza, guarda la que más te llegue y compártela con quien la necesite 💛 Síguenos en @cartaviva_frases\nSwipe, save your favorite and share it with someone who needs it 💛 Follow @cartaviva_frases\n\nImagen generada con IA · Image generated with AI",
+  "hashtags": "#calma #frases #reflexiones #quotes #frasesquesuenan",
+  "ai_generated": true,
+  "post_after": "2026-11-02 11:30",
+  "status": "준비중",
+  "url": ""
  }
 ]
