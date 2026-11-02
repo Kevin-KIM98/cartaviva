@@ -49,18 +49,18 @@ id,lang,text,author,tag,series,hash,status,created
 018,es,Querer bien también es dejar espacio para respirar.,CARTAVIVA,amor,Frases que suenan,b37d474fcd4a766dcef44710009a4b4a9947b507,new,2026-10-25
 018,en,Loving well also means leaving room to breathe.,CARTAVIVA,love,Words that sound,83099576cb5ae501f823bd96292a6b2523901232,new,2026-10-25
 018,ko,잘 사랑한다는 건 숨 쉴 틈을 남겨 두는 것이기도 해요.,CARTAVIVA,사랑,울리는 문장,0e867f5ed16cc65433cd7eda5e3fd04771361cdb,new,2026-10-25
-019,es,"Respira. No todo se arregla hoy, y está bien.",CARTAVIVA,calma,Frases que suenan,7b11bef07aa537f1e7c6ed7d97e761337d728d89,new,2026-10-25
-019,en,"Breathe. Not everything gets fixed today, and that's okay.",CARTAVIVA,calm,Words that sound,de7dfe10649c022c1d219bc8b81329e7372a8dd9,new,2026-10-25
-019,ko,숨 쉬어요. 오늘 다 해결되지 않아도 괜찮아요.,CARTAVIVA,위로,울리는 문장,acb56c96db79ec8809549fcfaf885d6be2f58503,new,2026-10-25
+019,es,"Respira. No todo se arregla hoy, y está bien.",CARTAVIVA,calma,Frases que suenan,7b11bef07aa537f1e7c6ed7d97e761337d728d89,used,2026-10-25
+019,en,"Breathe. Not everything gets fixed today, and that's okay.",CARTAVIVA,calm,Words that sound,de7dfe10649c022c1d219bc8b81329e7372a8dd9,used,2026-10-25
+019,ko,숨 쉬어요. 오늘 다 해결되지 않아도 괜찮아요.,CARTAVIVA,위로,울리는 문장,acb56c96db79ec8809549fcfaf885d6be2f58503,used,2026-10-25
 020,es,Descansar también es avanzar.,CARTAVIVA,calma,Frases que suenan,94d29be93e6a655f2e982a89665732973a9dced2,used,2026-10-25
 020,en,Resting is also moving forward.,CARTAVIVA,calm,Words that sound,e8ecd960c16c8d6020e68b3df08cf180d2575386,used,2026-10-25
 020,ko,쉬는 것도 나아가는 거예요.,CARTAVIVA,위로,울리는 문장,9efd9879ab96784bb10697196531fdd438a539a0,used,2026-10-25
-021,es,Suelta lo que pesa; lo que es para ti no se irá.,CARTAVIVA,calma,Frases que suenan,b9cedd2c3d926da6936166d966bce0158f8b08c6,new,2026-10-25
-021,en,Let go of what weighs on you; what's meant for you won't leave.,CARTAVIVA,calm,Words that sound,462d83b579f2c83f64adaee96c41060a23c6b3b0,new,2026-10-25
-021,ko,무거운 건 내려놓아요. 당신의 것이라면 떠나지 않아요.,CARTAVIVA,위로,울리는 문장,dbd4b8dbd1e0a2c87634dd6f912a80e5df9512fa,new,2026-10-25
-022,es,Sé amable contigo: también estás aprendiendo.,CARTAVIVA,calma,Frases que suenan,1fc62aaa71a27e8cb240415ee1e0250ebaa8c322,new,2026-10-25
-022,en,Be kind to yourself: you're learning too.,CARTAVIVA,calm,Words that sound,7b57a011e9a2f9523e77a5386d24c17334b383f1,new,2026-10-25
-022,ko,스스로에게 다정해지세요. 당신도 배우는 중이에요.,CARTAVIVA,위로,울리는 문장,7e443ebe6e829bc7c400870be935f1eafaf38b6b,new,2026-10-25
+021,es,Suelta lo que pesa; lo que es para ti no se irá.,CARTAVIVA,calma,Frases que suenan,b9cedd2c3d926da6936166d966bce0158f8b08c6,used,2026-10-25
+021,en,Let go of what weighs on you; what's meant for you won't leave.,CARTAVIVA,calm,Words that sound,462d83b579f2c83f64adaee96c41060a23c6b3b0,used,2026-10-25
+021,ko,무거운 건 내려놓아요. 당신의 것이라면 떠나지 않아요.,CARTAVIVA,위로,울리는 문장,dbd4b8dbd1e0a2c87634dd6f912a80e5df9512fa,used,2026-10-25
+022,es,Sé amable contigo: también estás aprendiendo.,CARTAVIVA,calma,Frases que suenan,1fc62aaa71a27e8cb240415ee1e0250ebaa8c322,used,2026-10-25
+022,en,Be kind to yourself: you're learning too.,CARTAVIVA,calm,Words that sound,7b57a011e9a2f9523e77a5386d24c17334b383f1,used,2026-10-25
+022,ko,스스로에게 다정해지세요. 당신도 배우는 중이에요.,CARTAVIVA,위로,울리는 문장,7e443ebe6e829bc7c400870be935f1eafaf38b6b,used,2026-10-25
 023,es,Un día lento también cuenta.,CARTAVIVA,calma,Frases que suenan,40e0d36c9d29a754782d45f0d0469609f540bf39,used,2026-10-25
 023,en,A slow day still counts.,CARTAVIVA,calm,Words that sound,7343ef108fff98c5cce362e156bf28b6baa26f91,used,2026-10-25
 023,ko,느린 하루도 소중한 하루예요.,CARTAVIVA,위로,울리는 문장,2766cd9db16ad4a71b171d11adde4304898ad4ef,used,2026-10-25
@@ -169,21 +169,21 @@ L14,ko,노래는 누군가 계속 부르는 한 끝나지 않아.,CARTAVIVA,음�
 044,es,Quiérete también como quieres a los demás.,CARTAVIVA,amor,Frases que suenan,df67783f2ee6b94d7155e26587e54c494e55fdf9,new,2026-11-01
 044,en,Love yourself the way you love everyone else.,CARTAVIVA,love,Words that sound,35b1b587d8359d1a17fcec5e506337a0ef2c8717,new,2026-11-01
 044,ko,남을 사랑하는 만큼 나도 사랑해줘요.,CARTAVIVA,사랑,울리는 문장,c26b64d80c0a141eb9eb61a2d5924f6b207a26cc,new,2026-11-01
-045,es,No pasa nada si hoy solo logras respirar.,CARTAVIVA,calma,Frases que suenan,811bfb0fe374364977d9afa726a6a86a9c4a8e75,new,2026-11-01
-045,en,"Some days, simply getting through is already enough.",CARTAVIVA,calm,Words that sound,79059db5e49dfb650cffb98d734a8e66ec9e3895,new,2026-11-01
-045,ko,오늘은 숨 쉬는 것만으로도 괜찮아요.,CARTAVIVA,위로,울리는 문장,e5874eef14036617821b049fd29d4ad0e9957bf2,new,2026-11-01
-046,es,"Lo que sientes no es exagerado, es tuyo.",CARTAVIVA,calma,Frases que suenan,79eed30224503e1180c847887f313f71c36da49e,new,2026-11-01
-046,en,What you feel isn't too much; it's yours.,CARTAVIVA,calm,Words that sound,b5bd88cc8f149248e8488299126b616170973e81,new,2026-11-01
-046,ko,네가 느끼는 건 과한 게 아니라 네 것이에요.,CARTAVIVA,위로,울리는 문장,49945ed54f6d72bcf5a65cc871e7d904c5925cc4,new,2026-11-01
+045,es,No pasa nada si hoy solo logras respirar.,CARTAVIVA,calma,Frases que suenan,811bfb0fe374364977d9afa726a6a86a9c4a8e75,used,2026-11-01
+045,en,"Some days, simply getting through is already enough.",CARTAVIVA,calm,Words that sound,79059db5e49dfb650cffb98d734a8e66ec9e3895,used,2026-11-01
+045,ko,오늘은 숨 쉬는 것만으로도 괜찮아요.,CARTAVIVA,위로,울리는 문장,e5874eef14036617821b049fd29d4ad0e9957bf2,used,2026-11-01
+046,es,"Lo que sientes no es exagerado, es tuyo.",CARTAVIVA,calma,Frases que suenan,79eed30224503e1180c847887f313f71c36da49e,used,2026-11-01
+046,en,What you feel isn't too much; it's yours.,CARTAVIVA,calm,Words that sound,b5bd88cc8f149248e8488299126b616170973e81,used,2026-11-01
+046,ko,네가 느끼는 건 과한 게 아니라 네 것이에요.,CARTAVIVA,위로,울리는 문장,49945ed54f6d72bcf5a65cc871e7d904c5925cc4,used,2026-11-01
 047,es,Está bien llorar; la lluvia también hace crecer.,CARTAVIVA,calma,Frases que suenan,8dd82b7b63b31b970cbd9b98545473f7952e35fa,new,2026-11-01
 047,en,It's okay to cry; rain makes things grow too.,CARTAVIVA,calm,Words that sound,4bb03b4de8852596070464f5aa5a2395a66a2b25,new,2026-11-01
 047,ko,울어도 괜찮아요. 비도 무언가를 자라게 하니까요.,CARTAVIVA,위로,울리는 문장,594601de1d8d4d3fd140aeb1f296287e639551bc,new,2026-11-01
 048,es,"Ve a tu ritmo, nadie te está midiendo el paso.",CARTAVIVA,calma,Frases que suenan,945ab627aa258f926372c027f0a6c4f40382aa4f,new,2026-11-01
 048,en,Go at your pace; nobody is timing your steps.,CARTAVIVA,calm,Words that sound,9376450fc75bcbd6768a1999d50774b408fc51e7,new,2026-11-01
 048,ko,네 속도로 가요. 아무도 걸음을 재고 있지 않아요.,CARTAVIVA,위로,울리는 문장,245d4670711ec09bfd02e9f6e36047dec1d9f7b4,new,2026-11-01
-049,es,"Hoy no hay que ser fuerte, basta con ser tú.",CARTAVIVA,calma,Frases que suenan,d8bc685a0db687aedb7a7d9cfbfe126514f80e33,new,2026-11-01
-049,en,Today you don't have to be strong; just be you.,CARTAVIVA,calm,Words that sound,2d65d2ad326019e86e0091d05ab0f58ce8b53601,new,2026-11-01
-049,ko,오늘은 강하지 않아도 돼요. 그냥 나로 있으면 돼요.,CARTAVIVA,위로,울리는 문장,29f80fb916d60a872bc0e2d54b370952fc2969f1,new,2026-11-01
+049,es,"Hoy no hay que ser fuerte, basta con ser tú.",CARTAVIVA,calma,Frases que suenan,d8bc685a0db687aedb7a7d9cfbfe126514f80e33,used,2026-11-01
+049,en,Today you don't have to be strong; just be you.,CARTAVIVA,calm,Words that sound,2d65d2ad326019e86e0091d05ab0f58ce8b53601,used,2026-11-01
+049,ko,오늘은 강하지 않아도 돼요. 그냥 나로 있으면 돼요.,CARTAVIVA,위로,울리는 문장,29f80fb916d60a872bc0e2d54b370952fc2969f1,used,2026-11-01
 050,es,"Después de la tormenta, el cielo también se toma su tiempo.",CARTAVIVA,calma,Frases que suenan,cd6b228ca55c3480ab9f12098676dfd9d9f4b511,new,2026-11-01
 050,en,"After the storm, even the sky takes its time.",CARTAVIVA,calm,Words that sound,0ffa733b3a8f4f28e31c9a298d546012d0dbbdd9,new,2026-11-01
 050,ko,폭풍 뒤에는 하늘도 천천히 맑아져요.,CARTAVIVA,위로,울리는 문장,577331706a2229dfc3f9a22d260cfb20e1ab1ac9,new,2026-11-01
