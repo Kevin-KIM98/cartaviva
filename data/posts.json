@@ -403,5 +403,26 @@
   "media_id": "18047772251826148",
   "published_at": "2026-11-03 21:25",
   "bg_used": "music-7"
+ },
+ {
+  "id": "cv-20261104-a",
+  "kind": "single",
+  "lang": "es",
+  "sub_langs": [
+   "en",
+   "ko"
+  ],
+  "tag": "amor",
+  "phrase_ids": [
+   "040"
+  ],
+  "style": "auto",
+  "bg": "",
+  "caption": "Quien te quiere no te hace adivinar.\nSomeone who loves you doesn't make you guess.\n널 사랑하는 사람은 마음을 추측하게 만들지 않아요.\n\n¿A quién se la dedicarías? Etiquétala 👇\nGuárdala y compártela con quien la necesite hoy 💛 Síguenos en @cartaviva_frases\nSave it and share it with someone who needs it today 💛 Follow @cartaviva_frases\n\nImagen generada con IA · Image generated with AI",
+  "hashtags": "#amor #frases #reflexiones #quotes #frasesquesuenan",
+  "ai_generated": true,
+  "post_after": "2026-11-04 11:30",
+  "status": "준비중",
+  "url": ""
  }
 ]
