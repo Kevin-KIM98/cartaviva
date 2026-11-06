@@ -24,3 +24,4 @@
 - 2026-11-05 11:44 · cv-20261105-a · https://www.instagram.com/p/DfV_KhxDbzp/
 - 2026-11-06 11:42 · cv-20261106-b · https://www.instagram.com/p/DfYjxSFk0aL/
 - 2026-11-06 11:42 · cv-20261106-a · 24시간 한도로 다음 날로 미룸
+- 2026-11-06 12:26 · cv-20261106-a · https://www.instagram.com/p/DfYoxB_jEJC/
