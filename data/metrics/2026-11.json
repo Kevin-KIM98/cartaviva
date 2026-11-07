@@ -9,21 +9,22 @@
    "tag": "calma",
    "style": "preset-night",
    "sponsored": false,
-   "views": 0,
-   "reach": 0,
+   "views": 1,
+   "reach": 1,
    "saved": 0,
    "shares": 0,
-   "likes": 0,
+   "likes": 1,
    "comments": 0,
-   "save_rate": null,
-   "share_rate": null,
+   "save_rate": 0.0,
+   "share_rate": 0.0,
    "history": {
     "2026-11-01": 0,
     "2026-11-02": 0,
     "2026-11-03": 0,
     "2026-11-04": 0,
     "2026-11-05": 0,
-    "2026-11-06": 0
+    "2026-11-06": 0,
+    "2026-11-07": 1
    }
   },
   "18086798030321335": {
@@ -34,21 +35,22 @@
    "tag": "amor",
    "style": "auto",
    "sponsored": false,
-   "views": 0,
-   "reach": 0,
+   "views": 2,
+   "reach": 1,
    "saved": 0,
    "shares": 0,
    "likes": 0,
    "comments": 0,
-   "save_rate": null,
-   "share_rate": null,
+   "save_rate": 0.0,
+   "share_rate": 0.0,
    "history": {
     "2026-11-01": 0,
     "2026-11-02": 0,
     "2026-11-03": 0,
     "2026-11-04": 0,
     "2026-11-05": 0,
-    "2026-11-06": 0
+    "2026-11-06": 0,
+    "2026-11-07": 2
    }
   },
   "18181646077438797": {
@@ -59,21 +61,22 @@
    "tag": "amor",
    "style": "preset-soft",
    "sponsored": false,
-   "views": 0,
-   "reach": 0,
+   "views": 2,
+   "reach": 1,
    "saved": 0,
    "shares": 0,
    "likes": 1,
    "comments": 0,
-   "save_rate": null,
-   "share_rate": null,
+   "save_rate": 0.0,
+   "share_rate": 0.0,
    "history": {
     "2026-11-01": 0,
     "2026-11-02": 0,
     "2026-11-03": 0,
     "2026-11-04": 0,
     "2026-11-05": 0,
-    "2026-11-06": 0
+    "2026-11-06": 0,
+    "2026-11-07": 2
    }
   },
   "17995270326117818": {
@@ -98,7 +101,8 @@
     "2026-11-03": 0,
     "2026-11-04": 0,
     "2026-11-05": 0,
-    "2026-11-06": 0
+    "2026-11-06": 0,
+    "2026-11-07": 0
    }
   },
   "18117653585046309": {
@@ -123,7 +127,8 @@
     "2026-11-03": 0,
     "2026-11-04": 0,
     "2026-11-05": 0,
-    "2026-11-06": 0
+    "2026-11-06": 0,
+    "2026-11-07": 0
    }
   },
   "18423707530155622": {
@@ -132,131 +137,6 @@
    "posted": "2026-10-28 11:42",
    "kind": "single",
    "tag": "musica",
-   "style": "auto",
-   "sponsored": false,
-   "views": 0,
-   "reach": 0,
-   "saved": 0,
-   "shares": 0,
-   "likes": 1,
-   "comments": 0,
-   "save_rate": null,
-   "share_rate": null,
-   "history": {
-    "2026-11-01": 0,
-    "2026-11-02": 0,
-    "2026-11-03": 0,
-    "2026-11-04": 0,
-    "2026-11-05": 0,
-    "2026-11-06": 0
-   }
-  },
-  "17973580584193169": {
-   "id": "cv-20261027-a",
-   "permalink": "https://www.instagram.com/p/De_35uZF8H1/",
-   "posted": "2026-10-27 21:37",
-   "kind": "single",
-   "tag": "amor",
-   "style": "preset-soft",
-   "sponsored": false,
-   "views": 0,
-   "reach": 0,
-   "saved": 0,
-   "shares": 0,
-   "likes": 0,
-   "comments": 0,
-   "save_rate": null,
-   "share_rate": null,
-   "history": {
-    "2026-11-01": 0,
-    "2026-11-02": 0,
-    "2026-11-03": 0,
-    "2026-11-04": 0,
-    "2026-11-05": 0,
-    "2026-11-06": 0
-   }
-  },
-  "17970151452187805": {
-   "id": "manual-20261026-3",
-   "permalink": "https://www.instagram.com/p/De9P4IMTtgF/",
-   "posted": "2026-10-26 21:08",
-   "kind": "single",
-   "tag": "intro",
-   "style": null,
-   "sponsored": false,
-   "views": 0,
-   "reach": 0,
-   "saved": 0,
-   "shares": 0,
-   "likes": 0,
-   "comments": 0,
-   "save_rate": null,
-   "share_rate": null,
-   "history": {
-    "2026-11-01": 0,
-    "2026-11-02": 0,
-    "2026-11-03": 0,
-    "2026-11-04": 0,
-    "2026-11-05": 0,
-    "2026-11-06": 0
-   }
-  },
-  "17896945524674679": {
-   "id": "manual-20261026-2",
-   "permalink": "https://www.instagram.com/p/De9PQmPE1z1/",
-   "posted": "2026-10-26 21:03",
-   "kind": "carousel",
-   "tag": "intro",
-   "style": null,
-   "sponsored": false,
-   "views": 0,
-   "reach": 0,
-   "saved": 0,
-   "shares": 0,
-   "likes": 0,
-   "comments": 0,
-   "save_rate": null,
-   "share_rate": null,
-   "history": {
-    "2026-11-01": 0,
-    "2026-11-02": 0,
-    "2026-11-03": 0,
-    "2026-11-04": 0,
-    "2026-11-05": 0,
-    "2026-11-06": 0
-   }
-  },
-  "17910155391480591": {
-   "id": "manual-20261026-1",
-   "permalink": "https://www.instagram.com/p/De9PFpbE3l9/",
-   "posted": "2026-10-26 21:02",
-   "kind": "carousel",
-   "tag": "intro",
-   "style": null,
-   "sponsored": false,
-   "views": 0,
-   "reach": 0,
-   "saved": 0,
-   "shares": 0,
-   "likes": 0,
-   "comments": 0,
-   "save_rate": null,
-   "share_rate": null,
-   "history": {
-    "2026-11-01": 0,
-    "2026-11-02": 0,
-    "2026-11-03": 0,
-    "2026-11-04": 0,
-    "2026-11-05": 0,
-    "2026-11-06": 0
-   }
-  },
-  "18167166772421762": {
-   "id": "cv-20261026-a",
-   "permalink": "https://www.instagram.com/p/De8iUvoF0lG/",
-   "posted": "2026-10-26 14:30",
-   "kind": "carousel",
-   "tag": "motivacion",
    "style": "auto",
    "sponsored": false,
    "views": 1,
@@ -268,12 +148,143 @@
    "save_rate": 0.0,
    "share_rate": 0.0,
    "history": {
+    "2026-11-01": 0,
+    "2026-11-02": 0,
+    "2026-11-03": 0,
+    "2026-11-04": 0,
+    "2026-11-05": 0,
+    "2026-11-06": 0,
+    "2026-11-07": 1
+   }
+  },
+  "17973580584193169": {
+   "id": "cv-20261027-a",
+   "permalink": "https://www.instagram.com/p/De_35uZF8H1/",
+   "posted": "2026-10-27 21:37",
+   "kind": "single",
+   "tag": "amor",
+   "style": "preset-soft",
+   "sponsored": false,
+   "views": 2,
+   "reach": 1,
+   "saved": 0,
+   "shares": 0,
+   "likes": 0,
+   "comments": 0,
+   "save_rate": 0.0,
+   "share_rate": 0.0,
+   "history": {
+    "2026-11-01": 0,
+    "2026-11-02": 0,
+    "2026-11-03": 0,
+    "2026-11-04": 0,
+    "2026-11-05": 0,
+    "2026-11-06": 0,
+    "2026-11-07": 2
+   }
+  },
+  "17970151452187805": {
+   "id": "manual-20261026-3",
+   "permalink": "https://www.instagram.com/p/De9P4IMTtgF/",
+   "posted": "2026-10-26 21:08",
+   "kind": "single",
+   "tag": "intro",
+   "style": null,
+   "sponsored": false,
+   "views": 3,
+   "reach": 1,
+   "saved": 0,
+   "shares": 0,
+   "likes": 2,
+   "comments": 0,
+   "save_rate": 0.0,
+   "share_rate": 0.0,
+   "history": {
+    "2026-11-01": 0,
+    "2026-11-02": 0,
+    "2026-11-03": 0,
+    "2026-11-04": 0,
+    "2026-11-05": 0,
+    "2026-11-06": 0,
+    "2026-11-07": 3
+   }
+  },
+  "17896945524674679": {
+   "id": "manual-20261026-2",
+   "permalink": "https://www.instagram.com/p/De9PQmPE1z1/",
+   "posted": "2026-10-26 21:03",
+   "kind": "carousel",
+   "tag": "intro",
+   "style": null,
+   "sponsored": false,
+   "views": 3,
+   "reach": 1,
+   "saved": 0,
+   "shares": 0,
+   "likes": 1,
+   "comments": 0,
+   "save_rate": 0.0,
+   "share_rate": 0.0,
+   "history": {
+    "2026-11-01": 0,
+    "2026-11-02": 0,
+    "2026-11-03": 0,
+    "2026-11-04": 0,
+    "2026-11-05": 0,
+    "2026-11-06": 0,
+    "2026-11-07": 3
+   }
+  },
+  "17910155391480591": {
+   "id": "manual-20261026-1",
+   "permalink": "https://www.instagram.com/p/De9PFpbE3l9/",
+   "posted": "2026-10-26 21:02",
+   "kind": "carousel",
+   "tag": "intro",
+   "style": null,
+   "sponsored": false,
+   "views": 1,
+   "reach": 1,
+   "saved": 0,
+   "shares": 0,
+   "likes": 1,
+   "comments": 0,
+   "save_rate": 0.0,
+   "share_rate": 0.0,
+   "history": {
+    "2026-11-01": 0,
+    "2026-11-02": 0,
+    "2026-11-03": 0,
+    "2026-11-04": 0,
+    "2026-11-05": 0,
+    "2026-11-06": 0,
+    "2026-11-07": 1
+   }
+  },
+  "18167166772421762": {
+   "id": "cv-20261026-a",
+   "permalink": "https://www.instagram.com/p/De8iUvoF0lG/",
+   "posted": "2026-10-26 14:30",
+   "kind": "carousel",
+   "tag": "motivacion",
+   "style": "auto",
+   "sponsored": false,
+   "views": 3,
+   "reach": 2,
+   "saved": 0,
+   "shares": 0,
+   "likes": 2,
+   "comments": 0,
+   "save_rate": 0.0,
+   "share_rate": 0.0,
+   "history": {
     "2026-11-01": 1,
     "2026-11-02": 1,
     "2026-11-03": 1,
     "2026-11-04": 1,
     "2026-11-05": 1,
-    "2026-11-06": 1
+    "2026-11-06": 1,
+    "2026-11-07": 3
    }
   },
   "18047654642684633": {
@@ -297,7 +308,8 @@
     "2026-11-03": 0,
     "2026-11-04": 0,
     "2026-11-05": 0,
-    "2026-11-06": 0
+    "2026-11-06": 0,
+    "2026-11-07": 0
    }
   },
   "18034088417855905": {
@@ -320,7 +332,8 @@
     "2026-11-03": 0,
     "2026-11-04": 0,
     "2026-11-05": 0,
-    "2026-11-06": 0
+    "2026-11-06": 0,
+    "2026-11-07": 0
    }
   },
   "18118197751972824": {
@@ -343,7 +356,8 @@
     "2026-11-03": 0,
     "2026-11-04": 0,
     "2026-11-05": 0,
-    "2026-11-06": 0
+    "2026-11-06": 0,
+    "2026-11-07": 0
    }
   },
   "18047772251826148": {
@@ -354,18 +368,19 @@
    "tag": "musica",
    "style": "auto",
    "sponsored": false,
-   "views": 0,
-   "reach": 0,
+   "views": 1,
+   "reach": 1,
    "saved": 0,
    "shares": 0,
    "likes": 0,
    "comments": 0,
-   "save_rate": null,
-   "share_rate": null,
+   "save_rate": 0.0,
+   "share_rate": 0.0,
    "history": {
     "2026-11-04": 0,
     "2026-11-05": 0,
-    "2026-11-06": 0
+    "2026-11-06": 0,
+    "2026-11-07": 1
    }
   },
   "17918540700261842": {
@@ -376,17 +391,18 @@
    "tag": "amor",
    "style": "auto",
    "sponsored": false,
-   "views": 0,
-   "reach": 0,
+   "views": 1,
+   "reach": 1,
    "saved": 0,
    "shares": 0,
    "likes": 0,
    "comments": 0,
-   "save_rate": null,
-   "share_rate": null,
+   "save_rate": 0.0,
+   "share_rate": 0.0,
    "history": {
     "2026-11-05": 0,
-    "2026-11-06": 0
+    "2026-11-06": 0,
+    "2026-11-07": 1
    }
   },
   "18640193176037655": {
@@ -406,20 +422,61 @@
    "save_rate": null,
    "share_rate": null,
    "history": {
-    "2026-11-06": 0
+    "2026-11-06": 0,
+    "2026-11-07": 0
+   }
+  },
+  "18117914720012957": {
+   "id": "cv-20261106-a",
+   "permalink": "https://www.instagram.com/p/DfYoxB_jEJC/",
+   "posted": "2026-11-06 12:26",
+   "kind": "single",
+   "tag": "calma",
+   "style": "preset-classic",
+   "sponsored": false,
+   "views": 2,
+   "reach": 2,
+   "saved": 0,
+   "shares": 0,
+   "likes": 2,
+   "comments": 0,
+   "save_rate": 0.0,
+   "share_rate": 0.0,
+   "history": {
+    "2026-11-07": 2
+   }
+  },
+  "18036770939901345": {
+   "id": "cv-20261106-b",
+   "permalink": "https://www.instagram.com/p/DfYjxSFk0aL/",
+   "posted": "2026-11-06 11:42",
+   "kind": "single",
+   "tag": "musica",
+   "style": "auto",
+   "sponsored": false,
+   "views": 2,
+   "reach": 3,
+   "saved": 0,
+   "shares": 0,
+   "likes": 2,
+   "comments": 0,
+   "save_rate": 0.0,
+   "share_rate": 0.0,
+   "history": {
+    "2026-11-07": 2
    }
   }
  },
  "account": {
-  "views_mtd": 0,
-  "reach_mtd": 0
+  "views_mtd": 23,
+  "reach_mtd": 3
  },
- "posts_views_mtd": 0,
+ "posts_views_mtd": 6,
  "bonus": {
   "target": 0,
-  "views": 0,
+  "views": 23,
   "progress": null,
   "status": "not_eligible"
  },
- "updated": "2026-11-06 10:36"
+ "updated": "2026-11-07 09:57"
 }
