@@ -509,5 +509,26 @@
   "media_id": "18079480070482735",
   "published_at": "2026-11-07 11:42",
   "bg_used": "music-12"
+ },
+ {
+  "id": "cv-20261108-a",
+  "kind": "single",
+  "lang": "es",
+  "sub_langs": [
+   "en",
+   "ko"
+  ],
+  "tag": "amor",
+  "phrase_ids": [
+   "064"
+  ],
+  "style": "auto",
+  "bg": "",
+  "caption": "El amor bonito te da paz, no te la quita.\nBeautiful love brings you peace, never walking on eggshells.\n좋은 사랑은 평온을 주지, 빼앗지 않아요.\n\n¿A quién se la dedicarías? Etiquétala 👇\nGuárdala y compártela con quien la necesite hoy 💛 Síguenos en @cartaviva_frases\nSave it and share it with someone who needs it today 💛 Follow @cartaviva_frases\n\nImagen generada con IA · Image generated with AI",
+  "hashtags": "#amor #frases #reflexiones #quotes #frasesquesuenan",
+  "ai_generated": true,
+  "post_after": "2026-11-08 11:30",
+  "status": "준비중",
+  "url": ""
  }
 ]
