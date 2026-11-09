@@ -533,5 +533,31 @@
   "media_id": "18128117648295151",
   "published_at": "2026-11-08 11:43",
   "bg_used": "love-7"
+ },
+ {
+  "id": "cv-20261109-a",
+  "kind": "carousel",
+  "lang": "es",
+  "sub_langs": [
+   "en",
+   "ko"
+  ],
+  "tag": "motivacion",
+  "phrase_ids": [
+   "060",
+   "062",
+   "058",
+   "061",
+   "063",
+   "057"
+  ],
+  "style": "auto",
+  "bg": "",
+  "caption": "Si te da nervios, probablemente importa.\nIf it makes you nervous, it probably matters.\n떨린다면 아마 중요한 일이라는 뜻이에요.\n\n¿Cuál es la tuya? Cuéntanos en comentarios 👇\nDesliza, guarda la que más te llegue y compártela con quien la necesite 💛 Síguenos en @cartaviva_frases\nSwipe, save your favorite and share it with someone who needs it 💛 Follow @cartaviva_frases\n\nImagen generada con IA · Image generated with AI",
+  "hashtags": "#motivacion #frases #reflexiones #quotes #frasesquesuenan",
+  "ai_generated": true,
+  "post_after": "2026-11-09 11:30",
+  "status": "준비중",
+  "url": ""
  }
 ]
