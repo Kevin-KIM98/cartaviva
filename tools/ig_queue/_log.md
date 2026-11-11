@@ -29,3 +29,4 @@
 - 2026-11-08 11:43 · cv-20261108-a · https://www.instagram.com/p/DfdtdaFm7Qb/
 - 2026-11-09 11:43 · cv-20261109-a · https://www.instagram.com/p/DfgSSRMIG2-/
 - 2026-11-10 11:43 · cv-20261110-a · https://www.instagram.com/p/Dfi3BLVl4tQ/
+- 2026-11-11 11:43 · cv-20261111-a · https://www.instagram.com/p/Dflb3zrDLqR/
