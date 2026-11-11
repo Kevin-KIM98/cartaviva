@@ -586,5 +586,26 @@
   "media_id": "18120328880088872",
   "published_at": "2026-11-10 11:42",
   "bg_used": "calm-6"
+ },
+ {
+  "id": "cv-20261111-a",
+  "kind": "single",
+  "lang": "es",
+  "sub_langs": [
+   "en",
+   "ko"
+  ],
+  "tag": "musica",
+  "phrase_ids": [
+   "056"
+  ],
+  "style": "auto",
+  "bg": "",
+  "caption": "Cuando las palabras se acaban, empieza el estribillo.\nWhen words run out, the chorus begins.\n말이 끝나는 곳에서 후렴이 시작돼요.\n\n¿A quién se la dedicarías? Etiquétala 👇\nGuárdala y compártela con quien la necesite hoy 💛 Síguenos en @cartaviva_frases\nSave it and share it with someone who needs it today 💛 Follow @cartaviva_frases\n\nImagen generada con IA · Image generated with AI",
+  "hashtags": "#musica #frases #reflexiones #quotes #frasesquesuenan",
+  "ai_generated": true,
+  "post_after": "2026-11-11 11:30",
+  "status": "준비중",
+  "url": ""
  }
 ]
