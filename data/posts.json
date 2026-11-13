@@ -639,5 +639,26 @@
   "media_id": "18209598232371141",
   "published_at": "2026-11-12 11:45",
   "bg_used": "love-3"
+ },
+ {
+  "id": "cv-20261113-a",
+  "kind": "single",
+  "lang": "es",
+  "sub_langs": [
+   "en",
+   "ko"
+  ],
+  "tag": "motivacion",
+  "phrase_ids": [
+   "059"
+  ],
+  "style": "auto",
+  "bg": "",
+  "caption": "Tu esfuerzo de hoy no se ve, pero ya está creciendo.\nToday's effort is invisible, but it's already growing.\n오늘의 노력은 보이지 않아도 이미 자라고 있어요.\n\n¿A quién se la dedicarías? Etiquétala 👇\nGuárdala y compártela con quien la necesite hoy 💛 Síguenos en @cartaviva_frases\nSave it and share it with someone who needs it today 💛 Follow @cartaviva_frases\n\nImagen generada con IA · Image generated with AI",
+  "hashtags": "#motivacion #frases #reflexiones #quotes #frasesquesuenan",
+  "ai_generated": true,
+  "post_after": "2026-11-13 11:30",
+  "status": "준비중",
+  "url": ""
  }
 ]
