@@ -711,5 +711,31 @@
   "media_id": "18159757162512895",
   "published_at": "2026-11-15 11:43",
   "bg_used": "music-2"
+ },
+ {
+  "id": "cv-20261116-a",
+  "kind": "carousel",
+  "lang": "es",
+  "sub_langs": [
+   "en",
+   "ko"
+  ],
+  "tag": "amor",
+  "phrase_ids": [
+   "042",
+   "041",
+   "089",
+   "065",
+   "090",
+   "093"
+  ],
+  "style": "preset-soft",
+  "bg": "",
+  "caption": "Contigo hasta el lunes tiene su gracia.\nWith you, even Monday has its charm.\n당신과 함께라면 월요일도 괜찮아요.\n\n¿Cuál es la tuya? Cuéntanos en comentarios 👇\nDesliza, guarda la que más te llegue y compártela con quien la necesite 💛 Síguenos en @cartaviva_frases\nSwipe, save your favorite and share it with someone who needs it 💛 Follow @cartaviva_frases\n\nImagen generada con IA · Image generated with AI",
+  "hashtags": "#amor #frases #reflexiones #quotes #frasesquesuenan",
+  "ai_generated": true,
+  "post_after": "2026-11-16 11:30",
+  "status": "준비중",
+  "url": ""
  }
 ]
