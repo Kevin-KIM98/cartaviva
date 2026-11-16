@@ -1,0 +1,587 @@
+{
+ "updatedAt": "2026-11-16 10:26",
+ "week": "2026-W47",
+ "accounts": [
+  {
+   "username": "escritodefrases",
+   "name": "Escrito de frases.",
+   "followers": 5576630,
+   "sampled": 30,
+   "postsPerWeek": 28.4,
+   "avgLikes": 12740,
+   "avgComments": 56,
+   "engagement": 0.0023,
+   "formats": {
+    "single": 28,
+    "reel": 2
+   },
+   "avgCaptionLen": 14,
+   "avgHashtags": 0,
+   "topHashtags": [],
+   "hoursMx": {
+    "6": 1,
+    "7": 4,
+    "8": 2,
+    "9": 4,
+    "10": 2,
+    "11": 2,
+    "14": 1,
+    "15": 2,
+    "16": 2,
+    "17": 2,
+    "18": 3,
+    "19": 5
+   },
+   "top": [
+    {
+     "permalink": "https://www.instagram.com/p/DfoNrzFi72t/",
+     "format": "single",
+     "excerpt": "",
+     "likes": 26669,
+     "comments": 114
+    },
+    {
+     "permalink": "https://www.instagram.com/p/DfmKFinC9ZS/",
+     "format": "single",
+     "excerpt": "",
+     "likes": 26613,
+     "comments": 151
+    },
+    {
+     "permalink": "https://www.instagram.com/p/DfgIlnuiyy2/",
+     "format": "single",
+     "excerpt": "Ig:escritodefrases",
+     "likes": 22038,
+     "comments": 135
+    }
+   ]
+  },
+  {
+   "username": "defreds",
+   "name": "Defreds",
+   "followers": 909509,
+   "sampled": 20,
+   "postsPerWeek": 4.8,
+   "avgLikes": 9592,
+   "avgComments": 1599,
+   "engagement": 0.0123,
+   "formats": {
+    "carousel": 14,
+    "single": 3,
+    "reel": 3
+   },
+   "avgCaptionLen": 116,
+   "avgHashtags": 0.2,
+   "topHashtags": [
+    "#krups",
+    "#coffeecrush",
+    "#publi",
+    "#parquewarnerawards2026"
+   ],
+   "hoursMx": {
+    "3": 2,
+    "4": 1,
+    "5": 1,
+    "7": 2,
+    "9": 1,
+    "12": 1,
+    "13": 7,
+    "14": 4,
+    "15": 1
+   },
+   "top": [
+    {
+     "permalink": "https://www.instagram.com/p/Deq_tf8gng1/",
+     "format": "carousel",
+     "excerpt": "🔒 SORTEO CERRADO 🔒 Para cualquier duda o información, cont",
+     "likes": 2238,
+     "comments": 26948
+    },
+    {
+     "permalink": "https://www.instagram.com/reel/DfCl0NZC2pf/",
+     "format": "reel",
+     "excerpt": "🩶🫂",
+     "likes": 21381,
+     "comments": 58
+    },
+    {
+     "permalink": "https://www.instagram.com/p/De7cGJ7gk8r/",
+     "format": "carousel",
+     "excerpt": "Frases que suena a domingo pero son para siempre.",
+     "likes": 19930,
+     "comments": 30
+    }
+   ]
+  },
+  {
+   "username": "elvirasastre",
+   "name": "elvira sastre",
+   "followers": 598960,
+   "sampled": 6,
+   "postsPerWeek": 1.7,
+   "avgLikes": 36875,
+   "avgComments": 480,
+   "engagement": 0.0624,
+   "formats": {
+    "carousel": 5,
+    "single": 1
+   },
+   "avgCaptionLen": 491,
+   "avgHashtags": 0,
+   "topHashtags": [],
+   "hoursMx": {
+    "5": 1,
+    "9": 1,
+    "12": 2,
+    "13": 1,
+    "14": 1
+   },
+   "top": [
+    {
+     "permalink": "https://www.instagram.com/p/De2QFoZEXdj/",
+     "format": "carousel",
+     "excerpt": "💍 23/10/2026 ❤️ Te quiero porque te quiero. Y te quiero, ta",
+     "likes": 100465,
+     "comments": 1703
+    },
+    {
+     "permalink": "https://www.instagram.com/p/DfP9cfUEbxu/",
+     "format": "carousel",
+     "excerpt": "Me casé por amor a Miranda, por amor a nuestro hijo y por am",
+     "likes": 57635,
+     "comments": 706
+    },
+    {
+     "permalink": "https://www.instagram.com/p/DfKDmPTEXgO/",
+     "format": "carousel",
+     "excerpt": "La casa ya está casi lista para tu llegada. Yo aún no sé bie",
+     "likes": 22976,
+     "comments": 145
+    }
+   ]
+  },
+  {
+   "username": "miguelgane",
+   "name": "MIGUEL GANE",
+   "followers": 350450,
+   "sampled": 8,
+   "postsPerWeek": 2.7,
+   "avgLikes": 7322,
+   "avgComments": 50,
+   "engagement": 0.0106,
+   "formats": {
+    "reel": 3,
+    "carousel": 4,
+    "single": 1
+   },
+   "avgCaptionLen": 181,
+   "avgHashtags": 0.3,
+   "topHashtags": [
+    "#romaardiendoytubailando"
+   ],
+   "hoursMx": {
+    "8": 2,
+    "11": 1,
+    "13": 3,
+    "14": 2
+   },
+   "top": [
+    {
+     "permalink": "https://www.instagram.com/p/DezxA8mjac-/",
+     "format": "carousel",
+     "excerpt": "Poema de mi libro, #RomaArdiendoYTuBailando. 🔥",
+     "likes": 17231,
+     "comments": 99
+    },
+    {
+     "permalink": "https://www.instagram.com/reel/DffS4oQtiZ4/",
+     "format": "reel",
+     "excerpt": "“El dúo de la historia”, el poema que leí el otro día en la ",
+     "likes": 7361,
+     "comments": 156
+    },
+    {
+     "permalink": "https://www.instagram.com/p/DfcaPXTjd6x/",
+     "format": "carousel",
+     "excerpt": "Ayer se casó una de las mejores personas del mundo con otra ",
+     "likes": 3150,
+     "comments": 20
+    }
+   ]
+  },
+  {
+   "username": "redry13",
+   "name": "Redry - David Galán",
+   "followers": 391699,
+   "sampled": 30,
+   "postsPerWeek": 8.4,
+   "avgLikes": 937,
+   "avgComments": 7,
+   "engagement": 0.0024,
+   "formats": {
+    "reel": 30
+   },
+   "avgCaptionLen": 793,
+   "avgHashtags": 0.1,
+   "topHashtags": [
+    "#valladolidenmarchacontraelcáncer",
+    "#investigaresavanzar"
+   ],
+   "hoursMx": {
+    "2": 1,
+    "3": 11,
+    "4": 10,
+    "5": 3,
+    "8": 1,
+    "12": 2,
+    "13": 1,
+    "15": 1
+   },
+   "top": [
+    {
+     "permalink": "https://www.instagram.com/reel/De6gBEOgoGf/",
+     "format": "reel",
+     "excerpt": "¡¡55.032 personas inscritas a la XV Valladolid En Marcha Con",
+     "likes": 1846,
+     "comments": 40
+    },
+    {
+     "permalink": "https://www.instagram.com/reel/DfMXkaPAXeS/",
+     "format": "reel",
+     "excerpt": "Montreal, Canadá🇨🇦 ☀️1 de noviembre☀️ ¿Quién? Menciónalo💙",
+     "likes": 1745,
+     "comments": 10
+    },
+    {
+     "permalink": "https://www.instagram.com/reel/DfJ6e5SpqA6/",
+     "format": "reel",
+     "excerpt": "Venecia, Italia 🇮🇹 El Puente de Rialto es uno de los grand",
+     "likes": 1616,
+     "comments": 14
+    }
+   ]
+  },
+  {
+   "username": "unpoemaolavida",
+   "name": "UnPoemaOLaVida",
+   "followers": 38526,
+   "sampled": 30,
+   "postsPerWeek": 35.1,
+   "avgLikes": 45,
+   "avgComments": 1,
+   "engagement": 0.0012,
+   "formats": {
+    "single": 30
+   },
+   "avgCaptionLen": 14,
+   "avgHashtags": 0,
+   "topHashtags": [],
+   "hoursMx": {
+    "3": 1,
+    "4": 1,
+    "5": 2,
+    "6": 2,
+    "7": 1,
+    "8": 4,
+    "9": 1,
+    "10": 1,
+    "12": 2,
+    "13": 2,
+    "14": 3,
+    "16": 4,
+    "17": 2,
+    "19": 2,
+    "20": 2
+   },
+   "top": [
+    {
+     "permalink": "https://www.instagram.com/p/DfivWKoxpbL/",
+     "format": "single",
+     "excerpt": "unpoemaolavida",
+     "likes": 374,
+     "comments": 4
+    },
+    {
+     "permalink": "https://www.instagram.com/p/Dfh75ZiM0ez/",
+     "format": "single",
+     "excerpt": "unpoemaolavida",
+     "likes": 107,
+     "comments": 1
+    },
+    {
+     "permalink": "https://www.instagram.com/p/DfsuXAAuCd5/",
+     "format": "single",
+     "excerpt": "unpoemaolavida",
+     "likes": 97,
+     "comments": 1
+    }
+   ]
+  },
+  {
+   "username": "frases.motivacionales.diarias",
+   "name": "Frases Motivacionales",
+   "followers": 29513,
+   "sampled": 30,
+   "postsPerWeek": 0.1,
+   "avgLikes": 5860,
+   "avgComments": 19,
+   "engagement": 0.1992,
+   "formats": {
+    "reel": 2,
+    "single": 28
+   },
+   "avgCaptionLen": 252,
+   "avgHashtags": 15.7,
+   "topHashtags": [
+    "#amor",
+    "#despertarespiritual",
+    "#despertar",
+    "#frasesmotivadoras",
+    "#frasesinspiradoras",
+    "#frases",
+    "#frasesdeamor",
+    "#frasesbonitas"
+   ],
+   "hoursMx": {
+    "7": 2,
+    "8": 1,
+    "9": 2,
+    "10": 2,
+    "11": 1,
+    "12": 1,
+    "13": 3,
+    "14": 2,
+    "15": 3,
+    "16": 3,
+    "17": 2,
+    "18": 2,
+    "19": 2,
+    "20": 1,
+    "21": 1,
+    "22": 1,
+    "23": 1
+   },
+   "top": [
+    {
+     "permalink": "https://www.instagram.com/p/CUB3Fu-M8Lo/",
+     "format": "single",
+     "excerpt": "Autor: rene_estamal #frases #frasesmotivadoras #frasesdeamor",
+     "likes": 101289,
+     "comments": 279
+    },
+    {
+     "permalink": "https://www.instagram.com/p/CUdg_uEgi2D/",
+     "format": "single",
+     "excerpt": "",
+     "likes": 27774,
+     "comments": 67
+    },
+    {
+     "permalink": "https://www.instagram.com/p/CUx_YW9PTTk/",
+     "format": "single",
+     "excerpt": "#frases #frasesmotivadoras #frasesdeamor #frasesinspiradoras",
+     "likes": 8668,
+     "comments": 9
+    }
+   ]
+  },
+  {
+   "username": "guillerhuerta",
+   "name": "Guillermo Huerta",
+   "followers": 13290,
+   "sampled": 30,
+   "postsPerWeek": 1,
+   "avgLikes": 102,
+   "avgComments": 5,
+   "engagement": 0.008,
+   "formats": {
+    "reel": 2,
+    "single": 12,
+    "carousel": 16
+   },
+   "avgCaptionLen": 38,
+   "avgHashtags": 0,
+   "topHashtags": [],
+   "hoursMx": {
+    "7": 1,
+    "8": 3,
+    "9": 2,
+    "10": 2,
+    "11": 2,
+    "12": 2,
+    "13": 2,
+    "14": 5,
+    "15": 2,
+    "17": 1,
+    "18": 1,
+    "19": 1,
+    "20": 2,
+    "21": 3,
+    "22": 1
+   },
+   "top": [
+    {
+     "permalink": "https://www.instagram.com/p/DXkEKRVgH9n/",
+     "format": "carousel",
+     "excerpt": "A veces en blanco y negro",
+     "likes": 514,
+     "comments": 11
+    },
+    {
+     "permalink": "https://www.instagram.com/p/DbcINNuN7r_/",
+     "format": "single",
+     "excerpt": "When I was 12, I used to watch your runway shows on Fashion ",
+     "likes": 206,
+     "comments": 8
+    },
+    {
+     "permalink": "https://www.instagram.com/p/DdPE66JCbQv/",
+     "format": "single",
+     "excerpt": "❤️❤️❤️",
+     "likes": 162,
+     "comments": 2
+    }
+   ]
+  },
+  {
+   "username": "ange__cano",
+   "name": "Ange Cano",
+   "followers": 270279,
+   "sampled": 14,
+   "postsPerWeek": 4.3,
+   "avgLikes": 5164,
+   "avgComments": 58,
+   "engagement": 0.0193,
+   "formats": {
+    "reel": 10,
+    "carousel": 4
+   },
+   "avgCaptionLen": 90,
+   "avgHashtags": 0,
+   "topHashtags": [],
+   "hoursMx": {
+    "10": 1,
+    "12": 1,
+    "14": 1,
+    "15": 1,
+    "16": 1,
+    "17": 1,
+    "18": 4,
+    "19": 3,
+    "20": 1
+   },
+   "top": [
+    {
+     "permalink": "https://www.instagram.com/reel/DfgH_nUN2Up/",
+     "format": "reel",
+     "excerpt": "Hoy hice una t shirt de los one direction 💓",
+     "likes": 33089,
+     "comments": 190
+    },
+    {
+     "permalink": "https://www.instagram.com/reel/DfvcZT6t8XL/",
+     "format": "reel",
+     "excerpt": "Hice una t shirt del bts fanchant 💜",
+     "likes": 10707,
+     "comments": 48
+    },
+    {
+     "permalink": "https://www.instagram.com/reel/DfoA58QNMnA/",
+     "format": "reel",
+     "excerpt": "Hoy hice una t shirt de bts❤️",
+     "likes": 9792,
+     "comments": 116
+    }
+   ]
+  },
+  {
+   "username": "puropinchipower",
+   "name": "Puro Power",
+   "followers": 58528,
+   "sampled": 7,
+   "postsPerWeek": 0.1,
+   "avgLikes": 373,
+   "avgComments": 4,
+   "engagement": 0.0064,
+   "formats": {
+    "carousel": 5,
+    "reel": 2
+   },
+   "avgCaptionLen": 367,
+   "avgHashtags": 0,
+   "topHashtags": [],
+   "hoursMx": {
+    "14": 1,
+    "15": 1,
+    "17": 2,
+    "20": 2,
+    "21": 1
+   },
+   "top": [
+    {
+     "permalink": "https://www.instagram.com/reel/DDfk_CguHhf/",
+     "format": "reel",
+     "excerpt": "El arte de avanzar 🌞💫 El límite no es un muro, es un maest",
+     "likes": 1821,
+     "comments": 4
+    },
+    {
+     "permalink": "https://www.instagram.com/p/DEoWa8hsHk0/",
+     "format": "carousel",
+     "excerpt": "🌸💫 ¡Atención que ahí viene nueva Power Talk! 💫🌸 Este vie",
+     "likes": 493,
+     "comments": 13
+    },
+    {
+     "permalink": "https://www.instagram.com/p/DFOzQEusmf8/",
+     "format": "carousel",
+     "excerpt": "🍀💥NUEVA POWER TALK💥🍀 — Sabemos que es todo un arte el vi",
+     "likes": 139,
+     "comments": 7
+    }
+   ]
+  }
+ ],
+ "summary": {
+  "accounts": 10,
+  "formatShare": {
+   "single": 0.502,
+   "reel": 0.263,
+   "carousel": 0.234
+  },
+  "engagementByFormat": {
+   "single": 0.0603,
+   "reel": 0.0076,
+   "carousel": 0.0165
+  },
+  "bestHoursMx": [
+   {
+    "hour": 21,
+    "engagement": 0.6938,
+    "posts": 5
+   },
+   {
+    "hour": 15,
+    "engagement": 0.1079,
+    "posts": 11
+   },
+   {
+    "hour": 12,
+    "engagement": 0.0336,
+    "posts": 11
+   },
+   {
+    "hour": 13,
+    "engagement": 0.03,
+    "posts": 19
+   },
+   {
+    "hour": 22,
+    "engagement": 0.0254,
+    "posts": 2
+   }
+  ],
+  "medianHashtags": 0,
+  "medianCaptionLen": 148.5
+ }
+}
