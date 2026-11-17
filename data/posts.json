@@ -740,5 +740,26 @@
   "media_id": "18147703954592846",
   "published_at": "2026-11-16 11:44",
   "bg_used": "love-8"
+ },
+ {
+  "id": "cv-20261117-a",
+  "kind": "single",
+  "lang": "es",
+  "sub_langs": [
+   "en",
+   "ko"
+  ],
+  "tag": "motivacion",
+  "phrase_ids": [
+   "083"
+  ],
+  "style": "auto",
+  "bg": "",
+  "caption": "No es tarde. Es tu hora, aunque el reloj diga otra cosa.\nIt's not too late. It's your time, whatever the clock says.\n늦지 않았어요. 시계가 뭐라 해도 지금이 당신의 때예요.\n\n¿A quién se la dedicarías? Etiquétala 👇\nGuárdala y compártela con quien la necesite hoy 💛 Síguenos en @cartaviva_frases\nSave it and share it with someone who needs it today 💛 Follow @cartaviva_frases\n\nImagen generada con IA · Image generated with AI",
+  "hashtags": "#motivacion #frases #reflexiones #quotes #frasesquesuenan",
+  "ai_generated": true,
+  "post_after": "2026-11-17 11:30",
+  "status": "준비중",
+  "url": ""
  }
 ]
