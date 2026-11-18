@@ -36,3 +36,4 @@
 - 2026-11-15 11:43 · cv-20261115-a · https://www.instagram.com/p/DfvvAoQGvLV/
 - 2026-11-16 11:44 · cv-20261116-a · https://www.instagram.com/p/DfyT9iHifO8/
 - 2026-11-17 11:43 · cv-20261117-a · https://www.instagram.com/p/Df04mVBIC9Z/
+- 2026-11-18 11:43 · cv-20261118-a · https://www.instagram.com/p/Df3dfQ4lB8f/
