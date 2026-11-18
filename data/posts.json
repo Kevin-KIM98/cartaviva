@@ -764,5 +764,26 @@
   "media_id": "17946103512091709",
   "published_at": "2026-11-17 11:43",
   "bg_used": "motivation-10"
+ },
+ {
+  "id": "cv-20261118-a",
+  "kind": "single",
+  "lang": "es",
+  "sub_langs": [
+   "en",
+   "ko"
+  ],
+  "tag": "calma",
+  "phrase_ids": [
+   "075"
+  ],
+  "style": "auto",
+  "bg": "",
+  "caption": "Estar cansado no es fallar, es haber dado mucho.\nBeing tired isn't failing, it's having given a lot.\n지친 건 실패가 아니라 많이 애썼다는 뜻이에요.\n\n¿A quién se la dedicarías? Etiquétala 👇\nGuárdala y compártela con quien la necesite hoy 💛 Síguenos en @cartaviva_frases\nSave it and share it with someone who needs it today 💛 Follow @cartaviva_frases\n\nImagen generada con IA · Image generated with AI",
+  "hashtags": "#calma #frases #reflexiones #quotes #frasesquesuenan",
+  "ai_generated": true,
+  "post_after": "2026-11-18 11:30",
+  "status": "준비중",
+  "url": ""
  }
 ]
