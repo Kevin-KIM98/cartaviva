@@ -788,5 +788,31 @@
   "media_id": "17994085542078572",
   "published_at": "2026-11-18 11:43",
   "bg_used": "calm-6"
+ },
+ {
+  "id": "cv-20261119-a",
+  "kind": "carousel",
+  "lang": "es",
+  "sub_langs": [
+   "en",
+   "ko"
+  ],
+  "tag": "musica",
+  "phrase_ids": [
+   "002",
+   "081",
+   "080",
+   "077",
+   "078",
+   "102"
+  ],
+  "style": "preset-night",
+  "bg": "",
+  "caption": "La música dice lo que el corazón calla.\nMusic says what the heart keeps quiet.\n음악은 마음이 삼킨 말을 대신 들려줘요.\n\n¿Cuál es la tuya? Cuéntanos en comentarios 👇\nDesliza, guarda la que más te llegue y compártela con quien la necesite 💛 Síguenos en @cartaviva_frases\nSwipe, save your favorite and share it with someone who needs it 💛 Follow @cartaviva_frases\n\nImagen generada con IA · Image generated with AI",
+  "hashtags": "#musica #frases #reflexiones #quotes #frasesquesuenan",
+  "ai_generated": true,
+  "post_after": "2026-11-19 11:30",
+  "status": "준비중",
+  "url": ""
  }
 ]
