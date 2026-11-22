@@ -253,6 +253,7 @@ cartaviva/
   - `is_ai_generated` = `meta.json`의 `ai_generated`. 캐러셀은 부모 컨테이너에만. API가 필드를 거절하면 빼고 다시 만들고 대장 memo에 "AI 레이블 수동 필요"
   - 24시간 한도 `daily_limit`(2): 대장 `published_at` 24시간 안 건수와 API `content_publishing_limit` 중 큰 값이 한도면 `post_after`를 다음 날 같은 시각으로 미루고 exit 3
   - 게시 후 대장 `status=발행완료, url, media_id, published_at, bg_used, ai_generated`, 문구 `status=used`, 대기열 파일 삭제, `_log.md`에 링크
+  - `media_publish` 오류(예: 403 2207051 `Application request limit reached`)를 받으면 실패로 적기 전에 실제 게시 여부를 확인한다: 10초 간격 최대 6번, 컨테이너 상태와 최근 게시물 5개(같은 캡션 시작·게시 시작 이후 시각)를 본다. 게시돼 있으면 발행완료로 기록(2026-11-19~22 오류 응답에도 실제 게시된 일 반영)
   - 실패하면 `<id>.error.txt`(그 id는 파일을 지울 때까지 건너뜀), `_log.md`에 실패 기록
   - 점검: `tools/ig_queue/check.json` 푸시 → `_log.md`에 계정·쿼터. 로컬은 `python3 tools/ig_publish.py check [--dry-run]`
   - `tools/ig_config.json`: `approval` = `pr`(Claude가 PR, 영주가 머지 = 승인) | `auto`(main 직행). 예약 작업(기획)이 읽는다. 현재 `auto`(2026-10-25 영주 지시, 완전 자동). 게시 워크플로는 main만 본다

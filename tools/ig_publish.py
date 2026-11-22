@@ -13,7 +13,7 @@ is_ai_generated 자동(캐러셀은 부모만), post_after(KST)·24시간 2건 �
 비밀: 환경변수 IG_ACCESS_TOKEN·IG_USER_ID 또는 tools/.ig_env(.gitignore). 저장소·채팅에 쓰지 않는다.
 """
 import argparse, csv, io, json, os, sys, time, urllib.error, urllib.parse, urllib.request
-from datetime import datetime, timedelta
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from zoneinfo import ZoneInfo
 
@@ -215,6 +215,24 @@ def create(tok, uid, ai, **p):
         return api("POST", f"{uid}/media", tok, **p), False
 
 
+def published_anyway(tok, uid, cid, cap, started, tries=6, wait=10):
+    """media_publish 오류 뒤 실제 게시 여부: 컨테이너가 PUBLISHED 거나, 최근 게시물에 같은 캡션·시작 이후 시각이 있으면 그 media id"""
+    head = cap.strip()[:60]
+    for _ in range(tries):
+        time.sleep(wait)
+        try:
+            published = api("GET", cid, tok, fields="status_code").get("status_code") == "PUBLISHED"
+            for m in api("GET", f"{uid}/media", tok, fields="id,caption,timestamp", limit="5").get("data") or []:
+                ts = datetime.strptime(m.get("timestamp", ""), "%Y-%m-%dT%H:%M:%S%z")
+                if ts >= started - timedelta(minutes=2) and (m.get("caption") or "").strip().startswith(head):
+                    return m["id"]
+            if published:
+                print("  ! 컨테이너는 PUBLISHED 인데 최근 게시물에서 아직 못 찾음 — 다시 확인")
+        except (ApiError, ValueError) as ex:
+            print(f"  ! 게시 여부 확인 중 오류(다시 시도): {ex}")
+    return None
+
+
 def post(pid, yes, dry):
     tok, uid = env(required=not dry)
     dry = dry or not tok
@@ -269,7 +287,15 @@ def post(pid, yes, dry):
             ready(cc["id"], tok); ch.append(cc["id"])
         c, labeled = create(tok, uid, ai, media_type="CAROUSEL", children=",".join(ch), caption=cap)
     ready(c["id"], tok)
-    mid = api("POST", f"{uid}/media_publish", tok, creation_id=c["id"])["id"]
+    started = datetime.now(timezone.utc)
+    try:
+        mid = api("POST", f"{uid}/media_publish", tok, creation_id=c["id"])["id"]
+    except ApiError as ex:
+        # 2026-11-19~22: 403(2207051)을 돌려줬지만 실제로는 게시된 일이 있었다 → 실패로 적기 전에 실제 게시 여부 확인
+        mid = published_anyway(tok, uid, c["id"], cap, started)
+        if not mid:
+            raise
+        print(f"  ! media_publish 오류였지만 실제로 게시됨(media {mid}) → 발행완료로 기록: {ex}")
     link = api("GET", mid, tok, fields="permalink").get("permalink", "")
 
     xs = items(); it = find(xs, pid)
