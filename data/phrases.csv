@@ -1,14 +1,14 @@
 id,lang,text,author,tag,series,hash,status,created
 001,es,"No esperes el momento perfecto, toma el momento y hazlo perfecto.",CARTAVIVA,motivacion,Frases que suenan,8741e9540ee4eb019f5ad1a5bc0dbb04b62f9458,used,2026-10-21
-002,es,La música dice lo que el corazón calla.,CARTAVIVA,musica,Frases que suenan,bc4f870fe009d75f7e64d3095483d0cf76a4ff7b,new,2026-10-21
+002,es,La música dice lo que el corazón calla.,CARTAVIVA,musica,Frases que suenan,bc4f870fe009d75f7e64d3095483d0cf76a4ff7b,used,2026-10-21
 003,es,Hoy es un buen día para empezar de nuevo.,CARTAVIVA,motivacion,Frases que suenan,633066dee8f0843d4c26d367206b8f2bff5adc27,used,2026-10-21
 004,en,Small steps every day still move you forward.,CARTAVIVA,motivation,Words that sound,08e86da05154496c8b6487fcea70e5f745f25697,new,2026-10-21
 005,ja,小さな一歩でも、毎日続ければ道になる。,CARTAVIVA,motivation,響く言葉,e8656855cab0da5fd075d30e2d1a162e5823b634,new,2026-10-21
 001,en,Don't wait for the perfect moment. Take the moment and make it perfect.,CARTAVIVA,motivation,Words that sound,e81a957ce71639356607474c45af069cad255136,used,2026-10-25
-002,en,Music says what the heart keeps quiet.,CARTAVIVA,music,Words that sound,c8b0ae1189702e5dfb5b30639eba1179081c470c,new,2026-10-25
+002,en,Music says what the heart keeps quiet.,CARTAVIVA,music,Words that sound,c8b0ae1189702e5dfb5b30639eba1179081c470c,used,2026-10-25
 003,en,Today is a good day to start over.,CARTAVIVA,motivation,Words that sound,775b3f64ec28c28822c128cea77fee3f828af294,used,2026-10-25
 001,ko,"완벽한 순간을 기다리지 말고, 지금을 붙잡아 완벽하게 만들어요.",CARTAVIVA,동기부여,울리는 문장,b3c3f46a2c3b8fc19d22004358e8994c9c33b9b9,used,2026-10-25
-002,ko,음악은 마음이 삼킨 말을 대신 들려줘요.,CARTAVIVA,음악,울리는 문장,7da8edeae8fe49d95a000bc8f400d4e255b29d06,new,2026-10-25
+002,ko,음악은 마음이 삼킨 말을 대신 들려줘요.,CARTAVIVA,음악,울리는 문장,7da8edeae8fe49d95a000bc8f400d4e255b29d06,used,2026-10-25
 003,ko,오늘은 다시 시작하기 좋은 날이에요.,CARTAVIVA,동기부여,울리는 문장,4a651558b49085001d679a67949ad43099cf1c0c,used,2026-10-25
 006,es,No necesitas verlo todo claro para dar el primer paso.,CARTAVIVA,motivacion,Frases que suenan,c105ea3632a71e52e0df40356e223cc5c65c0cbf,used,2026-10-25
 006,en,You don't need to see it all clearly to take the first step.,CARTAVIVA,motivation,Words that sound,2ab2fc2cd2f0378d98fceb56bb191e631ef75c0e,used,2026-10-25
@@ -265,30 +265,30 @@ L14,ko,노래는 누군가 계속 부르는 한 끝나지 않아.,CARTAVIVA,음�
 076,es,Que hoy se quede en hoy y mañana empiece limpio.,CARTAVIVA,calma,Frases que suenan,6810df9c0341b9711389892cec5a8faa21d9aceb,new,2026-11-08
 076,en,"Let today stay in today, and tomorrow begin clean.",CARTAVIVA,calm,Words that sound,1ab67f5923c8fd5fcebaf8cf3016a81a996c000a,new,2026-11-08
 076,ko,"오늘은 오늘에 두고, 내일은 깨끗하게 시작해요.",CARTAVIVA,위로,울리는 문장,ad61d1b93889061ff2817c7e57eae98a507cae5a,new,2026-11-08
-077,es,Esa canción sabe en qué día estás sin que le cuentes nada.,CARTAVIVA,musica,Frases que suenan,78b79e44c997e0e6375c7bb0920d902ad492f880,new,2026-11-08
-077,en,That song knows what kind of day you're having without being told.,CARTAVIVA,music,Words that sound,f04239213afecfa985c6c9a5bcc7926e0993b311,new,2026-11-08
-077,ko,그 노래는 말하지 않아도 오늘 어떤 하루인지 알아요.,CARTAVIVA,음악,울리는 문장,1d829130caef42c409ce37a841e8da7bee22105e,new,2026-11-08
-078,es,Una playlist puede abrazar mejor que muchas palabras.,CARTAVIVA,musica,Frases que suenan,3cadd9b2149c7f646a8f7db118e95682969108ed,new,2026-11-08
-078,en,A playlist can hug better than many words.,CARTAVIVA,music,Words that sound,aa90c3c81aa8ea45e78a745dea058a285817e785,new,2026-11-08
-078,ko,플레이리스트는 어떤 말보다 따뜻하게 안아줘요.,CARTAVIVA,음악,울리는 문장,fe60c1ab6aaa77145630d82774128316619eaf62,new,2026-11-08
+077,es,Esa canción sabe en qué día estás sin que le cuentes nada.,CARTAVIVA,musica,Frases que suenan,78b79e44c997e0e6375c7bb0920d902ad492f880,used,2026-11-08
+077,en,That song knows what kind of day you're having without being told.,CARTAVIVA,music,Words that sound,f04239213afecfa985c6c9a5bcc7926e0993b311,used,2026-11-08
+077,ko,그 노래는 말하지 않아도 오늘 어떤 하루인지 알아요.,CARTAVIVA,음악,울리는 문장,1d829130caef42c409ce37a841e8da7bee22105e,used,2026-11-08
+078,es,Una playlist puede abrazar mejor que muchas palabras.,CARTAVIVA,musica,Frases que suenan,3cadd9b2149c7f646a8f7db118e95682969108ed,used,2026-11-08
+078,en,A playlist can hug better than many words.,CARTAVIVA,music,Words that sound,aa90c3c81aa8ea45e78a745dea058a285817e785,used,2026-11-08
+078,ko,플레이리스트는 어떤 말보다 따뜻하게 안아줘요.,CARTAVIVA,음악,울리는 문장,fe60c1ab6aaa77145630d82774128316619eaf62,used,2026-11-08
 079,es,Cantar a gritos en el coche también es terapia.,CARTAVIVA,musica,Frases que suenan,ae58210f3a79dca6d8bd6e332635539082a419da,new,2026-11-08
 079,en,Singing at the top of your lungs in the car is therapy too.,CARTAVIVA,music,Words that sound,721206aa5e61106a89cb7bb26587ac3a642042b0,new,2026-11-08
 079,ko,차 안에서 크게 노래 부르는 것도 치유예요.,CARTAVIVA,음악,울리는 문장,74c46dab8b0240ab991f02e0c3af6d6001d45a32,new,2026-11-08
-080,es,Hay un estribillo para cada cosa que no supiste decir.,CARTAVIVA,musica,Frases que suenan,1b9f2593bd40f489e74bd6bd5d4033b86659761c,new,2026-11-08
-080,en,There's a chorus for everything you couldn't say.,CARTAVIVA,music,Words that sound,33dc9c1731645228a9b3c77a1fd1713e8a5eda4f,new,2026-11-08
-080,ko,말하지 못한 모든 마음에는 맞는 후렴이 있어요.,CARTAVIVA,음악,울리는 문장,3f421aa029ae2ac29c56741118908fa0fc2e9d36,new,2026-11-08
-081,es,"Cuando suena tu canción, el mundo baja un poco el volumen.",CARTAVIVA,musica,Frases que suenan,f18a53769e206008c5831f214a7ef67355125f71,new,2026-11-08
-081,en,"When your song plays, the world turns down a little.",CARTAVIVA,music,Words that sound,6a7dafc77ffc6e79457d730ce07a4e1c08ee5f9d,new,2026-11-08
-081,ko,내 노래가 흐르면 세상이 조금 조용해져요.,CARTAVIVA,음악,울리는 문장,9af6d3f210905fd48c1e201aafac808904b5980f,new,2026-11-08
+080,es,Hay un estribillo para cada cosa que no supiste decir.,CARTAVIVA,musica,Frases que suenan,1b9f2593bd40f489e74bd6bd5d4033b86659761c,used,2026-11-08
+080,en,There's a chorus for everything you couldn't say.,CARTAVIVA,music,Words that sound,33dc9c1731645228a9b3c77a1fd1713e8a5eda4f,used,2026-11-08
+080,ko,말하지 못한 모든 마음에는 맞는 후렴이 있어요.,CARTAVIVA,음악,울리는 문장,3f421aa029ae2ac29c56741118908fa0fc2e9d36,used,2026-11-08
+081,es,"Cuando suena tu canción, el mundo baja un poco el volumen.",CARTAVIVA,musica,Frases que suenan,f18a53769e206008c5831f214a7ef67355125f71,used,2026-11-08
+081,en,"When your song plays, the world turns down a little.",CARTAVIVA,music,Words that sound,6a7dafc77ffc6e79457d730ce07a4e1c08ee5f9d,used,2026-11-08
+081,ko,내 노래가 흐르면 세상이 조금 조용해져요.,CARTAVIVA,음악,울리는 문장,9af6d3f210905fd48c1e201aafac808904b5980f,used,2026-11-08
 082,es,Guarda esto para el día que quieras rendirte: ya llegaste más lejos que ayer.,CARTAVIVA,motivacion,Frases que suenan,8aed4c1f0f0e434e0c1b0ad1d0ccc9cd168c2754,new,2026-11-15
 082,en,Save this for the day you want to quit: you're already further than yesterday.,CARTAVIVA,motivation,Words that sound,762d0e70ccaab25c86feb8c6cc957988a1ea79ab,new,2026-11-15
 082,ko,포기하고 싶은 날을 위해 저장해 둬요. 당신은 이미 어제보다 멀리 왔어요.,CARTAVIVA,동기부여,울리는 문장,0e234583a9c5a39eac52e9b41d6cadb10ec448ab,new,2026-11-15
 083,es,"No es tarde. Es tu hora, aunque el reloj diga otra cosa.",CARTAVIVA,motivacion,Frases que suenan,b5ac67f8295092d7589ab688473f0d5a3d727714,used,2026-11-15
 083,en,"It's not too late. It's your time, whatever the clock says.",CARTAVIVA,motivation,Words that sound,d8fba61404c5316ac67b1eb2bddc4e711cf1c9d2,used,2026-11-15
 083,ko,늦지 않았어요. 시계가 뭐라 해도 지금이 당신의 때예요.,CARTAVIVA,동기부여,울리는 문장,d908bf5a7152fdf2597c34a081db09baec905286,used,2026-11-15
-084,es,"Lo que siembras a escondidas, un día florece a la vista de todos.",CARTAVIVA,motivacion,Frases que suenan,4e0db8300607ef9046ebd1e1441f2c4accaef960,new,2026-11-15
-084,en,What you plant in secret will one day bloom where everyone can see.,CARTAVIVA,motivation,Words that sound,3be048c2fb4b0dcbe2b15e156ae997c796e88c4f,new,2026-11-15
-084,ko,아무도 모르게 심은 것이 언젠가 모두의 눈앞에서 피어나요.,CARTAVIVA,동기부여,울리는 문장,554209c5f6f2e73c9f2d8b341ec4eaa1fed4338c,new,2026-11-15
+084,es,"Lo que siembras a escondidas, un día florece a la vista de todos.",CARTAVIVA,motivacion,Frases que suenan,4e0db8300607ef9046ebd1e1441f2c4accaef960,used,2026-11-15
+084,en,What you plant in secret will one day bloom where everyone can see.,CARTAVIVA,motivation,Words that sound,3be048c2fb4b0dcbe2b15e156ae997c796e88c4f,used,2026-11-15
+084,ko,아무도 모르게 심은 것이 언젠가 모두의 눈앞에서 피어나요.,CARTAVIVA,동기부여,울리는 문장,554209c5f6f2e73c9f2d8b341ec4eaa1fed4338c,used,2026-11-15
 085,es,Deja de pedir permiso para ser quien quieres ser.,CARTAVIVA,motivacion,Frases que suenan,eac8f7546a82791ea9da7b315557577cb81dca41,new,2026-11-15
 085,en,Stop asking permission to become who you want to be.,CARTAVIVA,motivation,Words that sound,b08003de700a993de13c9e471d1c5aa0bc096bc3,new,2026-11-15
 085,ko,되고 싶은 내가 되는 데 허락은 필요 없어요.,CARTAVIVA,동기부여,울리는 문장,d8a18e1bd56a51ad3317713652a4baff22d68363,new,2026-11-15
@@ -307,9 +307,9 @@ L14,ko,노래는 누군가 계속 부르는 한 끝나지 않아.,CARTAVIVA,음�
 090,es,Lo bonito de quererte es que contigo no tengo que fingir nada.,CARTAVIVA,amor,Frases que suenan,38a7d9e58f84f8470a15bf3e5af6e2f4e01696d8,used,2026-11-15
 090,en,The best part of loving you is never having to pretend.,CARTAVIVA,love,Words that sound,2601f7838f76918779c209aef2b88e7994db6fd0,used,2026-11-15
 090,ko,"당신을 사랑해서 좋은 건, 당신 앞에선 아무것도 꾸밀 필요가 없다는 거예요.",CARTAVIVA,사랑,울리는 문장,e7f38fed2b9b7031096472953fecb8b3f4fa9806,used,2026-11-15
-091,es,"Quien te quiere encuentra tiempo, no excusas.",CARTAVIVA,amor,Frases que suenan,edc7e738193f34ff356ee858abdf350b3df547a8,new,2026-11-15
-091,en,"Whoever loves you finds time, not excuses.",CARTAVIVA,love,Words that sound,1dd3eb9b4730d9ee5f2ce05ad0fdc4d460229845,new,2026-11-15
-091,ko,당신을 아끼는 사람은 핑계 대신 시간을 찾아요.,CARTAVIVA,사랑,울리는 문장,b5829df700ca9fef81e257ebbea79039eac58c1e,new,2026-11-15
+091,es,"Quien te quiere encuentra tiempo, no excusas.",CARTAVIVA,amor,Frases que suenan,edc7e738193f34ff356ee858abdf350b3df547a8,used,2026-11-15
+091,en,"Whoever loves you finds time, not excuses.",CARTAVIVA,love,Words that sound,1dd3eb9b4730d9ee5f2ce05ad0fdc4d460229845,used,2026-11-15
+091,ko,당신을 아끼는 사람은 핑계 대신 시간을 찾아요.,CARTAVIVA,사랑,울리는 문장,b5829df700ca9fef81e257ebbea79039eac58c1e,used,2026-11-15
 092,es,Contigo aprendí que la tranquilidad también se puede abrazar.,CARTAVIVA,amor,Frases que suenan,4636150cc038df07507fa426bdce2794f7f29a1e,new,2026-11-15
 092,en,With you I learned that peace is something you can hold.,CARTAVIVA,love,Words that sound,2ed9546a0a0eeafede61f95e86f1db4e8872fa13,new,2026-11-15
 092,ko,당신 덕분에 평온도 안을 수 있다는 걸 알았어요.,CARTAVIVA,사랑,울리는 문장,8d20c1481b455c8c800939ea8d193773bb2cbeb8,new,2026-11-15
@@ -340,9 +340,9 @@ L14,ko,노래는 누군가 계속 부르는 한 끝나지 않아.,CARTAVIVA,음�
 101,es,Esta noche duerme en paz: hiciste lo mejor que pudiste.,CARTAVIVA,calma,Frases que suenan,b0b44f6d6e33208c5a0d770f7c8e83c92dec75c7,new,2026-11-15
 101,en,Sleep in peace tonight: you did the best you could.,CARTAVIVA,calm,Words that sound,472c2a99ce61ec167b992a06aebb76d9d52463a8,new,2026-11-15
 101,ko,오늘 밤은 편히 자요. 당신은 할 수 있는 만큼 최선을 다했어요.,CARTAVIVA,위로,울리는 문장,a691d950563af4fa9540aa44ad5b97a71b384e0a,new,2026-11-15
-102,es,Hay canciones que llegan justo cuando más las necesitas.,CARTAVIVA,musica,Frases que suenan,c84d84f5a883eb8398edbbed44f0b49188ae1c50,new,2026-11-15
-102,en,Some songs arrive right when you need them most.,CARTAVIVA,music,Words that sound,80b192ceab261be5c89609bfcf73c4702520cabc,new,2026-11-15
-102,ko,가장 필요할 때 딱 맞춰 찾아오는 노래가 있어요.,CARTAVIVA,음악,울리는 문장,c13ba80ca8dd2a6840757f53d365ddd07942ae36,new,2026-11-15
+102,es,Hay canciones que llegan justo cuando más las necesitas.,CARTAVIVA,musica,Frases que suenan,c84d84f5a883eb8398edbbed44f0b49188ae1c50,used,2026-11-15
+102,en,Some songs arrive right when you need them most.,CARTAVIVA,music,Words that sound,80b192ceab261be5c89609bfcf73c4702520cabc,used,2026-11-15
+102,ko,가장 필요할 때 딱 맞춰 찾아오는 노래가 있어요.,CARTAVIVA,음악,울리는 문장,c13ba80ca8dd2a6840757f53d365ddd07942ae36,used,2026-11-15
 103,es,Ponte los audífonos y deja que el día se acomode solo.,CARTAVIVA,musica,Frases que suenan,6385a419a55c6d875baeae5f0a08916c6ffabe32,new,2026-11-15
 103,en,Put your headphones on and let the day sort itself out.,CARTAVIVA,music,Words that sound,696ded08418e3ca8b76c6d95fc6d197c8debd1fe,new,2026-11-15
 103,ko,"이어폰을 끼고, 하루가 알아서 자리 잡게 둬요.",CARTAVIVA,음악,울리는 문장,af1f41b137e23208c3b9ccfa40582bb48adff777,new,2026-11-15
@@ -406,9 +406,9 @@ L14,ko,노래는 누군가 계속 부르는 한 끝나지 않아.,CARTAVIVA,음�
 123,es,No tienes que contestar ahorita. Primero tú.,CARTAVIVA,calma,Frases que suenan,052a79c4ac8e10a3bcae6efdf0942e8b7c3721aa,new,2026-11-22
 123,en,You don't have to reply right now. You come first.,CARTAVIVA,calm,Words that sound,b49437fb8425fc177011dbd0a51d6754699bfecf,new,2026-11-22
 123,ko,지금 바로 답장하지 않아도 돼요. 당신이 먼저예요.,CARTAVIVA,위로,울리는 문장,9206aa086bd7b263b358e1bdc8d2a1617c9812ee,new,2026-11-22
-124,es,Para quien lo necesite leer: no eres una carga.,CARTAVIVA,calma,Frases que suenan,9997e3839279f401b9d2f88ff933fc5348a31367,new,2026-11-22
-124,en,For whoever needs to read this: you are not a burden.,CARTAVIVA,calm,Words that sound,9fd08cba1b46bda4cfa0040269cd75bca31cfe00,new,2026-11-22
-124,ko,이 말이 필요한 누군가에게: 당신은 짐이 아니에요.,CARTAVIVA,위로,울리는 문장,e2682a6559fb37482a25b73b2003a7d4c60b994c,new,2026-11-22
+124,es,Para quien lo necesite leer: no eres una carga.,CARTAVIVA,calma,Frases que suenan,9997e3839279f401b9d2f88ff933fc5348a31367,used,2026-11-22
+124,en,For whoever needs to read this: you are not a burden.,CARTAVIVA,calm,Words that sound,9fd08cba1b46bda4cfa0040269cd75bca31cfe00,used,2026-11-22
+124,ko,이 말이 필요한 누군가에게: 당신은 짐이 아니에요.,CARTAVIVA,위로,울리는 문장,e2682a6559fb37482a25b73b2003a7d4c60b994c,used,2026-11-22
 125,es,"Mañana se ve distinto. Por hoy, cobija y a dormir.",CARTAVIVA,calma,Frases que suenan,d11eb48c6b3d709d49e0567a994ce6e7b99b4b73,new,2026-11-22
 125,en,"Tomorrow will look different. For tonight: blanket, and sleep.",CARTAVIVA,calm,Words that sound,99755bdbc1f2136864a20d6366767909df36b289,new,2026-11-22
 125,ko,내일은 다르게 보일 거예요. 오늘은 이불 덮고 푹 자요.,CARTAVIVA,위로,울리는 문장,0a4e4cdcba6b9c1efba05d600087287c782bf06b,new,2026-11-22
