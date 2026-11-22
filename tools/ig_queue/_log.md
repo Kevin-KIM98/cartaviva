@@ -41,3 +41,7 @@
 - 2026-11-20 11:43 · cv-20261120-a · 실패 (tools/ig_queue/cv-20261120-a.error.txt)
 - 2026-11-21 11:43 · cv-20261121-a · 실패 (tools/ig_queue/cv-20261121-a.error.txt)
 - 2026-11-22 11:43 · cv-20261122-a · 실패 (tools/ig_queue/cv-20261122-a.error.txt)
+- 2026-11-19 11:45 · cv-20261119-a · https://www.instagram.com/p/Df6CgSEFiMx/ (403 응답이었지만 게시됨, 11/22 보정)
+- 2026-11-20 11:43 · cv-20261120-a · https://www.instagram.com/p/Df8nAoEF3UG/ (403 응답이었지만 게시됨, 11/22 보정)
+- 2026-11-21 11:43 · cv-20261121-a · https://www.instagram.com/p/Df_L3HrCQmA/ (403 응답이었지만 게시됨, 11/22 보정)
+- 2026-11-22 11:42 · cv-20261122-a · https://www.instagram.com/p/DgBwjzcFmuo/ (403 응답이었지만 게시됨, 11/22 보정)
