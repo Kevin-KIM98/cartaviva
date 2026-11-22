@@ -40,3 +40,4 @@
 - 2026-11-19 11:45 · cv-20261119-a · 실패 (tools/ig_queue/cv-20261119-a.error.txt)
 - 2026-11-20 11:43 · cv-20261120-a · 실패 (tools/ig_queue/cv-20261120-a.error.txt)
 - 2026-11-21 11:43 · cv-20261121-a · 실패 (tools/ig_queue/cv-20261121-a.error.txt)
+- 2026-11-22 11:43 · cv-20261122-a · 실패 (tools/ig_queue/cv-20261122-a.error.txt)
