@@ -1158,18 +1158,38 @@
    "history": {
     "2026-11-22": 0
    }
+  },
+  "18101810072652281": {
+   "id": null,
+   "permalink": "https://www.instagram.com/p/DgBwjzcFmuo/",
+   "posted": "2026-11-22 11:42",
+   "kind": "single",
+   "tag": null,
+   "style": null,
+   "sponsored": false,
+   "views": 1,
+   "reach": 1,
+   "saved": 0,
+   "shares": 0,
+   "likes": 0,
+   "comments": 0,
+   "save_rate": 0.0,
+   "share_rate": 0.0,
+   "history": {
+    "2026-11-22": 1
+   }
   }
  },
  "account": {
-  "views_mtd": 51,
+  "views_mtd": 52,
   "reach_mtd": 7
  },
- "posts_views_mtd": 34,
+ "posts_views_mtd": 35,
  "bonus": {
   "target": 0,
-  "views": 51,
+  "views": 52,
   "progress": null,
   "status": "not_eligible"
  },
- "updated": "2026-11-22 10:24"
+ "updated": "2026-11-22 17:12"
 }
