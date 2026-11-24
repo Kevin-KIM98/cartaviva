@@ -918,5 +918,26 @@
   "media_id": "18121199012050178",
   "published_at": "2026-11-23 12:26",
   "bg_used": "love-10"
+ },
+ {
+  "id": "cv-20261124-a",
+  "kind": "single",
+  "lang": "es",
+  "sub_langs": [
+   "en",
+   "ko"
+  ],
+  "tag": "musica",
+  "phrase_ids": [
+   "127"
+  ],
+  "style": "auto",
+  "bg": "",
+  "caption": "Dedícale una rola a quien no sabes cómo decirle que lo extrañas.\nSend a song to the one you don't know how to say \"I miss you\" to.\n보고 싶다는 말이 어려운 사람에게, 노래 한 곡을 보내 봐요.\n\n¿A quién se la dedicarías? Etiquétala 👇\nGuárdala y compártela con quien la necesite hoy 💛 Síguenos en @cartaviva_frases\nSave it and share it with someone who needs it today 💛 Follow @cartaviva_frases\n\nImagen generada con IA · Image generated with AI",
+  "hashtags": "#musica #frases #reflexiones #quotes #frasesquesuenan",
+  "ai_generated": true,
+  "post_after": "2026-11-24 11:30",
+  "status": "준비중",
+  "url": ""
  }
 ]
