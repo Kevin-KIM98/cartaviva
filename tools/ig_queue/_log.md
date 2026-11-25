@@ -48,3 +48,4 @@
 - 2026-11-23 11:44 · cv-20261123-a · 실패 (tools/ig_queue/cv-20261123-a.error.txt)
 - 2026-11-23 12:26 · cv-20261123-a · https://www.instagram.com/p/DgEaT_bmtwf/
 - 2026-11-24 11:43 · cv-20261124-a · https://www.instagram.com/p/DgG6JFTko0s/
+- 2026-11-25 11:44 · cv-20261125-a · https://www.instagram.com/p/DgJfD0Cmnul/
