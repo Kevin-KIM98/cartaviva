@@ -942,5 +942,26 @@
   "media_id": "18119889659123445",
   "published_at": "2026-11-24 11:43",
   "bg_used": "music-9"
+ },
+ {
+  "id": "cv-20261125-a",
+  "kind": "single",
+  "lang": "es",
+  "sub_langs": [
+   "en",
+   "ko"
+  ],
+  "tag": "motivacion",
+  "phrase_ids": [
+   "108"
+  ],
+  "style": "auto",
+  "bg": "",
+  "caption": "Vas mejor de lo que crees; desde adentro casi nunca se nota.\nYou're doing better than you think; it rarely shows from the inside.\n생각보다 잘하고 있어요. 안에서는 잘 안 보일 뿐이에요.\n\n¿A quién se la dedicarías? Etiquétala 👇\nGuárdala y compártela con quien la necesite hoy 💛 Síguenos en @cartaviva_frases\nSave it and share it with someone who needs it today 💛 Follow @cartaviva_frases\n\nImagen generada con IA · Image generated with AI",
+  "hashtags": "#motivacion #frases #reflexiones #quotes #frasesquesuenan",
+  "ai_generated": true,
+  "post_after": "2026-11-25 11:30",
+  "status": "준비중",
+  "url": ""
  }
 ]
