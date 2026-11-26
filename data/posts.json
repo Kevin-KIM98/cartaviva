@@ -966,5 +966,31 @@
   "media_id": "18150828739562946",
   "published_at": "2026-11-25 11:44",
   "bg_used": "motivation-5"
+ },
+ {
+  "id": "cv-20261126-a",
+  "kind": "carousel",
+  "lang": "es",
+  "sub_langs": [
+   "en",
+   "ko"
+  ],
+  "tag": "calma",
+  "phrase_ids": [
+   "123",
+   "073",
+   "120",
+   "126",
+   "098",
+   "095"
+  ],
+  "style": "auto",
+  "bg": "",
+  "caption": "No tienes que contestar ahorita. Primero tú.\nYou don't have to reply right now. You come first.\n지금 바로 답장하지 않아도 돼요. 당신이 먼저예요.\n\n¿Cuál es la tuya? Cuéntanos en comentarios 👇\nDesliza, guarda la que más te llegue y compártela con quien la necesite 💛 Síguenos en @cartaviva_frases\nSwipe, save your favorite and share it with someone who needs it 💛 Follow @cartaviva_frases\n\nImagen generada con IA · Image generated with AI",
+  "hashtags": "#calma #frases #reflexiones #quotes #frasesquesuenan",
+  "ai_generated": true,
+  "post_after": "2026-11-26 11:30",
+  "status": "준비중",
+  "url": ""
  }
 ]
