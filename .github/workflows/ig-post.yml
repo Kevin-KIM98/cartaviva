@@ -80,7 +80,7 @@ jobs:
         run: node scripts/ig/blob.mjs unstage cv-test || true
       - uses: actions/upload-artifact@v4
         if: always()
-        with: {name: cv-test-cards, path: "out/cv-test/*.jpg", if-no-files-found: ignore}
+        with: {name: cv-test-cards, path: "out/cv-test/*.jpg", if-no-files-found: ignore, retention-days: 1}  # 시험 카드 확인용, 1일 뒤 삭제
 
   post:
     if: github.event.inputs.stage_test != 'true'

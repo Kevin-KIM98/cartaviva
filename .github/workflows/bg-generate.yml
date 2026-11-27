@@ -51,7 +51,7 @@ jobs:
           python3 tools/bg_generate.py try $TRY_MODELS
       - uses: actions/upload-artifact@v4
         if: env.MODE == 'try'
-        with: {name: bg-test, path: out/bg/test.jpg, if-no-files-found: ignore}
+        with: {name: bg-test, path: out/bg/test.jpg, if-no-files-found: ignore, retention-days: 1}  # 확인용, 1일 뒤 삭제
       - name: setup
         if: env.MODE == 'run'
         run: |
