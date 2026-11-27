@@ -995,5 +995,26 @@
   "media_id": "17995861536060474",
   "published_at": "2026-11-26 11:44",
   "bg_used": "calm-9"
+ },
+ {
+  "id": "cv-20261127-a",
+  "kind": "single",
+  "lang": "es",
+  "sub_langs": [
+   "en",
+   "ko"
+  ],
+  "tag": "amor",
+  "phrase_ids": [
+   "015"
+  ],
+  "style": "preset-soft",
+  "bg": "",
+  "caption": "Hay abrazos que arreglan lo que las palabras no alcanzan.\nSome hugs fix what words can't reach.\n말이 닿지 못하는 곳을 고쳐 주는 포옹이 있어요.\n\n¿A quién se la dedicarías? Etiquétala 👇\nGuárdala y compártela con quien la necesite hoy 💛 Síguenos en @cartaviva_frases\nSave it and share it with someone who needs it today 💛 Follow @cartaviva_frases\n\nImagen generada con IA · Image generated with AI",
+  "hashtags": "#amor #frases #reflexiones #quotes #frasesquesuenan",
+  "ai_generated": true,
+  "post_after": "2026-11-27 11:30",
+  "status": "준비중",
+  "url": ""
  }
 ]
