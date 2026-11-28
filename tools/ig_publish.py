@@ -7,7 +7,7 @@ is_ai_generated 자동(캐러셀은 부모만), post_after(KST)·24시간 2건 �
   check                     토큰·계정·24시간 게시 쿼터 확인
   due                       지금 게시할 대기열 id 목록(post_after 지남, 미게시, 오류 파일 없음)
   post <id> [--yes]         out/<id>/urls.json·meta.json → 컨테이너 → 게시 → 대장·문구 status 기록
-                            24시간 한도에 걸리면 post_after 를 다음 날 같은 시각으로 미루고 exit 3
+                            24시간 한도에 걸리면 post_after 를 한도가 풀리는 시각(+5분)으로 미루고 exit 3
   공통: --dry-run           API 를 부르지 않고 보낼 내용만 출력(토큰 없이 실행 가능). 대장도 바꾸지 않음
 
 비밀: 환경변수 IG_ACCESS_TOKEN·IG_USER_ID 또는 tools/.ig_env(.gitignore). 저장소·채팅에 쓰지 않는다.
@@ -146,6 +146,24 @@ def published_last_24h(xs, at):
     return n
 
 
+def limit_clears_at(xs, at):
+    """24시간 안 게시가 한도 아래로 내려가는 시각(+5분). 대장 기록으로 못 구하면 None"""
+    ts = []
+    for x in xs:
+        p = x.get("published_at")
+        if x.get("status") == DONE and p:
+            try:
+                t = parse_kst(p)
+            except ValueError:
+                continue
+            if at - t < timedelta(hours=24):
+                ts.append(t)
+    if len(ts) < LIMIT:
+        return None   # API 쿼터만 한도 = 게시 시각을 모름
+    ts.sort()
+    return ts[len(ts) - LIMIT] + timedelta(hours=24, minutes=5)
+
+
 def api_quota(tok, uid):
     try:
         d = api("GET", f"{uid}/content_publishing_limit", tok, fields="quota_usage,config").get("data") or [{}]
@@ -251,9 +269,12 @@ def post(pid, yes, dry):
         used = max(used, api_quota(tok, uid))
     if used >= LIMIT:
         base = it.get("post_after") or at.strftime(FMT)
-        nxt = parse_kst(base) + timedelta(days=1)
-        while nxt <= at:
-            nxt += timedelta(days=1)
+        # 한도가 풀리는 시각으로 미룬다(다음 예약 실행이 집어 감). 시각을 모르면 다음 날 같은 시각
+        nxt = limit_clears_at(xs, at)
+        if nxt is None or nxt <= at:
+            nxt = parse_kst(base) + timedelta(days=1)
+            while nxt <= at:
+                nxt += timedelta(days=1)
         print(f"24시간 한도 {used}/{LIMIT} → post_after {base} → {nxt.strftime(FMT)} 로 미룸")
         if not dry:
             it["post_after"] = nxt.strftime(FMT)

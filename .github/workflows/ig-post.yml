@@ -31,10 +31,10 @@ jobs:
       NODE_OPTIONS: --experimental-strip-types --no-warnings
       TZ: Asia/Seoul
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
         with: {node-version: "22", cache: npm}
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@v7
         with: {python-version: "3.11"}
       - name: setup
         run: |
@@ -78,7 +78,7 @@ jobs:
       - name: cleanup (실패해도 Blob 정리)
         if: failure()
         run: node scripts/ig/blob.mjs unstage cv-test || true
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         if: always()
         with: {name: cv-test-cards, path: "out/cv-test/*.jpg", if-no-files-found: ignore, retention-days: 1}  # 시험 카드 확인용, 1일 뒤 삭제
 
@@ -96,7 +96,7 @@ jobs:
       NODE_OPTIONS: --experimental-strip-types --no-warnings
       TZ: Asia/Seoul
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - name: due
         id: due
         run: |
@@ -105,11 +105,11 @@ jobs:
           [ -f tools/ig_queue/check.json ] && echo check >> /tmp/ids
           cat /tmp/ids
           echo "n=$(grep -c . /tmp/ids || true)" >> "$GITHUB_OUTPUT"
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v7
         with: {node-version: "22", cache: npm}
       - name: node deps
         run: npm ci --no-audit --no-fund
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@v7
         if: steps.due.outputs.n != '0'
         with: {python-version: "3.11"}
       - name: setup
