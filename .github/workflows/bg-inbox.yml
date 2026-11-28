@@ -30,6 +30,6 @@ jobs:
         run: |
           git config user.name "bg-bot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add -A bg-inbox
+          git add -A -- bg-inbox 2>/dev/null || exit 0   # 폴더도 기록도 없으면 올릴 것 없음
           git commit -q -m "chore: 배경 받은편지함 업로드 $(date '+%m/%d %H:%M')" || exit 0
           for i in 1 2 3; do git pull -q --rebase origin main && git push -q origin HEAD:main && exit 0; sleep 5; done; exit 1
