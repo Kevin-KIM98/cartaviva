@@ -251,7 +251,7 @@ cartaviva/
   - 대기열 `tools/ig_queue/<id>.json`(내용 `{}` 또는 승인 메모) + 대장 `post_after` 지남 + `<id>.error.txt` 없음 → 게시 대상(`ig_publish.py due`)
   - 순서: `caption.mjs`(빈 칸만 채움) → `render.mjs` → `to_jpeg.py` → `blob.mjs stage` → `ig_publish.py post --yes` → `blob.mjs unstage`(실패해도 실행)
   - `is_ai_generated` = `meta.json`의 `ai_generated`. 캐러셀은 부모 컨테이너에만. API가 필드를 거절하면 빼고 다시 만들고 대장 memo에 "AI 레이블 수동 필요"
-  - 24시간 한도 `daily_limit`(2): 대장 `published_at` 24시간 안 건수와 API `content_publishing_limit` 중 큰 값이 한도면 `post_after`를 다음 날 같은 시각으로 미루고 exit 3
+  - 24시간 한도 `daily_limit`(2): 대장 `published_at` 24시간 안 건수와 API `content_publishing_limit` 중 큰 값이 한도면 `post_after`를 한도가 풀리는 시각(가장 이른 집계 게시 +24시간 5분)으로 미루고 exit 3. 대장으로 시각을 못 구하면(API 쿼터만 한도) 다음 날 같은 시각
   - 게시 후 대장 `status=발행완료, url, media_id, published_at, bg_used, ai_generated`, 문구 `status=used`, 대기열 파일 삭제, `_log.md`에 링크
   - `media_publish` 오류(예: 403 2207051 `Application request limit reached`)를 받으면 실패로 적기 전에 실제 게시 여부를 확인한다: 10초 간격 최대 6번, 컨테이너 상태와 최근 게시물 5개(같은 캡션 시작·게시 시작 이후 시각)를 본다. 게시돼 있으면 발행완료로 기록(2026-11-19~22 오류 응답에도 실제 게시된 일 반영)
   - 실패하면 `<id>.error.txt`(그 id는 파일을 지울 때까지 건너뜀), `_log.md`에 실패 기록
@@ -396,7 +396,7 @@ cartaviva/
 - **지금은 판매하지 않는다.** 인스타에서 책 문구 카드로만 소개하고 저장·댓글 반응을 본다. 캡션에 가격·판매처·"link en la bio" 없음. 판매 시작은 영주 지시 후 SPEC 에 추가
 - **문구**: 책 본문 문구를 `data/phrases.csv`에 id `L01`~(es·en·ko 짝, tag 책 주제)로 올린다. 5.19 예외: 책 문구는 영주 지시로 원고와 함께 쓴 자체 문구이며 `check-phrases` 통과. **소개 게시물에 넣은 문구만** 은행에 올리고 바로 대장에 등록해 매일 기획이 집어 가지 않게 한다
 - **게시**: 대장 4건(`cv-YYYYMMDD-b`, memo "전자책 소개"), **09:30 KST**(10:07 예약 실행 = 멕시코시티 전날 19:07). 일정은 영주 지시로 당김(2026-10-28): 10/29 다이어리 캐러셀 · 10/31 소설 캐러셀 · 11/3 다이어리 단일 · 11/6 소설 단일. 캐러셀 6장(책마다 1건) + 단일 1장(책마다 1건). 월·목 매일 기획 캐러셀과 겹쳐도 24시간 2건 한도 안이면 둘 다 나간다. 캡션은 자체 작성: 첫 장 문구 3개 언어 + 책 소개 두 줄(ES·EN) + 질문 + 캐러셀 CTA + AI 라벨. 해시태그 5개 규칙 그대로
-- 24시간 2건 한도는 그대로. 같은 날 매일 기획 게시물이 한도에 걸리면 다음 날로 밀린다(정상, 한도를 풀지 않는다)
+- 24시간 2건 한도는 그대로. 같은 날 매일 기획 게시물이 한도에 걸리면 한도가 풀리는 시각 뒤 첫 예약 실행으로 밀린다(정상, 한도를 풀지 않는다)
 - 반응 보기: 주간 리포트에서 소개 게시물(memo "전자책 소개")의 저장률·댓글을 일반 게시물과 비교. `sponsored` 아님
 
 ### 5.23 브랜드 아이덴티티 (2026-10-29, 영주 지시)

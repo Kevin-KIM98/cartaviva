@@ -15,8 +15,8 @@ jobs:
     env:
       NODE_OPTIONS: --experimental-strip-types --no-warnings
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
         with: {node-version: "22"}
       - name: check-phrases
         run: node scripts/ig/check-phrases.mjs
