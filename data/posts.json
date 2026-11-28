@@ -1019,5 +1019,26 @@
   "media_id": "18657257278063776",
   "published_at": "2026-11-28 09:02",
   "bg_used": "love-5"
+ },
+ {
+  "id": "cv-20261128-a",
+  "kind": "single",
+  "lang": "es",
+  "sub_langs": [
+   "en",
+   "ko"
+  ],
+  "tag": "musica",
+  "phrase_ids": [
+   "053"
+  ],
+  "style": "auto",
+  "bg": "",
+  "caption": "Hay canciones que son casa cuando no tienes dónde estar.\nSome songs are home when you have nowhere to be.\n어디에도 머물 곳이 없을 때 집이 되어주는 노래가 있어요.\n\n¿A quién se la dedicarías? Etiquétala 👇\nGuárdala y compártela con quien la necesite hoy 💛 Síguenos en @cartaviva_frases\nSave it and share it with someone who needs it today 💛 Follow @cartaviva_frases\n\nImagen generada con IA · Image generated with AI",
+  "hashtags": "#musica #frases #reflexiones #quotes #frasesquesuenan",
+  "ai_generated": true,
+  "post_after": "2026-11-28 11:30",
+  "status": "준비중",
+  "url": ""
  }
 ]
