@@ -1096,5 +1096,26 @@
   "media_id": "17908602816352884",
   "published_at": "2026-11-30 11:43",
   "bg_used": "love-3"
+ },
+ {
+  "id": "cv-20261201-a",
+  "kind": "single",
+  "lang": "es",
+  "sub_langs": [
+   "en",
+   "ko"
+  ],
+  "tag": "calma",
+  "phrase_ids": [
+   "121"
+  ],
+  "style": "preset-soft",
+  "bg": "",
+  "caption": "Lo estás haciendo bien, aunque nadie te lo haya dicho hoy.\nYou're doing fine, even if nobody told you so today.\n오늘 아무도 말해 주지 않았어도, 당신은 잘하고 있어요.\n\n¿A quién se la dedicarías? Etiquétala 👇\nGuárdala y compártela con quien la necesite hoy 💛 Síguenos en @cartaviva_frases\nSave it and share it with someone who needs it today 💛 Follow @cartaviva_frases\n\nImagen generada con IA · Image generated with AI",
+  "hashtags": "#calma #frases #reflexiones #quotes #frasesquesuenan",
+  "ai_generated": true,
+  "post_after": "2026-12-01 11:30",
+  "status": "준비중",
+  "url": ""
  }
 ]
