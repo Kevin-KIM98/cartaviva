@@ -1120,5 +1120,26 @@
   "media_id": "18100757033406177",
   "published_at": "2026-12-01 11:43",
   "bg_used": "calm-9"
+ },
+ {
+  "id": "cv-20261202-a",
+  "kind": "single",
+  "lang": "es",
+  "sub_langs": [
+   "en",
+   "ko"
+  ],
+  "tag": "musica",
+  "phrase_ids": [
+   "155"
+  ],
+  "style": "auto",
+  "bg": "",
+  "caption": "Mándale la canción; ella sabrá decirlo mejor que tú.\nSend them the song; it will say it better than you can.\n그 노래를 보내요. 노래가 당신보다 더 잘 전해 줄 거예요.\n\n¿A quién se la dedicarías? Etiquétala 👇\nGuárdala y compártela con quien la necesite hoy 💛 Síguenos en @cartaviva_frases\nSave it and share it with someone who needs it today 💛 Follow @cartaviva_frases\n\nImagen generada con IA · Image generated with AI",
+  "hashtags": "#musica #frases #reflexiones #quotes #frasesquesuenan",
+  "ai_generated": true,
+  "post_after": "2026-12-02 11:30",
+  "status": "준비중",
+  "url": ""
  }
 ]
