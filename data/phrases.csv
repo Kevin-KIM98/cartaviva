@@ -280,9 +280,9 @@ L14,ko,노래는 누군가 계속 부르는 한 끝나지 않아.,CARTAVIVA,음�
 081,es,"Cuando suena tu canción, el mundo baja un poco el volumen.",CARTAVIVA,musica,Frases que suenan,f18a53769e206008c5831f214a7ef67355125f71,used,2026-11-08
 081,en,"When your song plays, the world turns down a little.",CARTAVIVA,music,Words that sound,6a7dafc77ffc6e79457d730ce07a4e1c08ee5f9d,used,2026-11-08
 081,ko,내 노래가 흐르면 세상이 조금 조용해져요.,CARTAVIVA,음악,울리는 문장,9af6d3f210905fd48c1e201aafac808904b5980f,used,2026-11-08
-082,es,Guarda esto para el día que quieras rendirte: ya llegaste más lejos que ayer.,CARTAVIVA,motivacion,Frases que suenan,8aed4c1f0f0e434e0c1b0ad1d0ccc9cd168c2754,new,2026-11-15
-082,en,Save this for the day you want to quit: you're already further than yesterday.,CARTAVIVA,motivation,Words that sound,762d0e70ccaab25c86feb8c6cc957988a1ea79ab,new,2026-11-15
-082,ko,포기하고 싶은 날을 위해 저장해 둬요. 당신은 이미 어제보다 멀리 왔어요.,CARTAVIVA,동기부여,울리는 문장,0e234583a9c5a39eac52e9b41d6cadb10ec448ab,new,2026-11-15
+082,es,Guarda esto para el día que quieras rendirte: ya llegaste más lejos que ayer.,CARTAVIVA,motivacion,Frases que suenan,8aed4c1f0f0e434e0c1b0ad1d0ccc9cd168c2754,used,2026-11-15
+082,en,Save this for the day you want to quit: you're already further than yesterday.,CARTAVIVA,motivation,Words that sound,762d0e70ccaab25c86feb8c6cc957988a1ea79ab,used,2026-11-15
+082,ko,포기하고 싶은 날을 위해 저장해 둬요. 당신은 이미 어제보다 멀리 왔어요.,CARTAVIVA,동기부여,울리는 문장,0e234583a9c5a39eac52e9b41d6cadb10ec448ab,used,2026-11-15
 083,es,"No es tarde. Es tu hora, aunque el reloj diga otra cosa.",CARTAVIVA,motivacion,Frases que suenan,b5ac67f8295092d7589ab688473f0d5a3d727714,used,2026-11-15
 083,en,"It's not too late. It's your time, whatever the clock says.",CARTAVIVA,motivation,Words that sound,d8fba61404c5316ac67b1eb2bddc4e711cf1c9d2,used,2026-11-15
 083,ko,늦지 않았어요. 시계가 뭐라 해도 지금이 당신의 때예요.,CARTAVIVA,동기부여,울리는 문장,d908bf5a7152fdf2597c34a081db09baec905286,used,2026-11-15
@@ -295,9 +295,9 @@ L14,ko,노래는 누군가 계속 부르는 한 끝나지 않아.,CARTAVIVA,음�
 086,es,Hoy ganas si terminas lo que ayer dejaste a la mitad.,CARTAVIVA,motivacion,Frases que suenan,ffe59cb93be76a8185cec75aa91268576421d94e,new,2026-11-15
 086,en,Today you win if you finish what you left half-done yesterday.,CARTAVIVA,motivation,Words that sound,860192deb6dc704738348ce669b0f3e944e3a2d3,new,2026-11-15
 086,ko,"어제 반쯤 두고 온 일을 끝내면, 오늘은 이긴 거예요.",CARTAVIVA,동기부여,울리는 문장,90510836d578d52084d35b65c066b7d50541a2d9,new,2026-11-15
-087,es,"El miedo pregunta ""¿y si sale mal?""; tú pregunta ""¿y si sale bien?"".",CARTAVIVA,motivacion,Frases que suenan,94fbd3b2a9b51818d1e923f4c5b2d833967aadcd,new,2026-11-15
-087,en,"Fear asks ""what if it goes wrong?"" You ask ""what if it goes right?""",CARTAVIVA,motivation,Words that sound,79c50c80b6bc48ab08adce00110fbcd7255153be,new,2026-11-15
-087,ko,"두려움은 ""잘못되면 어쩌지?""라고 묻죠. 당신은 ""잘되면 어쩌지?""라고 물어봐요.",CARTAVIVA,동기부여,울리는 문장,9e25c1102029b4be47d38043e11400c06faf320e,new,2026-11-15
+087,es,"El miedo pregunta ""¿y si sale mal?""; tú pregunta ""¿y si sale bien?"".",CARTAVIVA,motivacion,Frases que suenan,94fbd3b2a9b51818d1e923f4c5b2d833967aadcd,used,2026-11-15
+087,en,"Fear asks ""what if it goes wrong?"" You ask ""what if it goes right?""",CARTAVIVA,motivation,Words that sound,79c50c80b6bc48ab08adce00110fbcd7255153be,used,2026-11-15
+087,ko,"두려움은 ""잘못되면 어쩌지?""라고 묻죠. 당신은 ""잘되면 어쩌지?""라고 물어봐요.",CARTAVIVA,동기부여,울리는 문장,9e25c1102029b4be47d38043e11400c06faf320e,used,2026-11-15
 088,es,"No te compares: vas por tu propio camino, no en una carrera.",CARTAVIVA,motivacion,Frases que suenan,99eb057fe623fcba6652e4042e6de8eb50490100,new,2026-11-15
 088,en,"Don't compare yourself: you're on your own path, not in a race.",CARTAVIVA,motivation,Words that sound,952fe52103d2357174b76b337c3a6a176ddca711,new,2026-11-15
 088,ko,남과 비교하지 말아요. 당신은 경주가 아니라 자기 길을 걷는 중이에요.,CARTAVIVA,동기부여,울리는 문장,92be9e7c62ce7d78a66eb6110f342a501207c0e5,new,2026-11-15
@@ -361,12 +361,12 @@ L14,ko,노래는 누군가 계속 부르는 한 끝나지 않아.,CARTAVIVA,음�
 108,es,Vas mejor de lo que crees; desde adentro casi nunca se nota.,CARTAVIVA,motivacion,Frases que suenan,dfae713b3867b8d1dff98b786647d6bb50add0fd,used,2026-11-22
 108,en,You're doing better than you think; it rarely shows from the inside.,CARTAVIVA,motivation,Words that sound,a2610ad0e0a314fb42b5e8c1753b00b95b566829,used,2026-11-22
 108,ko,생각보다 잘하고 있어요. 안에서는 잘 안 보일 뿐이에요.,CARTAVIVA,동기부여,울리는 문장,09eb99a42a72513023d4617662a5bebd478fd952,used,2026-11-22
-109,es,"Si hoy diste un pasito chiquito, igual ya no estás donde estabas.",CARTAVIVA,motivacion,Frases que suenan,1ae1f8dd6e3c2b70806f4fb05578cab47aaeee8d,new,2026-11-22
-109,en,Even one tiny step today means you're no longer where you were.,CARTAVIVA,motivation,Words that sound,976366ed9393afa2e3f3597fb4a56f3e0568f708,new,2026-11-22
-109,ko,"오늘 아주 작은 한 걸음만 뗐어도, 이미 어제 그 자리는 아니에요.",CARTAVIVA,동기부여,울리는 문장,5c4c0aaed4495473ccbd673f4c79959d4874f051,new,2026-11-22
-110,es,Que el cansancio no te convenza de que no sirves para esto.,CARTAVIVA,motivacion,Frases que suenan,94c966756e3493c962351080c7cd27837d66f91a,new,2026-11-22
-110,en,Don't let tiredness talk you into believing you're not made for this.,CARTAVIVA,motivation,Words that sound,21f56055fbd26359919df668e44da9a2808541d6,new,2026-11-22
-110,ko,피곤함이 '나는 안 되나 봐'라고 속삭여도 믿지 말아요.,CARTAVIVA,동기부여,울리는 문장,b2bab84037e35bbd28d9604639fa54154cc14224,new,2026-11-22
+109,es,"Si hoy diste un pasito chiquito, igual ya no estás donde estabas.",CARTAVIVA,motivacion,Frases que suenan,1ae1f8dd6e3c2b70806f4fb05578cab47aaeee8d,used,2026-11-22
+109,en,Even one tiny step today means you're no longer where you were.,CARTAVIVA,motivation,Words that sound,976366ed9393afa2e3f3597fb4a56f3e0568f708,used,2026-11-22
+109,ko,"오늘 아주 작은 한 걸음만 뗐어도, 이미 어제 그 자리는 아니에요.",CARTAVIVA,동기부여,울리는 문장,5c4c0aaed4495473ccbd673f4c79959d4874f051,used,2026-11-22
+110,es,Que el cansancio no te convenza de que no sirves para esto.,CARTAVIVA,motivacion,Frases que suenan,94c966756e3493c962351080c7cd27837d66f91a,used,2026-11-22
+110,en,Don't let tiredness talk you into believing you're not made for this.,CARTAVIVA,motivation,Words that sound,21f56055fbd26359919df668e44da9a2808541d6,used,2026-11-22
+110,ko,피곤함이 '나는 안 되나 봐'라고 속삭여도 믿지 말아요.,CARTAVIVA,동기부여,울리는 문장,b2bab84037e35bbd28d9604639fa54154cc14224,used,2026-11-22
 111,es,También vale lo que hiciste con flojera y sin aplausos.,CARTAVIVA,motivacion,Frases que suenan,b892eb0ff44aa84d8bee15652f6cbd47b2d49161,new,2026-11-22
 111,en,What you did half-asleep and with no applause still counts.,CARTAVIVA,motivation,Words that sound,5f2ea817d266b557976b196d1313282e0db30b9c,new,2026-11-22
 111,ko,"귀찮은 마음으로, 박수 없이 해낸 일도 다 쌓이고 있어요.",CARTAVIVA,동기부여,울리는 문장,b43ea3f9d36708a26effb0c25aee2b3eaa33f395,new,2026-11-22
@@ -430,15 +430,15 @@ L14,ko,노래는 누군가 계속 부르는 한 끝나지 않아.,CARTAVIVA,음�
 131,es,Los domingos tristes se llevan mejor con música bajita.,CARTAVIVA,musica,Frases que suenan,a92792478d6ab18801f1c77976bb328511387228,new,2026-11-22
 131,en,Sad Sundays go down easier with the music turned low.,CARTAVIVA,music,Words that sound,b3f9798d44dcc692499cbd0da052f8da908c9662,new,2026-11-22
 131,ko,쓸쓸한 일요일은 음악을 작게 틀어 두면 한결 나아요.,CARTAVIVA,음악,울리는 문장,ec31d74c5ae195827560d4fe72bdce9db243c21d,new,2026-11-22
-132,es,"No ocupas motivación, ocupas empezar con lo que hay.",CARTAVIVA,motivacion,Frases que suenan,012750d79ba97520f7bcd36187c682cf16c46c7e,new,2026-11-29
-132,en,You don't need motivation; you need to start with what you've got.,CARTAVIVA,motivation,Words that sound,4156e7f17b249108650954002499237dc91ec5bb,new,2026-11-29
-132,ko,의욕이 없어도 괜찮아요. 지금 가진 걸로 시작하면 돼요.,CARTAVIVA,동기부여,울리는 문장,b5418363ab99f5bb5fe8df7213be6527d91ea2a9,new,2026-11-29
+132,es,"No ocupas motivación, ocupas empezar con lo que hay.",CARTAVIVA,motivacion,Frases que suenan,012750d79ba97520f7bcd36187c682cf16c46c7e,used,2026-11-29
+132,en,You don't need motivation; you need to start with what you've got.,CARTAVIVA,motivation,Words that sound,4156e7f17b249108650954002499237dc91ec5bb,used,2026-11-29
+132,ko,의욕이 없어도 괜찮아요. 지금 가진 걸로 시작하면 돼요.,CARTAVIVA,동기부여,울리는 문장,b5418363ab99f5bb5fe8df7213be6527d91ea2a9,used,2026-11-29
 133,es,"Nadie nace sabiendo. Tú tampoco, y mira hasta dónde vas.",CARTAVIVA,motivacion,Frases que suenan,0234a66ef18333b631475e6ec9551cfed0aadad3,new,2026-11-29
 133,en,"Nobody is born knowing. Neither were you, and look how far you've come.",CARTAVIVA,motivation,Words that sound,f76fdf08e9aa56be47b0dd42312762fd0ef9a42a,new,2026-11-29
 133,ko,"처음부터 아는 사람은 없어요. 당신도 그랬는데, 여기까지 왔잖아요.",CARTAVIVA,동기부여,울리는 문장,666ebbd6d5c5fd179c300df0f1be2e44b2c85218,new,2026-11-29
-134,es,"Hazlo feo, hazlo lento, pero hazlo tuyo.",CARTAVIVA,motivacion,Frases que suenan,90cb983ac57d47fdab25a453066c0ef0b691b1b1,new,2026-11-29
-134,en,"Make it messy, make it slow, but make it yours.",CARTAVIVA,motivation,Words that sound,ae9b52895ea997f6bee290695f5ce939515d0327,new,2026-11-29
-134,ko,"서툴러도, 느려도, 당신 것으로 해내요.",CARTAVIVA,동기부여,울리는 문장,a879a3822dd4dfc9628c1e74780354ffff94ed07,new,2026-11-29
+134,es,"Hazlo feo, hazlo lento, pero hazlo tuyo.",CARTAVIVA,motivacion,Frases que suenan,90cb983ac57d47fdab25a453066c0ef0b691b1b1,used,2026-11-29
+134,en,"Make it messy, make it slow, but make it yours.",CARTAVIVA,motivation,Words that sound,ae9b52895ea997f6bee290695f5ce939515d0327,used,2026-11-29
+134,ko,"서툴러도, 느려도, 당신 것으로 해내요.",CARTAVIVA,동기부여,울리는 문장,a879a3822dd4dfc9628c1e74780354ffff94ed07,used,2026-11-29
 135,es,"Lo que hoy te da pena intentar, mañana te sale sin pensarlo.",CARTAVIVA,motivacion,Frases que suenan,33a6f59d57a287b7af60a9b9ecbf6c3c5c5c3952,new,2026-11-29
 135,en,What feels embarrassing to try today will come naturally tomorrow.,CARTAVIVA,motivation,Words that sound,e8929d1823195afbfbbb234669d4eb97ed547ca9,new,2026-11-29
 135,ko,오늘은 쑥스러운 일도 내일은 아무렇지 않게 하게 돼요.,CARTAVIVA,동기부여,울리는 문장,809bd6b5c09535907b43668085b3e9796c4d9f30,new,2026-11-29
