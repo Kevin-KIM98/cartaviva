@@ -1144,5 +1144,31 @@
   "media_id": "18104767520419753",
   "published_at": "2026-12-02 11:43",
   "bg_used": "music-7"
+ },
+ {
+  "id": "cv-20261203-a",
+  "kind": "carousel",
+  "lang": "es",
+  "sub_langs": [
+   "en",
+   "ko"
+  ],
+  "tag": "motivacion",
+  "phrase_ids": [
+   "134",
+   "132",
+   "087",
+   "109",
+   "110",
+   "082"
+  ],
+  "style": "auto",
+  "bg": "",
+  "caption": "Hazlo feo, hazlo lento, pero hazlo tuyo.\nMake it messy, make it slow, but make it yours.\n서툴러도, 느려도, 당신 것으로 해내요.\n\n¿Cuál es la tuya? Cuéntanos en comentarios 👇\nDesliza, guarda la que más te llegue y compártela con quien la necesite 💛 Síguenos en @cartaviva_frases\nSwipe, save your favorite and share it with someone who needs it 💛 Follow @cartaviva_frases\n\nImagen generada con IA · Image generated with AI",
+  "hashtags": "#motivacion #frases #reflexiones #quotes #frasesquesuenan",
+  "ai_generated": true,
+  "post_after": "2026-12-03 11:30",
+  "status": "준비중",
+  "url": ""
  }
 ]
