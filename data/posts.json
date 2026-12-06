@@ -1221,5 +1221,26 @@
   "media_id": "18119874011116176",
   "published_at": "2026-12-05 11:43",
   "bg_used": "calm-15"
+ },
+ {
+  "id": "cv-20261206-a",
+  "kind": "single",
+  "lang": "es",
+  "sub_langs": [
+   "en",
+   "ko"
+  ],
+  "tag": "musica",
+  "phrase_ids": [
+   "181"
+  ],
+  "style": "auto",
+  "bg": "",
+  "caption": "Esa canción no arregla nada, pero te acompaña mientras tanto.\nThat song won't fix anything, but it keeps you company in the meantime.\n그 노래가 해결해 주진 않아도, 그동안 곁에 있어 줘요.\n\n¿A quién se la dedicarías? Etiquétala 👇\nGuárdala y compártela con quien la necesite hoy 💛 Síguenos en @cartaviva_frases\nSave it and share it with someone who needs it today 💛 Follow @cartaviva_frases\n\nImagen generada con IA · Image generated with AI",
+  "hashtags": "#musica #frases #reflexiones #quotes #frasesquesuenan",
+  "ai_generated": true,
+  "post_after": "2026-12-06 11:30",
+  "status": "준비중",
+  "url": ""
  }
 ]
