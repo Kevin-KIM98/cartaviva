@@ -334,12 +334,12 @@ L14,ko,노래는 누군가 계속 부르는 한 끝나지 않아.,CARTAVIVA,음�
 099,es,"Llora si hace falta, pero no te sueltes de tu propia mano.",CARTAVIVA,calma,Frases que suenan,a3e462561c23b51e3cfd760d3b08071c0f445d28,new,2026-11-15
 099,en,"Cry if you need to, but don't let go of your own hand.",CARTAVIVA,calm,Words that sound,882dce26dac3a6e719f80fa65d6547d35cf4c469,new,2026-11-15
 099,ko,울어야 하면 울어요. 다만 내 손은 놓지 말아요.,CARTAVIVA,위로,울리는 문장,0a2bf653dd9b16205b9fb7eb4aaec539c24e1070,new,2026-11-15
-100,es,No le debes explicaciones a nadie por necesitar descanso.,CARTAVIVA,calma,Frases que suenan,9f8f7c78add64eccd103249ce4eb37059a9b37a2,new,2026-11-15
-100,en,You owe no one an explanation for needing rest.,CARTAVIVA,calm,Words that sound,69e127b8593387beef54e3ee4dff3f927ce6c6c8,new,2026-11-15
-100,ko,쉬고 싶다는 데 누구에게도 변명할 필요 없어요.,CARTAVIVA,위로,울리는 문장,f5a084789c21dd5446a2dfa37ea6e4c175914da8,new,2026-11-15
-101,es,Esta noche duerme en paz: hiciste lo mejor que pudiste.,CARTAVIVA,calma,Frases que suenan,b0b44f6d6e33208c5a0d770f7c8e83c92dec75c7,new,2026-11-15
-101,en,Sleep in peace tonight: you did the best you could.,CARTAVIVA,calm,Words that sound,472c2a99ce61ec167b992a06aebb76d9d52463a8,new,2026-11-15
-101,ko,오늘 밤은 편히 자요. 당신은 할 수 있는 만큼 최선을 다했어요.,CARTAVIVA,위로,울리는 문장,a691d950563af4fa9540aa44ad5b97a71b384e0a,new,2026-11-15
+100,es,No le debes explicaciones a nadie por necesitar descanso.,CARTAVIVA,calma,Frases que suenan,9f8f7c78add64eccd103249ce4eb37059a9b37a2,used,2026-11-15
+100,en,You owe no one an explanation for needing rest.,CARTAVIVA,calm,Words that sound,69e127b8593387beef54e3ee4dff3f927ce6c6c8,used,2026-11-15
+100,ko,쉬고 싶다는 데 누구에게도 변명할 필요 없어요.,CARTAVIVA,위로,울리는 문장,f5a084789c21dd5446a2dfa37ea6e4c175914da8,used,2026-11-15
+101,es,Esta noche duerme en paz: hiciste lo mejor que pudiste.,CARTAVIVA,calma,Frases que suenan,b0b44f6d6e33208c5a0d770f7c8e83c92dec75c7,used,2026-11-15
+101,en,Sleep in peace tonight: you did the best you could.,CARTAVIVA,calm,Words that sound,472c2a99ce61ec167b992a06aebb76d9d52463a8,used,2026-11-15
+101,ko,오늘 밤은 편히 자요. 당신은 할 수 있는 만큼 최선을 다했어요.,CARTAVIVA,위로,울리는 문장,a691d950563af4fa9540aa44ad5b97a71b384e0a,used,2026-11-15
 102,es,Hay canciones que llegan justo cuando más las necesitas.,CARTAVIVA,musica,Frases que suenan,c84d84f5a883eb8398edbbed44f0b49188ae1c50,used,2026-11-15
 102,en,Some songs arrive right when you need them most.,CARTAVIVA,music,Words that sound,80b192ceab261be5c89609bfcf73c4702520cabc,used,2026-11-15
 102,ko,가장 필요할 때 딱 맞춰 찾아오는 노래가 있어요.,CARTAVIVA,음악,울리는 문장,c13ba80ca8dd2a6840757f53d365ddd07942ae36,used,2026-11-15
@@ -472,18 +472,18 @@ L14,ko,노래는 누군가 계속 부르는 한 끝나지 않아.,CARTAVIVA,음�
 145,es,No estás atrasado en la vida; cada quien trae su propio reloj.,CARTAVIVA,calma,Frases que suenan,b82ec324d08163aceb52cf94430212b4b07f1043,used,2026-11-29
 145,en,You're not behind in life; everyone carries their own clock.,CARTAVIVA,calm,Words that sound,79746632eaa4bced8e9a134f4cfb0fd6108fcc1a,used,2026-11-29
 145,ko,인생에 늦은 건 없어요. 저마다 자기 시계가 있으니까요.,CARTAVIVA,위로,울리는 문장,49c914a3c75097e1e79bb0c069390983cb688124,used,2026-11-29
-146,es,"Si hoy solo te alcanzó para lo básico, también estuvo bien.",CARTAVIVA,calma,Frases que suenan,c06389317b72fe654451233263630de0902dfd7e,new,2026-11-29
-146,en,"If today you only had enough for the basics, that was fine too.",CARTAVIVA,calm,Words that sound,f84a4ef78b2dcc65fa66d4e77fac6cef7b594c10,new,2026-11-29
-146,ko,"오늘 기본만 겨우 해냈어도, 그것으로 충분했어요.",CARTAVIVA,위로,울리는 문장,76d431af96737f40bc6f2d8ff8ff60af0f6804c6,new,2026-11-29
+146,es,"Si hoy solo te alcanzó para lo básico, también estuvo bien.",CARTAVIVA,calma,Frases que suenan,c06389317b72fe654451233263630de0902dfd7e,used,2026-11-29
+146,en,"If today you only had enough for the basics, that was fine too.",CARTAVIVA,calm,Words that sound,f84a4ef78b2dcc65fa66d4e77fac6cef7b594c10,used,2026-11-29
+146,ko,"오늘 기본만 겨우 해냈어도, 그것으로 충분했어요.",CARTAVIVA,위로,울리는 문장,76d431af96737f40bc6f2d8ff8ff60af0f6804c6,used,2026-11-29
 147,es,Date chance: nadie aprende a vivir de un jalón.,CARTAVIVA,calma,Frases que suenan,7f43cd7f764c30f607df8897eff10098f66d107e,new,2026-11-29
 147,en,Cut yourself some slack: nobody learns to live in one go.,CARTAVIVA,calm,Words that sound,2be2ee7bb2a35df2a363130685d1558633feac3a,new,2026-11-29
 147,ko,스스로를 좀 봐줘요. 사는 법을 한 번에 배우는 사람은 없어요.,CARTAVIVA,위로,울리는 문장,766712e101b9e71b449d8cd408a67e78b582a638,new,2026-11-29
 148,es,"Para quien anda cargando de más: aquí estoy, sin preguntas.",CARTAVIVA,calma,Frases que suenan,54d5c7bf5c778f3cac7067dd7c278eeef771293c,new,2026-11-29
 148,en,"For whoever is carrying too much: I'm here, no questions asked.",CARTAVIVA,calm,Words that sound,3cfceba881ff0d9bf06973a95ddab1ae532512ce,new,2026-11-29
 148,ko,"너무 많이 짊어진 당신에게: 여기 있을게요, 아무것도 묻지 않고요.",CARTAVIVA,위로,울리는 문장,e436f7fc7e2166066c5ce561383d7100b3dbc3d0,new,2026-11-29
-149,es,El pendiente puede esperar; tu sueño no.,CARTAVIVA,calma,Frases que suenan,dbe3420dbaccc3c5bdfd8a55eff0567df5e7e62c,new,2026-11-29
-149,en,The to-do can wait; your sleep can't.,CARTAVIVA,calm,Words that sound,4e6b6d2ef89bbd2c4749f6a9380598b8e0d25116,new,2026-11-29
-149,ko,할 일은 기다릴 수 있어요. 당신의 잠은 그렇지 않아요.,CARTAVIVA,위로,울리는 문장,31bdc19add6cdb197097b4a1d166999238739773,new,2026-11-29
+149,es,El pendiente puede esperar; tu sueño no.,CARTAVIVA,calma,Frases que suenan,dbe3420dbaccc3c5bdfd8a55eff0567df5e7e62c,used,2026-11-29
+149,en,The to-do can wait; your sleep can't.,CARTAVIVA,calm,Words that sound,4e6b6d2ef89bbd2c4749f6a9380598b8e0d25116,used,2026-11-29
+149,ko,할 일은 기다릴 수 있어요. 당신의 잠은 그렇지 않아요.,CARTAVIVA,위로,울리는 문장,31bdc19add6cdb197097b4a1d166999238739773,used,2026-11-29
 150,es,Hoy no arregles nada. Solo siéntate tantito al sol.,CARTAVIVA,calma,Frases que suenan,a449368de57a27ac881d615e87298a2f56bc10dc,new,2026-11-29
 150,en,Don't fix anything today. Just sit in the sun for a bit.,CARTAVIVA,calm,Words that sound,eec460ecf15a7b885f864e1d427d4077fcc87596,new,2026-11-29
 150,ko,오늘은 아무것도 고치지 말아요. 잠깐 햇볕에 앉아 있어요.,CARTAVIVA,위로,울리는 문장,e49a25245f889e993810bb1678eaf690a6c67985,new,2026-11-29
@@ -553,12 +553,12 @@ L14,ko,노래는 누군가 계속 부르는 한 끝나지 않아.,CARTAVIVA,음�
 172,es,Suelta los hombros. Aquí nadie te está apurando.,CARTAVIVA,calma,Frases que suenan,bbda165ca25ae2d5efe341fceef8a88344406b30,new,2026-12-06
 172,en,Drop your shoulders. Nobody here is hurrying you.,CARTAVIVA,calm,Words that sound,a21e3bab14e77d54b6282fa16e09fb3162b9d1cc,new,2026-12-06
 172,ko,어깨에 힘 빼요. 여기선 아무도 당신을 재촉하지 않아요.,CARTAVIVA,위로,울리는 문장,671c7e3216c0d199e9079c134176bced8fb07f59,new,2026-12-06
-173,es,Para quien no ha podido dormir bien: ojalá esta noche sí.,CARTAVIVA,calma,Frases que suenan,03c51192c1eefa572289709970ff353284da3ce8,new,2026-12-06
-173,en,For anyone who hasn't been sleeping well: I hope tonight is the night.,CARTAVIVA,calm,Words that sound,884bd30903627db140a4dde200cd98386e8b7ead,new,2026-12-06
-173,ko,요즘 잠을 잘 못 잔 당신에게: 오늘 밤은 푹 자길 바라요.,CARTAVIVA,위로,울리는 문장,1b87dcc996c8ded26fe26817559adb997168b652,new,2026-12-06
-174,es,Te mereces un rato sin tener que demostrar nada.,CARTAVIVA,calma,Frases que suenan,1bfe50bf884f16db14450d8d31e0895c6d15b0e8,new,2026-12-06
-174,en,You deserve a while without having to prove anything.,CARTAVIVA,calm,Words that sound,347e4e0abed266f195e3d270062ffa941e3acde2,new,2026-12-06
-174,ko,"아무것도 증명하지 않아도 되는 시간, 당신은 누릴 자격이 있어요.",CARTAVIVA,위로,울리는 문장,f03e1ac536d4bda888a17b1288fa2d72d2372e2a,new,2026-12-06
+173,es,Para quien no ha podido dormir bien: ojalá esta noche sí.,CARTAVIVA,calma,Frases que suenan,03c51192c1eefa572289709970ff353284da3ce8,used,2026-12-06
+173,en,For anyone who hasn't been sleeping well: I hope tonight is the night.,CARTAVIVA,calm,Words that sound,884bd30903627db140a4dde200cd98386e8b7ead,used,2026-12-06
+173,ko,요즘 잠을 잘 못 잔 당신에게: 오늘 밤은 푹 자길 바라요.,CARTAVIVA,위로,울리는 문장,1b87dcc996c8ded26fe26817559adb997168b652,used,2026-12-06
+174,es,Te mereces un rato sin tener que demostrar nada.,CARTAVIVA,calma,Frases que suenan,1bfe50bf884f16db14450d8d31e0895c6d15b0e8,used,2026-12-06
+174,en,You deserve a while without having to prove anything.,CARTAVIVA,calm,Words that sound,347e4e0abed266f195e3d270062ffa941e3acde2,used,2026-12-06
+174,ko,"아무것도 증명하지 않아도 되는 시간, 당신은 누릴 자격이 있어요.",CARTAVIVA,위로,울리는 문장,f03e1ac536d4bda888a17b1288fa2d72d2372e2a,used,2026-12-06
 175,es,Lo que sientes no es exageración; es que te importa.,CARTAVIVA,calma,Frases que suenan,51c332074293d74c84b8b099175529d6cc3a04a7,new,2026-12-06
 175,en,What you feel isn't an overreaction. It means you care.,CARTAVIVA,calm,Words that sound,4b526fa1a66ae18286acdd956cb6a95b836168e7,new,2026-12-06
 175,ko,그 마음은 유난이 아니에요. 그만큼 소중해서 그래요.,CARTAVIVA,위로,울리는 문장,9346ce563f766e4aaa24a244f307c25a9d29e1e2,new,2026-12-06
