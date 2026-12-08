@@ -1274,5 +1274,26 @@
   "media_id": "18079289432729780",
   "published_at": "2026-12-07 11:44",
   "bg_used": "calm-13"
+ },
+ {
+  "id": "cv-20261208-a",
+  "kind": "single",
+  "lang": "es",
+  "sub_langs": [
+   "en",
+   "ko"
+  ],
+  "tag": "motivacion",
+  "phrase_ids": [
+   "136"
+  ],
+  "style": "auto",
+  "bg": "",
+  "caption": "Se vale volver a intentarlo un martes cualquiera.\nYou're allowed to try again on any random Tuesday.\n아무 화요일에나 다시 시작해도 돼요.\n\n¿A quién se la dedicarías? Etiquétala 👇\nGuárdala y compártela con quien la necesite hoy 💛 Síguenos en @cartaviva_frases\nSave it and share it with someone who needs it today 💛 Follow @cartaviva_frases\n\nImagen generada con IA · Image generated with AI",
+  "hashtags": "#motivacion #frases #reflexiones #quotes #frasesquesuenan",
+  "ai_generated": true,
+  "post_after": "2026-12-08 11:30",
+  "status": "준비중",
+  "url": ""
  }
 ]
