@@ -1298,5 +1298,26 @@
   "media_id": "18149086924597238",
   "published_at": "2026-12-08 11:43",
   "bg_used": "motivation-7"
+ },
+ {
+  "id": "cv-20261209-a",
+  "kind": "single",
+  "lang": "es",
+  "sub_langs": [
+   "en",
+   "ko"
+  ],
+  "tag": "amor",
+  "phrase_ids": [
+   "166"
+  ],
+  "style": "auto",
+  "bg": "",
+  "caption": "Eres mi persona favorita para no hacer nada.\nYou're my favorite person to do nothing with.\n아무것도 안 하고 싶을 때 제일 같이 있고 싶은 사람이 당신이에요.\n\n¿A quién se la dedicarías? Etiquétala 👇\nGuárdala y compártela con quien la necesite hoy 💛 Síguenos en @cartaviva_frases\nSave it and share it with someone who needs it today 💛 Follow @cartaviva_frases\n\nImagen generada con IA · Image generated with AI",
+  "hashtags": "#amor #frases #reflexiones #quotes #frasesquesuenan",
+  "ai_generated": true,
+  "post_after": "2026-12-09 11:30",
+  "status": "준비중",
+  "url": ""
  }
 ]
