@@ -1322,5 +1322,31 @@
   "media_id": "17986445907136468",
   "published_at": "2026-12-09 11:42",
   "bg_used": "love-13"
+ },
+ {
+  "id": "cv-20261210-a",
+  "kind": "carousel",
+  "lang": "es",
+  "sub_langs": [
+   "en",
+   "ko"
+  ],
+  "tag": "amor",
+  "phrase_ids": [
+   "164",
+   "115",
+   "169",
+   "165",
+   "167",
+   "168"
+  ],
+  "style": "preset-soft",
+  "bg": "",
+  "caption": "Te guardé el lado calientito de la cama.\nI saved you the warm side of the bed.\n침대의 따뜻한 쪽은 당신 자리로 남겨 뒀어요.\n\n¿Cuál es la tuya? Cuéntanos en comentarios 👇\nDesliza, guarda la que más te llegue y compártela con quien la necesite 💛 Síguenos en @cartaviva_frases\nSwipe, save your favorite and share it with someone who needs it 💛 Follow @cartaviva_frases\n\nImagen generada con IA · Image generated with AI",
+  "hashtags": "#amor #frases #reflexiones #quotes #frasesquesuenan",
+  "ai_generated": true,
+  "post_after": "2026-12-10 11:30",
+  "status": "준비중",
+  "url": ""
  }
 ]
