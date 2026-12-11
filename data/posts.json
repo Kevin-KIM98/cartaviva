@@ -1351,5 +1351,26 @@
   "media_id": "17888323281628295",
   "published_at": "2026-12-10 11:44",
   "bg_used": "love-2"
+ },
+ {
+  "id": "cv-20261211-a",
+  "kind": "single",
+  "lang": "es",
+  "sub_langs": [
+   "en",
+   "ko"
+  ],
+  "tag": "musica",
+  "phrase_ids": [
+   "152"
+  ],
+  "style": "auto",
+  "bg": "",
+  "caption": "Esa rola no la escogiste tú: te encontró ella.\nYou didn't pick that song: it found you.\n그 노래는 당신이 고른 게 아니에요. 노래가 당신을 찾아온 거예요.\n\n¿A quién se la dedicarías? Etiquétala 👇\nGuárdala y compártela con quien la necesite hoy 💛 Síguenos en @cartaviva_frases\nSave it and share it with someone who needs it today 💛 Follow @cartaviva_frases\n\nImagen generada con IA · Image generated with AI",
+  "hashtags": "#musica #frases #reflexiones #quotes #frasesquesuenan",
+  "ai_generated": true,
+  "post_after": "2026-12-11 11:30",
+  "status": "준비중",
+  "url": ""
  }
 ]
