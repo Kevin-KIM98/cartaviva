@@ -1375,5 +1375,26 @@
   "media_id": "18134783545852835",
   "published_at": "2026-12-11 11:42",
   "bg_used": "music-7"
+ },
+ {
+  "id": "cv-20261212-a",
+  "kind": "single",
+  "lang": "es",
+  "sub_langs": [
+   "en",
+   "ko"
+  ],
+  "tag": "calma",
+  "phrase_ids": [
+   "151"
+  ],
+  "style": "preset-classic",
+  "bg": "",
+  "caption": "Lo que te dolió sí fue real, y sí vas a estar bien.\nWhat hurt you was real, and you really will be okay.\n아팠던 건 진짜였어요. 그리고 당신은 정말 괜찮아질 거예요.\n\n¿A quién se la dedicarías? Etiquétala 👇\nGuárdala y compártela con quien la necesite hoy 💛 Síguenos en @cartaviva_frases\nSave it and share it with someone who needs it today 💛 Follow @cartaviva_frases\n\nImagen generada con IA · Image generated with AI",
+  "hashtags": "#calma #frases #reflexiones #quotes #frasesquesuenan",
+  "ai_generated": true,
+  "post_after": "2026-12-12 11:30",
+  "status": "준비중",
+  "url": ""
  }
 ]
