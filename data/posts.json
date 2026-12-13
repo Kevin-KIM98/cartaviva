@@ -1399,5 +1399,26 @@
   "media_id": "17917111170587900",
   "published_at": "2026-12-12 11:43",
   "bg_used": "calm-15"
+ },
+ {
+  "id": "cv-20261213-a",
+  "kind": "single",
+  "lang": "es",
+  "sub_langs": [
+   "en",
+   "ko"
+  ],
+  "tag": "motivacion",
+  "phrase_ids": [
+   "157"
+  ],
+  "style": "auto",
+  "bg": "",
+  "caption": "En la meta no hay reloj: cruza cuando te toque.\nThere is no clock at the finish line. Cross it when your turn comes.\n결승선에는 시계가 없어요. 당신 차례가 오면 그때 건너면 돼요.\n\n¿A quién se la dedicarías? Etiquétala 👇\nGuárdala y compártela con quien la necesite hoy 💛 Síguenos en @cartaviva_frases\nSave it and share it with someone who needs it today 💛 Follow @cartaviva_frases\n\nImagen generada con IA · Image generated with AI",
+  "hashtags": "#motivacion #frases #reflexiones #quotes #frasesquesuenan",
+  "ai_generated": true,
+  "post_after": "2026-12-13 11:30",
+  "status": "준비중",
+  "url": ""
  }
 ]
