@@ -67,3 +67,4 @@
 - 2026-12-11 11:42 · cv-20261211-a · https://www.instagram.com/p/Dgyrov0DeVB/
 - 2026-12-12 11:43 · cv-20261212-a · https://www.instagram.com/p/Dg1QdTID1La/
 - 2026-12-13 11:42 · cv-20261213-a · https://www.instagram.com/p/Dg31Oq1mkxB/
+- 2026-12-14 11:44 · cv-20261214-a · https://www.instagram.com/p/Dg6aM7XjXmx/

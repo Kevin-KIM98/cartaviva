@@ -31,9 +31,9 @@ id,lang,text,author,tag,series,hash,status,created
 012,es,La constancia hace en silencio lo que la prisa nunca logra.,CARTAVIVA,motivacion,Frases que suenan,0f24eb1279d5d5528a8fbf4f31119cb2d0670c08,used,2026-10-25
 012,en,Consistency quietly does what hurry never achieves.,CARTAVIVA,motivation,Words that sound,0c4aa807672cb09f39a5489ddde76b041a2cb45c,used,2026-10-25
 012,ko,꾸준함은 조급함이 끝내 못 하는 일을 조용히 해내요.,CARTAVIVA,동기부여,울리는 문장,7fd9228712bbcfbd7172d9f336e0e502ebd0bdac,used,2026-10-25
-013,es,"Quédate con quien te haga sentir en casa, aunque estés lejos.",CARTAVIVA,amor,Frases que suenan,e81a9d223b1193c97fe76ac956e7129ccd1aefcc,new,2026-10-25
-013,en,"Stay with the one who makes you feel at home, even far away.",CARTAVIVA,love,Words that sound,1d9517efabb0f48d6c2fde0bed9c2234675e1f68,new,2026-10-25
-013,ko,멀리 있어도 집처럼 느끼게 해 주는 사람 곁에 머물러요.,CARTAVIVA,사랑,울리는 문장,7fa79fc41e238243921f73f16d6727006b5c82c5,new,2026-10-25
+013,es,"Quédate con quien te haga sentir en casa, aunque estés lejos.",CARTAVIVA,amor,Frases que suenan,e81a9d223b1193c97fe76ac956e7129ccd1aefcc,used,2026-10-25
+013,en,"Stay with the one who makes you feel at home, even far away.",CARTAVIVA,love,Words that sound,1d9517efabb0f48d6c2fde0bed9c2234675e1f68,used,2026-10-25
+013,ko,멀리 있어도 집처럼 느끼게 해 주는 사람 곁에 머물러요.,CARTAVIVA,사랑,울리는 문장,7fa79fc41e238243921f73f16d6727006b5c82c5,used,2026-10-25
 014,es,"El amor bonito no se grita, se nota.",CARTAVIVA,amor,Frases que suenan,890fa6e7bdb8be449d1b9902548f74d73959bc17,used,2026-10-25
 014,en,Beautiful love isn't shouted; it shows.,CARTAVIVA,love,Words that sound,b1087461a23f84a45956ca6fe6fd300da40e3c29,used,2026-10-25
 014,ko,좋은 사랑은 외치지 않아도 티가 나요.,CARTAVIVA,사랑,울리는 문장,57205124129e850a5bd71b3bf3714b02cb2bbf94,used,2026-10-25
@@ -43,9 +43,9 @@ id,lang,text,author,tag,series,hash,status,created
 016,es,Ojalá te quieran sin hacerte dudar.,CARTAVIVA,amor,Frases que suenan,2b3dbaf55b50c3935f93748b8574fad87c1d0d97,used,2026-10-25
 016,en,I hope you're loved without being made to doubt.,CARTAVIVA,love,Words that sound,5eb3747b2ba55db1356cf151cf44077beeda3c60,used,2026-10-25
 016,ko,의심하게 만들지 않는 사랑을 받기를 바라요.,CARTAVIVA,사랑,울리는 문장,ec9a1d1e9c37aa6d6796d5b1518edfe530535c1e,used,2026-10-25
-017,es,Que nunca te falte alguien que te mire como se mira un amanecer.,CARTAVIVA,amor,Frases que suenan,95b6aef6627f5ee6fa988a3c219ed4ac0ceff07d,new,2026-10-25
-017,en,May you never lack someone who looks at you the way one looks at a sunrise.,CARTAVIVA,love,Words that sound,25c2d3428b44a8bc53ce4c2165c265fe9bb0da5e,new,2026-10-25
-017,ko,해돋이를 바라보듯 당신을 봐 주는 사람이 늘 곁에 있기를 바라요.,CARTAVIVA,사랑,울리는 문장,c635824a0da322224b5b03dd9eecf0103c96e772,new,2026-10-25
+017,es,Que nunca te falte alguien que te mire como se mira un amanecer.,CARTAVIVA,amor,Frases que suenan,95b6aef6627f5ee6fa988a3c219ed4ac0ceff07d,used,2026-10-25
+017,en,May you never lack someone who looks at you the way one looks at a sunrise.,CARTAVIVA,love,Words that sound,25c2d3428b44a8bc53ce4c2165c265fe9bb0da5e,used,2026-10-25
+017,ko,해돋이를 바라보듯 당신을 봐 주는 사람이 늘 곁에 있기를 바라요.,CARTAVIVA,사랑,울리는 문장,c635824a0da322224b5b03dd9eecf0103c96e772,used,2026-10-25
 018,es,Querer bien también es dejar espacio para respirar.,CARTAVIVA,amor,Frases que suenan,b37d474fcd4a766dcef44710009a4b4a9947b507,used,2026-10-25
 018,en,Loving well also means leaving room to breathe.,CARTAVIVA,love,Words that sound,83099576cb5ae501f823bd96292a6b2523901232,used,2026-10-25
 018,ko,잘 사랑한다는 건 숨 쉴 틈을 남겨 두는 것이기도 해요.,CARTAVIVA,사랑,울리는 문장,0e867f5ed16cc65433cd7eda5e3fd04771361cdb,used,2026-10-25
@@ -241,9 +241,9 @@ L14,ko,노래는 누군가 계속 부르는 한 끝나지 않아.,CARTAVIVA,음�
 068,es,Amar es acordarse de lo pequeño que a ti te importa.,CARTAVIVA,amor,Frases que suenan,1183d9177dabbe07cacaff9f556b769e1f78eef1,used,2026-11-08
 068,en,To love is to remember the small things that matter to you.,CARTAVIVA,love,Words that sound,1890d57ab6e9a37c5ac02475167f0e0fe22e5117,used,2026-11-08
 068,ko,사랑은 당신에게 중요한 작은 것들을 기억하는 일이에요.,CARTAVIVA,사랑,울리는 문장,368d8a87345e8bc5588e7d2932055ec2e8fe9090,used,2026-11-08
-069,es,"Si me quedo, que sea porque me quieren, no porque me necesitan.",CARTAVIVA,amor,Frases que suenan,6076ef3eef192734834003dde0fde136aa70f72f,new,2026-11-08
-069,en,"If I stay, let it be because I'm wanted, not just needed.",CARTAVIVA,love,Words that sound,fb5c9111ea59d20190e202fea99b9f2aa236f07e,new,2026-11-08
-069,ko,내가 머문다면 필요해서가 아니라 사랑받아서이길 바라요.,CARTAVIVA,사랑,울리는 문장,2c895a7d1fb494e72c854c39715acb0be264bc46,new,2026-11-08
+069,es,"Si me quedo, que sea porque me quieren, no porque me necesitan.",CARTAVIVA,amor,Frases que suenan,6076ef3eef192734834003dde0fde136aa70f72f,used,2026-11-08
+069,en,"If I stay, let it be because I'm wanted, not just needed.",CARTAVIVA,love,Words that sound,fb5c9111ea59d20190e202fea99b9f2aa236f07e,used,2026-11-08
+069,ko,내가 머문다면 필요해서가 아니라 사랑받아서이길 바라요.,CARTAVIVA,사랑,울리는 문장,2c895a7d1fb494e72c854c39715acb0be264bc46,used,2026-11-08
 070,es,Hoy te toca cuidarte con la misma paciencia que le das a otros.,CARTAVIVA,calma,Frases que suenan,183a031c143357b5e081eb18f894e727295f38b5,new,2026-11-08
 070,en,"Today, care for yourself with the patience you give others.",CARTAVIVA,calm,Words that sound,a2f98d04d48f5e06a660514fe7980002aca87399,new,2026-11-08
 070,ko,오늘은 남에게 주던 인내심으로 나를 돌봐요.,CARTAVIVA,위로,울리는 문장,5faa089a8ebb740ccdf5241fbf8c60b8c6de9f24,new,2026-11-08
@@ -310,9 +310,9 @@ L14,ko,노래는 누군가 계속 부르는 한 끝나지 않아.,CARTAVIVA,음�
 091,es,"Quien te quiere encuentra tiempo, no excusas.",CARTAVIVA,amor,Frases que suenan,edc7e738193f34ff356ee858abdf350b3df547a8,used,2026-11-15
 091,en,"Whoever loves you finds time, not excuses.",CARTAVIVA,love,Words that sound,1dd3eb9b4730d9ee5f2ce05ad0fdc4d460229845,used,2026-11-15
 091,ko,당신을 아끼는 사람은 핑계 대신 시간을 찾아요.,CARTAVIVA,사랑,울리는 문장,b5829df700ca9fef81e257ebbea79039eac58c1e,used,2026-11-15
-092,es,Contigo aprendí que la tranquilidad también se puede abrazar.,CARTAVIVA,amor,Frases que suenan,4636150cc038df07507fa426bdce2794f7f29a1e,new,2026-11-15
-092,en,With you I learned that peace is something you can hold.,CARTAVIVA,love,Words that sound,2ed9546a0a0eeafede61f95e86f1db4e8872fa13,new,2026-11-15
-092,ko,당신 덕분에 평온도 안을 수 있다는 걸 알았어요.,CARTAVIVA,사랑,울리는 문장,8d20c1481b455c8c800939ea8d193773bb2cbeb8,new,2026-11-15
+092,es,Contigo aprendí que la tranquilidad también se puede abrazar.,CARTAVIVA,amor,Frases que suenan,4636150cc038df07507fa426bdce2794f7f29a1e,used,2026-11-15
+092,en,With you I learned that peace is something you can hold.,CARTAVIVA,love,Words that sound,2ed9546a0a0eeafede61f95e86f1db4e8872fa13,used,2026-11-15
+092,ko,당신 덕분에 평온도 안을 수 있다는 걸 알았어요.,CARTAVIVA,사랑,울리는 문장,8d20c1481b455c8c800939ea8d193773bb2cbeb8,used,2026-11-15
 093,es,Mándale ese mensaje; el cariño guardado no le sirve a nadie.,CARTAVIVA,amor,Frases que suenan,027ab23fcaf6077fcebf8140ceda3d75f719cda9,used,2026-11-15
 093,en,Send that text; love kept to yourself helps no one.,CARTAVIVA,love,Words that sound,1869e8fb41b7408bbb2f13698fa045286217060e,used,2026-11-15
 093,ko,그 메시지 보내요. 꺼내지 않은 마음은 누구에게도 닿지 않아요.,CARTAVIVA,사랑,울리는 문장,ec9df8180b7ffe40121ddba2a760f33f57db1b0b,used,2026-11-15
@@ -580,9 +580,9 @@ L14,ko,노래는 누군가 계속 부르는 한 끝나지 않아.,CARTAVIVA,음�
 181,es,"Esa canción no arregla nada, pero te acompaña mientras tanto.",CARTAVIVA,musica,Frases que suenan,c24c2cc80ab0d1defc2eca6f8e38f697f4a79df9,used,2026-12-06
 181,en,"That song won't fix anything, but it keeps you company in the meantime.",CARTAVIVA,music,Words that sound,2431b6057fb9903ca40baeadcb136bf65cab6261,used,2026-12-06
 181,ko,"그 노래가 해결해 주진 않아도, 그동안 곁에 있어 줘요.",CARTAVIVA,음악,울리는 문장,527151303d53f25413e1fe1b80204e4f1a41613a,used,2026-12-06
-182,es,Llegas tú y hasta el lunes se compone.,CARTAVIVA,amor,Frases que suenan,0a9ddab3befbf1822361dbd2c6756d09f78d6278,new,2026-12-14
-182,en,You show up and even Monday gets better.,CARTAVIVA,love,Words that sound,49d3ad5e0a4caf35a989215b063525576b117413,new,2026-12-14
-182,ko,당신이 오면 월요일마저 괜찮아져요.,CARTAVIVA,사랑,울리는 문장,eaef2cd368ffe524d38d5e5477963fe9a6c5a96e,new,2026-12-14
-183,es,Guarda esto para el día que dudes de cuánto te quieren.,CARTAVIVA,amor,Frases que suenan,8f71e7c755df55ffa92d976a7664d2fc5e6f714e,new,2026-12-14
-183,en,Keep this for the day you doubt how much you are loved.,CARTAVIVA,love,Words that sound,97a5b7d9611eddb3898448f57fb7116c81d49523,new,2026-12-14
-183,ko,얼마나 사랑받는지 의심되는 날을 위해 이 말을 간직해요.,CARTAVIVA,사랑,울리는 문장,36eee6527fe00c080601b88396138e221d0591dd,new,2026-12-14
+182,es,Llegas tú y hasta el lunes se compone.,CARTAVIVA,amor,Frases que suenan,0a9ddab3befbf1822361dbd2c6756d09f78d6278,used,2026-12-14
+182,en,You show up and even Monday gets better.,CARTAVIVA,love,Words that sound,49d3ad5e0a4caf35a989215b063525576b117413,used,2026-12-14
+182,ko,당신이 오면 월요일마저 괜찮아져요.,CARTAVIVA,사랑,울리는 문장,eaef2cd368ffe524d38d5e5477963fe9a6c5a96e,used,2026-12-14
+183,es,Guarda esto para el día que dudes de cuánto te quieren.,CARTAVIVA,amor,Frases que suenan,8f71e7c755df55ffa92d976a7664d2fc5e6f714e,used,2026-12-14
+183,en,Keep this for the day you doubt how much you are loved.,CARTAVIVA,love,Words that sound,97a5b7d9611eddb3898448f57fb7116c81d49523,used,2026-12-14
+183,ko,얼마나 사랑받는지 의심되는 날을 위해 이 말을 간직해요.,CARTAVIVA,사랑,울리는 문장,36eee6527fe00c080601b88396138e221d0591dd,used,2026-12-14
