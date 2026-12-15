@@ -1452,5 +1452,26 @@
   "media_id": "17912757516331068",
   "published_at": "2026-12-14 11:44",
   "bg_used": "love-13"
+ },
+ {
+  "id": "cv-20261215-a",
+  "kind": "single",
+  "lang": "es",
+  "sub_langs": [
+   "en",
+   "ko"
+  ],
+  "tag": "musica",
+  "phrase_ids": [
+   "179"
+  ],
+  "style": "auto",
+  "bg": "",
+  "caption": "Pon la que cantabas de chiquito; ahí sigues estando tú.\nPlay the one you sang as a kid. You're still in there.\n어릴 때 부르던 그 노래를 틀어요. 그 안에 여전히 당신이 있어요.\n\n¿A quién se la dedicarías? Etiquétala 👇\nGuárdala y compártela con quien la necesite hoy 💛 Síguenos en @cartaviva_frases\nSave it and share it with someone who needs it today 💛 Follow @cartaviva_frases\n\nImagen generada con IA · Image generated with AI",
+  "hashtags": "#musica #frases #reflexiones #quotes #frasesquesuenan",
+  "ai_generated": true,
+  "post_after": "2026-12-15 11:30",
+  "status": "준비중",
+  "url": ""
  }
 ]
