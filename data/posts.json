@@ -1500,5 +1500,31 @@
   "media_id": "18177566191462198",
   "published_at": "2026-12-16 11:43",
   "bg_used": "calm-6"
+ },
+ {
+  "id": "cv-20261217-a",
+  "kind": "carousel",
+  "lang": "es",
+  "sub_langs": [
+   "en",
+   "ko"
+  ],
+  "tag": "calma",
+  "phrase_ids": [
+   "176",
+   "171",
+   "150",
+   "175",
+   "125",
+   "148"
+  ],
+  "style": "preset-soft",
+  "bg": "calm-10",
+  "caption": "Hoy cancelar el plan también es cuidarte.\nCancelling the plan can be the kindest thing you do for you tonight.\n오늘은 약속을 취소하는 것도 나를 돌보는 일이에요.\n\n¿Cuál es la tuya? Cuéntanos en comentarios 👇\nDesliza, guarda la que más te llegue y compártela con quien la necesite 💛 Síguenos en @cartaviva_frases\nSwipe, save your favorite and share it with someone who needs it 💛 Follow @cartaviva_frases\n\nImagen generada con IA · Image generated with AI",
+  "hashtags": "#calma #frases #reflexiones #quotes #frasesquesuenan",
+  "ai_generated": true,
+  "post_after": "2026-12-17 11:30",
+  "status": "준비중",
+  "url": ""
  }
 ]
