@@ -1529,5 +1529,26 @@
   "media_id": "18084202196403714",
   "published_at": "2026-12-17 11:43",
   "bg_used": "calm-10"
+ },
+ {
+  "id": "cv-20261218-a",
+  "kind": "single",
+  "lang": "es",
+  "sub_langs": [
+   "en",
+   "ko"
+  ],
+  "tag": "motivacion",
+  "phrase_ids": [
+   "160"
+  ],
+  "style": "preset-bold",
+  "bg": "motivation-2",
+  "caption": "Hoy no brillaste, pero tampoco te apagaste. Con eso alcanza.\nYou didn't shine today, but you didn't go out either. That's enough.\n오늘 빛나진 못했어도 꺼지지도 않았어요. 그거면 충분해요.\n\n¿A quién se la dedicarías? Etiquétala 👇\nGuárdala y compártela con quien la necesite hoy 💛 Síguenos en @cartaviva_frases\nSave it and share it with someone who needs it today 💛 Follow @cartaviva_frases\n\nImagen generada con IA · Image generated with AI",
+  "hashtags": "#motivacion #frases #reflexiones #quotes #frasesquesuenan",
+  "ai_generated": true,
+  "post_after": "2026-12-18 11:30",
+  "status": "준비중",
+  "url": ""
  }
 ]
