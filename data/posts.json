@@ -1553,5 +1553,26 @@
   "media_id": "18100928378145850",
   "published_at": "2026-12-18 11:42",
   "bg_used": "motivation-2"
+ },
+ {
+  "id": "cv-20261219-a",
+  "kind": "single",
+  "lang": "es",
+  "sub_langs": [
+   "en",
+   "ko"
+  ],
+  "tag": "musica",
+  "phrase_ids": [
+   "103"
+  ],
+  "style": "auto",
+  "bg": "music-5",
+  "caption": "Ponte los audífonos y deja que el día se acomode solo.\nPut your headphones on and let the day sort itself out.\n이어폰을 끼고, 하루가 알아서 자리 잡게 둬요.\n\n¿A quién se la dedicarías? Etiquétala 👇\nGuárdala y compártela con quien la necesite hoy 💛 Síguenos en @cartaviva_frases\nSave it and share it with someone who needs it today 💛 Follow @cartaviva_frases\n\nImagen generada con IA · Image generated with AI",
+  "hashtags": "#musica #frases #reflexiones #quotes #frasesquesuenan",
+  "ai_generated": true,
+  "post_after": "2026-12-19 11:30",
+  "status": "준비중",
+  "url": ""
  }
 ]
