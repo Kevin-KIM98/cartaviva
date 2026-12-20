@@ -1577,5 +1577,26 @@
   "media_id": "17999667018114121",
   "published_at": "2026-12-19 22:28",
   "bg_used": "music-5"
+ },
+ {
+  "id": "cv-20261220-a",
+  "kind": "single",
+  "lang": "es",
+  "sub_langs": [
+   "en",
+   "ko"
+  ],
+  "tag": "amor",
+  "phrase_ids": [
+   "195"
+  ],
+  "style": "auto",
+  "bg": "love-5",
+  "caption": "No tienes que ganarte mi cariño; ya es tuyo.\nYou don't have to earn my affection; it's already yours.\n제 마음은 애써 얻지 않아도 돼요. 이미 당신 거예요.\n\n¿A quién se la dedicarías? Etiquétala 👇\nGuárdala y compártela con quien la necesite hoy 💛 Síguenos en @cartaviva_frases\nSave it and share it with someone who needs it today 💛 Follow @cartaviva_frases\n\nImagen generada con IA · Image generated with AI",
+  "hashtags": "#amor #frases #reflexiones #quotes #frasesquesuenan",
+  "ai_generated": true,
+  "post_after": "2026-12-20 11:30",
+  "status": "준비중",
+  "url": ""
  }
 ]
