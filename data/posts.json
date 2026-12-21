@@ -1601,5 +1601,31 @@
   "media_id": "17956788084343706",
   "published_at": "2026-12-20 11:43",
   "bg_used": "love-5"
+ },
+ {
+  "id": "cv-20261221-a",
+  "kind": "carousel",
+  "lang": "es",
+  "sub_langs": [
+   "en",
+   "ko"
+  ],
+  "tag": "calma",
+  "phrase_ids": [
+   "202",
+   "199",
+   "200",
+   "197",
+   "201",
+   "203"
+  ],
+  "style": "preset-classic",
+  "bg": "calm-12",
+  "caption": "Ya hiciste suficiente por hoy. En serio.\nYou've done enough for today. Really.\n오늘은 이미 충분히 했어요. 정말로요.\n\n¿Cuál es la tuya? Cuéntanos en comentarios 👇\nDesliza, guarda la que más te llegue y compártela con quien la necesite 💛 Síguenos en @cartaviva_frases\nSwipe, save your favorite and share it with someone who needs it 💛 Follow @cartaviva_frases\n\nImagen generada con IA · Image generated with AI",
+  "hashtags": "#calma #frases #reflexiones #quotes #frasesquesuenan",
+  "ai_generated": true,
+  "post_after": "2026-12-21 11:30",
+  "status": "준비중",
+  "url": ""
  }
 ]
