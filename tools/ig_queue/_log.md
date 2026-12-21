@@ -75,3 +75,4 @@
 - 2026-12-19 11:44 · cv-20261219-a · 실패 (tools/ig_queue/cv-20261219-a.error.txt)
 - 2026-12-19 22:28 · cv-20261219-a · https://www.instagram.com/p/DhIb116hWZi/
 - 2026-12-20 11:43 · cv-20261220-a · https://www.instagram.com/p/DhJ24_2PD85/
+- 2026-12-21 11:43 · cv-20261221-a · https://www.instagram.com/p/DhMboa-JuvG/
