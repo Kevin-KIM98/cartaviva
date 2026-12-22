@@ -299,24 +299,34 @@ def post(pid, yes, dry):
     if not yes and input("게시할까요? (yes/no) ").strip().lower() != "yes":   # --yes 는 승인(머지)된 게시에만
         sys.exit("취소")
 
-    if kind == "image":
-        c, labeled = create(tok, uid, ai, image_url=us[0], caption=cap)
-    else:
+    def build():
+        if kind == "image":
+            return create(tok, uid, ai, image_url=us[0], caption=cap)
         ch = []
         for u in us:   # AI 레이블은 부모 컨테이너에만
             cc = api("POST", f"{uid}/media", tok, is_carousel_item="true", image_url=u)
             ready(cc["id"], tok); ch.append(cc["id"])
-        c, labeled = create(tok, uid, ai, media_type="CAROUSEL", children=",".join(ch), caption=cap)
-    ready(c["id"], tok)
-    started = datetime.now(timezone.utc)
-    try:
-        mid = api("POST", f"{uid}/media_publish", tok, creation_id=c["id"])["id"]
-    except ApiError as ex:
-        # 2026-11-19~22: 403(2207051)을 돌려줬지만 실제로는 게시된 일이 있었다 → 실패로 적기 전에 실제 게시 여부 확인
-        mid = published_anyway(tok, uid, c["id"], cap, started)
-        if not mid:
+        return create(tok, uid, ai, media_type="CAROUSEL", children=",".join(ch), caption=cap)
+
+    for attempt in (1, 2):
+        c, labeled = build()
+        ready(c["id"], tok)
+        started = datetime.now(timezone.utc)
+        try:
+            mid = api("POST", f"{uid}/media_publish", tok, creation_id=c["id"])["id"]
+            break
+        except ApiError as ex:
+            # 2026-11-19~22: 403(2207051)을 돌려줬지만 실제로는 게시된 일이 있었다 → 실패로 적기 전에 실제 게시 여부 확인
+            mid = published_anyway(tok, uid, c["id"], cap, started)
+            if mid:
+                print(f"  ! media_publish 오류였지만 실제로 게시됨(media {mid}) → 발행완료로 기록: {ex}")
+                break
+            # 2026-12-19·22: 400(2207006, 미디어를 찾을 수 없음) → 컨테이너를 새로 만들어 한 번만 다시(SPEC 5.7)
+            if attempt == 1 and "2207006" in str(ex):
+                print(f"  ! 컨테이너를 찾을 수 없음(2207006) → 30초 뒤 새 컨테이너로 한 번 더: {ex}")
+                time.sleep(30)
+                continue
             raise
-        print(f"  ! media_publish 오류였지만 실제로 게시됨(media {mid}) → 발행완료로 기록: {ex}")
     link = api("GET", mid, tok, fields="permalink").get("permalink", "")
 
     xs = items(); it = find(xs, pid)
