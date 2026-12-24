@@ -1678,5 +1678,30 @@
   "media_id": "17972107599236165",
   "published_at": "2026-12-23 11:42",
   "bg_used": "music-2"
+ },
+ {
+  "id": "cv-20261224-a",
+  "kind": "carousel",
+  "lang": "es",
+  "sub_langs": [
+   "en",
+   "ko"
+  ],
+  "tag": "amor",
+  "phrase_ids": [
+   "196",
+   "191",
+   "193",
+   "192",
+   "194"
+  ],
+  "style": "auto",
+  "bg": "",
+  "caption": "Te quiero igual en fachas, de malas y sin plan.\nI love you just the same in sweatpants, grumpy and with no plans.\n후줄근해도, 기분이 안 좋아도, 아무 계획이 없어도 똑같이 좋아해요.\n\n¿Cuál es la tuya? Cuéntanos en comentarios 👇\nDesliza, guarda la que más te llegue y compártela con quien la necesite 💛 Síguenos en @cartaviva_frases\nSwipe, save your favorite and share it with someone who needs it 💛 Follow @cartaviva_frases\n\nImagen generada con IA · Image generated with AI",
+  "hashtags": "#amor #frases #reflexiones #quotes #frasesquesuenan",
+  "ai_generated": true,
+  "post_after": "2026-12-24 11:30",
+  "status": "준비중",
+  "url": ""
  }
 ]
