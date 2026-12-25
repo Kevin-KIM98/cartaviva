@@ -1706,5 +1706,26 @@
   "media_id": "18118783853240861",
   "published_at": "2026-12-24 11:43",
   "bg_used": "love-5"
+ },
+ {
+  "id": "cv-20261225-a",
+  "kind": "single",
+  "lang": "es",
+  "sub_langs": [
+   "en",
+   "ko"
+  ],
+  "tag": "calma",
+  "phrase_ids": [
+   "147"
+  ],
+  "style": "preset-soft",
+  "bg": "",
+  "caption": "Date chance: nadie aprende a vivir de un jalón.\nCut yourself some slack: nobody learns to live in one go.\n스스로를 좀 봐줘요. 사는 법을 한 번에 배우는 사람은 없어요.\n\n¿A quién se la dedicarías? Etiquétala 👇\nGuárdala y compártela con quien la necesite hoy 💛 Síguenos en @cartaviva_frases\nSave it and share it with someone who needs it today 💛 Follow @cartaviva_frases\n\nImagen generada con IA · Image generated with AI",
+  "hashtags": "#calma #frases #reflexiones #quotes #frasesquesuenan",
+  "ai_generated": true,
+  "post_after": "2026-12-25 11:30",
+  "status": "준비중",
+  "url": ""
  }
 ]
