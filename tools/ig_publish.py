@@ -30,6 +30,10 @@ LIMIT = int(CFG.get("daily_limit", 2))
 TZ = ZoneInfo(CFG.get("timezone", "Asia/Seoul"))
 FMT = "%Y-%m-%d %H:%M"
 EXIT_DEFERRED = 3
+EXIT_RETRY_LATER = 4          # 2207006 이 재시도에도 계속되면 몇 시간 뒤로 미룸(SPEC 5.7)
+RETRY_LATER_HOURS = 2
+RETRY_LATER_MAX = 2           # 미루기는 항목당 최대 2번, 그다음은 오류 파일
+RETRY_TAG = "2207006로 미룸"
 
 
 def now():
@@ -326,6 +330,17 @@ def post(pid, yes, dry):
                 print(f"  ! 컨테이너를 찾을 수 없음(2207006) → 30초 뒤 새 컨테이너로 한 번 더: {ex}")
                 time.sleep(30)
                 continue
+            # 2026-12-19·22·27: 11:42 실행에서 두 번 다 2207006, 몇 시간 뒤 재실행은 성공 → 오류 파일 대신 미룸(SPEC 5.7)
+            if "2207006" in str(ex):
+                xs = items(); it = find(xs, pid)
+                n = (it.get("memo") or "").count(RETRY_TAG)
+                if n < RETRY_LATER_MAX:
+                    at = now(); nxt = at + timedelta(hours=RETRY_LATER_HOURS)
+                    it["post_after"] = nxt.strftime(FMT)
+                    it["memo"] = (it.get("memo", "") + f" / {at.strftime(FMT)} {RETRY_TAG}").strip(" /")
+                    save(xs)
+                    print(f"  ! 2207006 이 계속됨(게시 안 됨) → {nxt.strftime(FMT)} 이후 다시({n + 1}/{RETRY_LATER_MAX}): {ex}")
+                    sys.exit(EXIT_RETRY_LATER)
             raise
     link = api("GET", mid, tok, fields="permalink").get("permalink", "")
 

@@ -140,7 +140,7 @@ jobs:
             if node scripts/ig/render.mjs "$ID" >> /tmp/out 2>&1 \
               && python3 tools/to_jpeg.py "out/$ID" >> /tmp/out 2>&1 \
               && node scripts/ig/blob.mjs stage "$ID" $DRY >> /tmp/out 2>&1; then
-              rc=0; python3 tools/ig_publish.py post "$ID" --yes $DRY >> /tmp/out 2>&1 || rc=$?  # set -e 에서도 rc 3(24시간 한도 보류)을 받으려고 || 로 잡는다
+              rc=0; python3 tools/ig_publish.py post "$ID" --yes $DRY >> /tmp/out 2>&1 || rc=$?  # set -e 에서도 rc 3(24시간 한도 보류)·4(2207006 미룸)를 받으려고 || 로 잡는다
               node scripts/ig/blob.mjs unstage "$ID" $DRY >> /tmp/out 2>&1 || true
               cat /tmp/out
               if [ $rc -eq 0 ]; then
@@ -149,6 +149,8 @@ jobs:
                 continue
               elif [ $rc -eq 3 ]; then
                 log "$ID · 24시간 한도로 다음 날로 미룸"; continue
+              elif [ $rc -eq 4 ]; then
+                log "$ID · 2207006 계속 → $(python3 -c "import json;print(next(x['post_after'] for x in json.load(open('data/posts.json')) if x.get('id')=='$ID'))") 이후 다시"; continue
               fi
             else
               cat /tmp/out
