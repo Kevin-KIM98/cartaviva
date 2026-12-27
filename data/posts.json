@@ -1754,5 +1754,26 @@
   "media_id": "18396859801228883",
   "published_at": "2026-12-26 11:43",
   "bg_used": "motivation-3"
+ },
+ {
+  "id": "cv-20261227-a",
+  "kind": "single",
+  "lang": "es",
+  "sub_langs": [
+   "en",
+   "ko"
+  ],
+  "tag": "musica",
+  "phrase_ids": [
+   "204"
+  ],
+  "style": "auto",
+  "bg": "music-3",
+  "caption": "Repite la canción las veces que haga falta; nadie lleva la cuenta.\nReplay the song as many times as you need; nobody's counting.\n그 노래, 필요한 만큼 다시 들어요. 아무도 세지 않아요.\n\n¿A quién se la dedicarías? Etiquétala 👇\nGuárdala y compártela con quien la necesite hoy 💛 Síguenos en @cartaviva_frases\nSave it and share it with someone who needs it today 💛 Follow @cartaviva_frases\n\nImagen generada con IA · Image generated with AI",
+  "hashtags": "#musica #frases #reflexiones #quotes #frasesquesuenan",
+  "ai_generated": true,
+  "post_after": "2026-12-27 11:30",
+  "status": "준비중",
+  "url": ""
  }
 ]
