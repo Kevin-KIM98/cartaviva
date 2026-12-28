@@ -1778,5 +1778,31 @@
   "media_id": "18125240023968176",
   "published_at": "2026-12-27 14:13",
   "bg_used": "music-3"
+ },
+ {
+  "id": "cv-20261228-a",
+  "kind": "carousel",
+  "lang": "es",
+  "sub_langs": [
+   "en",
+   "ko"
+  ],
+  "tag": "musica",
+  "phrase_ids": [
+   "232",
+   "229",
+   "207",
+   "233",
+   "231",
+   "230"
+  ],
+  "style": "preset-sunset",
+  "bg": "",
+  "caption": "Canta en la regadera: ahí todos tenemos buena voz.\nSing in the shower: in there, we all have a good voice.\n샤워하면서 노래해요. 거기선 누구나 목소리가 좋아요.\n\n¿Cuál es la tuya? Cuéntanos en comentarios 👇\nDesliza, guarda la que más te llegue y compártela con quien la necesite 💛 Síguenos en @cartaviva_frases\nSwipe, save your favorite and share it with someone who needs it 💛 Follow @cartaviva_frases\n\nImagen generada con IA · Image generated with AI",
+  "hashtags": "#musica #frases #reflexiones #quotes #frasesquesuenan",
+  "ai_generated": true,
+  "post_after": "2026-12-28 11:30",
+  "status": "준비중",
+  "url": ""
  }
 ]
