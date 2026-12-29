@@ -1807,5 +1807,26 @@
   "media_id": "18106130414071213",
   "published_at": "2026-12-28 11:43",
   "bg_used": "music-5"
+ },
+ {
+  "id": "cv-20261229-a",
+  "kind": "single",
+  "lang": "es",
+  "sub_langs": [
+   "en",
+   "ko"
+  ],
+  "tag": "amor",
+  "phrase_ids": [
+   "219"
+  ],
+  "style": "preset-soft",
+  "bg": "love-4",
+  "caption": "Mándaselo a quien te contesta aunque esté ocupado.\nSend this to the one who answers even when they're busy.\n바빠도 꼭 답해 주는 그 사람에게 보내 주세요.\n\n¿A quién se la dedicarías? Etiquétala 👇\nGuárdala y compártela con quien la necesite hoy 💛 Síguenos en @cartaviva_frases\nSave it and share it with someone who needs it today 💛 Follow @cartaviva_frases\n\nImagen generada con IA · Image generated with AI",
+  "hashtags": "#amor #frases #reflexiones #quotes #frasesquesuenan",
+  "ai_generated": true,
+  "post_after": "2026-12-29 11:30",
+  "status": "준비중",
+  "url": ""
  }
 ]
