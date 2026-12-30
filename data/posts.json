@@ -1831,5 +1831,26 @@
   "media_id": "18004205252823303",
   "published_at": "2026-12-29 11:43",
   "bg_used": "love-4"
+ },
+ {
+  "id": "cv-20261230-a",
+  "kind": "single",
+  "lang": "es",
+  "sub_langs": [
+   "en",
+   "ko"
+  ],
+  "tag": "motivacion",
+  "phrase_ids": [
+   "210"
+  ],
+  "style": "preset-bold",
+  "bg": "motivation-4",
+  "caption": "Apunta lo que sí lograste este año; la lista es más larga de lo que crees.\nWrite down what you did pull off this year; the list is longer than you think.\n올해 해낸 일을 적어 봐요. 생각보다 목록이 길 거예요.\n\n¿A quién se la dedicarías? Etiquétala 👇\nGuárdala y compártela con quien la necesite hoy 💛 Síguenos en @cartaviva_frases\nSave it and share it with someone who needs it today 💛 Follow @cartaviva_frases\n\nImagen generada con IA · Image generated with AI",
+  "hashtags": "#motivacion #frases #reflexiones #quotes #frasesquesuenan",
+  "ai_generated": true,
+  "post_after": "2026-12-30 11:30",
+  "status": "준비중",
+  "url": ""
  }
 ]
