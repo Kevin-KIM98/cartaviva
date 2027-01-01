@@ -1884,5 +1884,26 @@
   "media_id": "17894012748690968",
   "published_at": "2026-12-31 11:43",
   "bg_used": "calm-8"
+ },
+ {
+  "id": "cv-20270101-a",
+  "kind": "single",
+  "lang": "es",
+  "sub_langs": [
+   "en",
+   "ko"
+  ],
+  "tag": "musica",
+  "phrase_ids": [
+   "055"
+  ],
+  "style": "auto",
+  "bg": "music-4",
+  "caption": "Baila como si el mal día no supiera tu dirección.\nDance as if the bad day didn't know your address.\n나쁜 하루가 우리 집을 모르는 것처럼 춤춰요.\n\n¿A quién se la dedicarías? Etiquétala 👇\nGuárdala y compártela con quien la necesite hoy 💛 Síguenos en @cartaviva_frases\nSave it and share it with someone who needs it today 💛 Follow @cartaviva_frases\n\nImagen generada con IA · Image generated with AI",
+  "hashtags": "#musica #frases #reflexiones #quotes #frasesquesuenan",
+  "ai_generated": true,
+  "post_after": "2027-01-01 11:30",
+  "status": "준비중",
+  "url": ""
  }
 ]
