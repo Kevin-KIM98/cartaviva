@@ -1908,5 +1908,26 @@
   "media_id": "17939963388145277",
   "published_at": "2027-01-01 11:43",
   "bg_used": "music-4"
+ },
+ {
+  "id": "cv-20270102-a",
+  "kind": "single",
+  "lang": "es",
+  "sub_langs": [
+   "en",
+   "ko"
+  ],
+  "tag": "amor",
+  "phrase_ids": [
+   "216"
+  ],
+  "style": "auto",
+  "bg": "love-1",
+  "caption": "Avísame cuando llegues. No es control: es que me importas.\nText me when you get there. It's not control: it's that you matter to me.\n도착하면 알려 줘요. 간섭이 아니라, 당신이 소중해서예요.\n\n¿A quién se la dedicarías? Etiquétala 👇\nGuárdala y compártela con quien la necesite hoy 💛 Síguenos en @cartaviva_frases\nSave it and share it with someone who needs it today 💛 Follow @cartaviva_frases\n\nImagen generada con IA · Image generated with AI",
+  "hashtags": "#amor #frases #reflexiones #quotes #frasesquesuenan",
+  "ai_generated": true,
+  "post_after": "2027-01-02 11:30",
+  "status": "준비중",
+  "url": ""
  }
 ]
